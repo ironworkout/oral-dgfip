@@ -1,0 +1,384 @@
+/*
+  BANQUE — catégorie 8 : technique interne DGFiP (25 questions)
+  Réponses directes, avec un exemple concret dans chaque fiche.
+  Sources : carnet d'oral (pages 2, 3, 5, 16, 17), fiches manuscrites,
+  impots.gouv.fr, service-public.fr et documentation DGFiP.
+*/
+window.BANQUE = (window.BANQUE || []).concat([
+
+  {
+    id: "t-sdif",
+    cat: 8,
+    theme: "Le SDIF",
+    statut: "probable",
+    question: "Qu'est-ce qu'un service départemental des impôts fonciers (SDIF) ?",
+    duree: 75,
+    reponse: [
+      "Le **SDIF** est le service déconcentré de la DGFiP chargé des **impôts fonciers** dans le département. Il évalue les locaux d'habitation et professionnels, établit les bases de la taxe foncière et des taxes d'urbanisme, tient et met à jour le plan cadastral, et traite les réclamations foncières.",
+      "Il s'organise autour de **trois pôles** — le PELH pour les locaux d'habitation, le PELP pour les locaux professionnels et le PTGC pour la topographie et la gestion cadastrale — auxquels s'ajoute un secrétariat général. Les équipes travaillent sur les fichiers fonciers, les déclarations de travaux et les demandes des usagers.",
+      "**Exemple concret :** une piscine construite sans déclaration est repérée sur une image aérienne par Foncier innovant ; le SDIF vérifie, reporte la piscine au plan cadastral, met à jour la base et invite le propriétaire à régulariser sa taxe foncière."
+    ],
+    motsCles: ["SDIF", "impôts fonciers", "cadastre", "PELP", "taxe foncière"]
+  },
+
+  {
+    id: "t-pelp",
+    cat: 8,
+    theme: "Le PELP",
+    statut: "probable",
+    question: "Qu'est-ce que le PELP ?",
+    duree: 60,
+    reponse: [
+      "Le **PELP** est le pôle d'évaluation des locaux professionnels du SDIF. Il évalue les bureaux, commerces, entrepôts, hôtels et autres locaux professionnels qui servent de base à la taxe foncière et à la cotisation foncière des entreprises.",
+      "La valeur locative est calculée à partir de la **surface pondérée**, d'un **tarif au mètre carré** par catégorie et par secteur, et d'un **coefficient de localisation**. Le pôle vérifie les déclarations, traite les changements de situation et répond aux contestations.",
+      "**Exemple concret :** un commerce qui ouvre dans un local réaménagé fait l'objet d'une déclaration ; le PELP met à jour sa valeur locative, ce qui ajuste la CFE et la taxe foncière de l'entreprise."
+    ],
+    motsCles: ["PELP", "locaux professionnels", "valeur locative", "CFE", "SDIF"]
+  },
+
+  {
+    id: "t-taxe-fonciere",
+    cat: 8,
+    theme: "La taxe foncière",
+    statut: "probable",
+    question: "Comment est calculée la taxe foncière sur les propriétés bâties ?",
+    duree: 75,
+    reponse: [
+      "La **taxe foncière sur les propriétés bâties** est due par le propriétaire ou l'usufruitier au **1er janvier** de l'année. Elle porte sur les constructions et leurs dépendances, même si le bien est loué ou inoccupé.",
+      "Sa base est la **valeur locative cadastrale**, après un abattement de **50 %**. Les taux sont votés chaque année par la commune, le département et l'EPCI ; s'y ajoutent les taxes annexes, comme la taxe d'enlèvement des ordures ménagères.",
+      "**Exemple concret :** une construction neuve est exonérée pendant **deux ans à compter de l'année qui suit son achèvement**, puis entre progressivement dans le rôle. À l'inverse, une piscine ou une extension non déclarée peut être rattrapée et imposée."
+    ],
+    motsCles: ["taxe foncière", "propriétés bâties", "valeur locative", "taux", "exonération"]
+  },
+
+  {
+    id: "t-vlc",
+    cat: 8,
+    theme: "La valeur locative",
+    statut: "probable",
+    question: "Qu'est-ce que la valeur locative cadastrale ?",
+    duree: 60,
+    reponse: [
+      "La **valeur locative cadastrale** est le loyer théorique annuel d'un local, estimé dans des conditions normales de location. Elle sert de base à la taxe foncière, à la taxe d'habitation sur les résidences secondaires et à la cotisation foncière des entreprises.",
+      "Elle dépend de la **surface**, de la **catégorie**, de l'état, de la situation et des dépendances du local. Elle est revalorisée chaque année par un coefficient voté en loi de finances.",
+      "**Exemple concret :** deux appartements identiques dans la même rue peuvent avoir des valeurs locatives différentes si l'un dispose d'une terrasse ou d'un garage. Un propriétaire qui constate une erreur peut demander une rectification au SDIF."
+    ],
+    motsCles: ["valeur locative cadastrale", "VLC", "base imposable", "taxe foncière", "réévaluation"]
+  },
+
+  {
+    id: "t-taxe-habitation",
+    cat: 8,
+    theme: "La taxe d'habitation",
+    statut: "probable",
+    question: "Où en est la taxe d'habitation aujourd'hui ?",
+    duree: 60,
+    reponse: [
+      "La taxe d'habitation sur la **résidence principale** est supprimée depuis le **1er janvier 2023**. Elle reste due pour les **résidences secondaires**, les logements meublés non affectés à l'habitation principale et certains logements vacants.",
+      "La TH sur résidence secondaire est calculée sur la valeur locative, sans abattement, avec les taux de la commune ; certaines communes appliquent une **majoration de 5 à 60 %**. La taxe sur les logements vacants s'ajoute dans les zones tendues.",
+      "**Exemple concret :** un propriétaire d'un appartement à la mer paie la TH sur cette résidence secondaire, même s'il n'y séjourne que quelques semaines. Sa résidence principale, elle, n'est plus imposée."
+    ],
+    motsCles: ["taxe d'habitation", "résidence secondaire", "suppression", "THLV", "majoration"]
+  },
+
+  {
+    id: "t-tu",
+    cat: 8,
+    theme: "Les taxes d'urbanisme",
+    statut: "probable",
+    question: "Qu'est-ce que la taxe d'aménagement (taxe d'urbanisme) ?",
+    duree: 75,
+    reponse: [
+      "La **taxe d'aménagement** est due pour les constructions, extensions et aménagements soumis à permis de construire ou à déclaration préalable. Elle finance les équipements publics rendus nécessaires par l'urbanisation.",
+      "Sa base est la **surface de plancher créée**, multipliée par une valeur forfaitaire fixée chaque année. Les taux sont votés par la commune (1 à 5 %) et par le département (1 à 2,5 %). La **déclaration de travaux** doit être déposée dans les **90 jours** suivant l'achèvement.",
+      "**Exemple concret :** une extension de 30 m² déclarée en mairie donne lieu à une taxe d'aménagement calculée sur ces 30 m², à laquelle s'ajoute la taxe d'archéologie préventive."
+    ],
+    motsCles: ["taxe d'aménagement", "taxe d'urbanisme", "surface de plancher", "permis de construire", "déclaration"]
+  },
+
+  {
+    id: "t-tfpnb",
+    cat: 8,
+    theme: "La taxe foncière non bâtie",
+    statut: "probable",
+    question: "Qu'est-ce que la taxe foncière sur les propriétés non bâties ?",
+    duree: 60,
+    reponse: [
+      "La **taxe foncière sur les propriétés non bâties (TFPNB)** frappe les terrains, les terres agricoles, les bois, les étangs et les carrières. Elle est due par le propriétaire au 1er janvier.",
+      "Sa base est la **valeur locative cadastrale**, après un abattement de **80 %**. Les taux sont votés par les collectivités ; certaines terres agricoles, jeunes plantations et parcelles bénéficient d'exonérations.",
+      "**Exemple concret :** un terrain constructible laissé nu paie la TFPNB ; dès qu'une maison y est construite, il bascule dans la taxe foncière sur les propriétés bâties."
+    ],
+    motsCles: ["TFPNB", "propriétés non bâties", "terrain", "valeur locative", "exonération"]
+  },
+
+  {
+    id: "t-tlv",
+    cat: 8,
+    theme: "Les logements vacants",
+    statut: "probable",
+    question: "Qu'est-ce que la taxe sur les logements vacants ?",
+    duree: 60,
+    reponse: [
+      "La **taxe sur les logements vacants (TLV)** s'applique dans les communes situées en **zone tendue**. Elle vise les logements inoccupés depuis **plus d'un an**.",
+      "Elle est due par le propriétaire, avec un taux qui augmente selon la durée de vacance. La taxe d'habitation sur les logements vacants peut s'appliquer dans les autres communes qui l'ont instituée.",
+      "**Exemple concret :** un appartement vide depuis deux ans à Bordeaux peut être soumis à la TLV. Le propriétaire a intérêt à le remettre en location ou à justifier une vacance indépendante de sa volonté."
+    ],
+    motsCles: ["TLV", "logement vacant", "zone tendue", "propriétaire", "THLV"]
+  },
+
+  {
+    id: "t-ir",
+    cat: 8,
+    theme: "L'impôt sur le revenu",
+    statut: "probable",
+    question: "Comment fonctionne l'impôt sur le revenu ?",
+    duree: 75,
+    reponse: [
+      "L'**impôt sur le revenu** est un impôt direct, progressif et déclaratif. Il frappe le revenu net global du foyer, après abattements, charges et application du **quotient familial**.",
+      "Le barème est divisé en **tranches**, chacune avec son taux. S'y ajoutent la décote, les réductions et crédits d'impôt. Le prélèvement à la source est versé chaque mois, puis régularisé avec la déclaration annuelle.",
+      "**Exemple concret :** un célibataire qui déclare 30 000 € de revenus nets est imposé selon les tranches du barème ; s'il a un enfant à charge, le quotient familial réduit son impôt."
+    ],
+    motsCles: ["impôt sur le revenu", "barème", "tranches", "quotient familial", "décote"]
+  },
+
+  {
+    id: "t-pas",
+    cat: 8,
+    theme: "Le prélèvement à la source",
+    statut: "probable",
+    question: "Comment fonctionne le prélèvement à la source ?",
+    duree: 60,
+    reponse: [
+      "Le **prélèvement à la source (PAS)** est le mode de paiement mensuel de l'impôt sur le revenu. Le salaire ou la pension est diminué de l'impôt dès son versement, ce qui supprime le décalage d'un an.",
+      "La DGFiP transmet au payeur un **taux de prélèvement**, personnalisé ou non. La déclaration annuelle régularise la situation, avec un complément à payer ou un remboursement.",
+      "**Exemple concret :** un salarié dont le taux est de 5 % voit 5 % de son revenu imposable prélevé chaque mois. S'il a oublié de déclarer un revenu, la régularisation intervient après sa déclaration."
+    ],
+    motsCles: ["prélèvement à la source", "PAS", "taux", "mensualisation", "régularisation"]
+  },
+
+  {
+    id: "t-campagnes",
+    cat: 8,
+    theme: "Les campagnes du SIP",
+    statut: "probable",
+    question: "Quelles sont les grandes campagnes d'un SIP ?",
+    duree: 75,
+    reponse: [
+      "L'année d'un SIP suit trois temps forts. D'**avril à juin**, c'est la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus et le service traite les demandes, les corrections et les réclamations simples.",
+      "De **juillet à août**, les avis d'impôt sur le revenu sont envoyés. De **septembre à décembre**, la **campagne des avis** concerne le paiement du solde d'IR et de la taxe foncière. Le contrôle et le contentieux se poursuivent toute l'année.",
+      "**Exemple concret :** un usager qui conteste sa taxe foncière s'adresse au SDIF ; s'il demande un délai de paiement pour sa taxe foncière ou son IR, il s'adresse au SIP."
+    ],
+    motsCles: ["campagne IR", "campagne des avis", "SIP", "taxe foncière", "calendrier"]
+  },
+
+  {
+    id: "t-declaration",
+    cat: 8,
+    theme: "La déclaration en ligne",
+    statut: "probable",
+    question: "Comment se passe la déclaration de revenus en ligne ?",
+    duree: 60,
+    reponse: [
+      "La déclaration se fait sur **impots.gouv.fr**, avec un compte personnel ou **FranceConnect**. Les données connues de la DGFiP sont pré-remplies : l'usager vérifie, complète et valide sa déclaration.",
+      "Les dates limites dépendent du département. La déclaration papier reste possible dans certains cas, et les services accompagnent les personnes éloignées du numérique, au SIP ou en France Services.",
+      "**Exemple concret :** un usager sans connexion peut être reçu au SIP pour être aidé à déclarer. L'agent ne déclare pas à sa place : il explique, vérifie avec lui et le laisse valider."
+    ],
+    motsCles: ["déclaration en ligne", "impots.gouv.fr", "FranceConnect", "pré-remplissage", "accompagnement"]
+  },
+
+  {
+    id: "t-reclamation",
+    cat: 8,
+    theme: "La réclamation",
+    statut: "probable",
+    question: "Que faire quand un usager conteste son imposition ?",
+    duree: 75,
+    reponse: [
+      "Une **réclamation** est une contestation écrite et motivée d'une imposition. Elle se dépose via la messagerie sécurisée d'impots.gouv.fr ou par courrier, avec les justificatifs utiles.",
+      "Pour les impôts locaux, le délai court jusqu'au **31 décembre de l'année qui suit la mise en recouvrement**. Le service vérifie, rectifie si la demande est fondée, ou rejette en expliquant les motifs.",
+      "**Exemple concret :** un propriétaire qui constate que sa maison est classée en local professionnel demande la correction ; après vérification, le SDIF modifie la base et le dégrèvement est calculé."
+    ],
+    motsCles: ["réclamation", "contentieux", "dégrèvement", "délai", "SDIF"]
+  },
+
+  {
+    id: "t-depense",
+    cat: 8,
+    theme: "Le circuit de la dépense",
+    statut: "probable",
+    question: "Quel est le circuit de la dépense publique ?",
+    duree: 75,
+    reponse: [
+      "La dépense publique suit quatre étapes : **engagement, liquidation, mandatement, paiement**. L'ordonnateur engage et liquide ; le comptable public paie.",
+      "L'**engagement** réserve le crédit, la **liquidation** vérifie le service fait et le montant, le **mandatement** ordonne le paiement, le **paiement** est exécuté par le comptable.",
+      "**Exemple concret :** pour l'achat de fournitures, le service commande (engagement), réceptionne et atteste le service fait (liquidation), puis l'ordonnateur mandate et le comptable paie le fournisseur."
+    ],
+    motsCles: ["circuit de la dépense", "engagement", "liquidation", "mandatement", "paiement"]
+  },
+
+  {
+    id: "t-ordonnateur",
+    cat: 8,
+    theme: "Ordonnateur et comptable",
+    statut: "probable",
+    question: "Quelle différence entre l'ordonnateur et le comptable ?",
+    duree: 60,
+    reponse: [
+      "L'**ordonnateur** décide de la dépense ou de la recette : il engage, liquide et mandate. Le **comptable public** contrôle la régularité, la disponibilité des crédits et exécute le paiement.",
+      "Cette **séparation des fonctions** est une garantie : celui qui décide ne manipule pas les fonds, et celui qui paie ne décide pas. Le comptable engage sa responsabilité personnelle et pécuniaire.",
+      "**Exemple concret :** un maire ordonne une dépense pour une école ; le comptable du SGC vérifie les pièces, la disponibilité des crédits et paie l'entreprise."
+    ],
+    motsCles: ["ordonnateur", "comptable public", "séparation des fonctions", "SGC", "responsabilité"]
+  },
+
+  {
+    id: "t-achats",
+    cat: 8,
+    theme: "Les achats et le BIL",
+    statut: "probable",
+    question: "Comment achète-t-on du matériel dans un service ?",
+    duree: 60,
+    reponse: [
+      "Un achat suit un circuit : expression du besoin, recherche de fournisseurs et **devis**, **bon de commande**, réception, **service fait**, facture et paiement.",
+      "Le service doit respecter les seuils et les règles de la commande publique, comparer les offres et conserver les pièces. Le stock est suivi par inventaire et réapprovisionnement.",
+      "**Exemple concret :** pour acheter des cartouches d'encre, le service compare deux devis, émet un bon de commande, vérifie la livraison puis transmet la facture au comptable."
+    ],
+    motsCles: ["achats", "BIL", "devis", "bon de commande", "service fait"]
+  },
+
+  {
+    id: "t-essoc",
+    cat: 8,
+    theme: "La loi ESSOC",
+    statut: "probable",
+    question: "Qu'est-ce que la loi ESSOC et le droit à l'erreur ?",
+    duree: 60,
+    reponse: [
+      "La **loi ESSOC** du 10 août 2018, « État au service d'une société de confiance », instaure le **droit à l'erreur** pour l'usager de bonne foi.",
+      "Elle permet de régulariser une situation sans sanction, dans un dialogue avec l'administration, et renforce le conseil et la transparence. Elle ne supprime pas l'obligation de déclarer.",
+      "**Exemple concret :** un usager qui a oublié de déclarer un revenu peut le signaler et régulariser ; s'il est de bonne foi, il évite la pénalité mais paie l'impôt dû. À ne pas confondre avec l'ESS, l'économie sociale et solidaire."
+    ],
+    motsCles: ["ESSOC", "droit à l'erreur", "bonne foi", "régularisation", "confiance"]
+  },
+
+  {
+    id: "t-rfr",
+    cat: 8,
+    theme: "Le revenu fiscal de référence",
+    statut: "probable",
+    question: "Qu'est-ce que le revenu fiscal de référence ?",
+    duree: 60,
+    reponse: [
+      "Le **revenu fiscal de référence (RFR)** est un indicateur calculé par la DGFiP à partir des revenus déclarés, après abattements et déductions. Il figure sur l'avis d'impôt.",
+      "Il sert de condition pour de nombreuses aides et exonérations : bourses, aides au logement, tarifs sociaux, seuils de la taxe d'habitation ou de la CFE.",
+      "**Exemple concret :** deux foyers avec le même salaire peuvent avoir des RFR différents selon leurs revenus fonciers ou leurs charges ; c'est le RFR qui est pris en compte pour la bourse de l'enfant."
+    ],
+    motsCles: ["RFR", "revenu fiscal de référence", "avis d'impôt", "aides", "seuils"]
+  },
+
+  {
+    id: "t-foncier-innovant",
+    cat: 8,
+    theme: "Foncier innovant",
+    statut: "probable",
+    question: "Qu'est-ce que « Foncier innovant » ?",
+    duree: 75,
+    reponse: [
+      "**Foncier innovant** est un projet de la DGFiP qui utilise l'**intelligence artificielle** pour exploiter les images aériennes de l'IGN. Les algorithmes détectent les piscines et les bâtiments qui ne figurent pas au plan cadastral.",
+      "Les détections sont croisées avec les fichiers fonciers ; **chaque anomalie est vérifiée par un agent** avant toute relance. Le propriétaire est ensuite invité à déclarer, et la base est mise à jour.",
+      "**Exemple concret :** une piscine construite sans déclaration est repérée sur une photo aérienne ; après contrôle, le SDIF régularise la situation et la taxe foncière est ajustée. Le premier passage a permis de détecter plus de 150 000 piscines non imposées."
+    ],
+    motsCles: ["Foncier innovant", "IA", "piscines", "cadastre", "IGN"]
+  },
+
+  {
+    id: "t-categories-abc",
+    cat: 8,
+    theme: "Les catégories A, B, C",
+    statut: "probable",
+    question: "Que font concrètement un agent C, un contrôleur et un inspecteur ?",
+    duree: 75,
+    reponse: [
+      "La **catégorie C** correspond aux emplois d'exécution : accueil, saisie, tenue de fichiers, application des procédures. La **catégorie B** correspond à la gestion et au contrôle : dossiers complexes, vérification, encadrement d'une petite équipe. La **catégorie A** correspond à la conception et au pilotage.",
+      "Les concours et les grilles indiciaires sont distincts ; on progresse par concours interne ou par examen professionnel.",
+      "**Exemple concret :** dans un SDIF, un agent C traite les déclarations et les courriers, un contrôleur B vérifie les évaluations et encadre une équipe, un inspecteur A pilote le pôle et prend les décisions."
+    ],
+    motsCles: ["catégorie C", "contrôleur", "inspecteur", "concours interne", "missions"]
+  },
+
+  {
+    id: "t-publicite-fonciere",
+    cat: 8,
+    theme: "La publicité foncière",
+    statut: "probable",
+    question: "Qu'est-ce que la publicité foncière ?",
+    duree: 60,
+    reponse: [
+      "La **publicité foncière** consiste à publier les actes relatifs aux immeubles : ventes, hypothèques, servitudes, baux longs. Elle les rend **opposables aux tiers**.",
+      "Le **service de la publicité foncière** contrôle les actes déposés par les notaires, les publie et met à jour la documentation foncière. Le cadastre est ensuite actualisé.",
+      "**Exemple concret :** après une vente, le notaire dépose l'acte au SPF ; la publication inscrit le nouveau propriétaire, ce qui sécurise l'achat et permet la mise à jour fiscale."
+    ],
+    motsCles: ["publicité foncière", "SPF", "notaire", "hypothèque", "opposable"]
+  },
+
+  {
+    id: "t-revenus",
+    cat: 8,
+    theme: "Les catégories de revenus",
+    statut: "probable",
+    question: "Quelles sont les catégories de revenus imposables ?",
+    duree: 75,
+    reponse: [
+      "L'impôt sur le revenu distingue plusieurs catégories : **traitements et salaires, pensions, revenus fonciers, revenus mobiliers, bénéfices agricoles, bénéfices non commerciaux, bénéfices industriels et commerciaux et plus-values**.",
+      "Chaque catégorie a ses règles de calcul et ses abattements. Les revenus sont ensuite additionnés pour former le revenu net global du foyer.",
+      "**Exemple concret :** un salarié qui loue un appartement meublé déclare ses salaires et ses revenus fonciers ; s'il vend des actions, la plus-value est imposée selon un régime distinct."
+    ],
+    motsCles: ["catégories de revenus", "salaires", "pensions", "revenus fonciers", "plus-values"]
+  },
+
+  {
+    id: "t-tva",
+    cat: 8,
+    theme: "La TVA",
+    statut: "probable",
+    question: "Qu'est-ce que la TVA et quels sont ses taux ?",
+    duree: 60,
+    reponse: [
+      "La **TVA** est un impôt indirect sur la consommation. Elle est collectée par les entreprises sur leurs ventes et reversée à la DGFiP, après déduction de la TVA payée sur leurs achats.",
+      "Le taux normal est de **20 %** ; il existe des taux réduits à **10 %, 5,5 % et 2,1 %** pour certains biens et services. La TVA est aussi perçue à l'importation par la Douane.",
+      "**Exemple concret :** un commerce vend un produit 120 € TTC ; il collecte 20 € de TVA, déduit la TVA de ses achats et reverse la différence à l'État."
+    ],
+    motsCles: ["TVA", "taux", "impôt indirect", "collecte", "importation"]
+  },
+
+  {
+    id: "t-cfe",
+    cat: 8,
+    theme: "La CFE",
+    statut: "probable",
+    question: "Qu'est-ce que la cotisation foncière des entreprises ?",
+    duree: 60,
+    reponse: [
+      "La **cotisation foncière des entreprises (CFE)** est due par les entreprises et les professions libérales qui exercent une activité professionnelle non salariée. Elle est assise sur la **valeur locative** des biens passibles de la taxe foncière.",
+      "Elle est calculée par la commune ou l'EPCI, avec un taux et une base propres ; elle peut être exonérée la première année selon le régime.",
+      "**Exemple concret :** un artisan qui installe son atelier dans un local professionnel paie la CFE sur la valeur locative de ce local, en plus de la taxe foncière."
+    ],
+    motsCles: ["CFE", "entreprise", "valeur locative", "commune", "taxe foncière"]
+  },
+
+  {
+    id: "t-qui-fait-quoi",
+    cat: 8,
+    theme: "SIP, SIE, SDIF, SGC",
+    statut: "probable",
+    question: "Qui fait quoi entre le SIP, le SIE, le SDIF et le SGC ?",
+    duree: 75,
+    reponse: [
+      "Le **SIP** gère les particuliers : impôt sur le revenu, taxe d'habitation, taxe foncière, accueil et réclamations. Le **SIE** gère les entreprises : TVA, impôt sur les sociétés, CFE et déclarations professionnelles.",
+      "Le **SDIF** évalue les locaux et tient le cadastre ; le **SGC** tient la comptabilité des collectivités et paie leurs dépenses. La **trésorerie** encaisse et paie pour l'État et les collectivités.",
+      "**Exemple concret :** une entreprise qui conteste sa CFE s'adresse au SIE ; un propriétaire qui conteste sa taxe foncière s'adresse au SDIF ; une commune qui paie une facture passe par le SGC."
+    ],
+    motsCles: ["SIP", "SIE", "SDIF", "SGC", "réseau"]
+  }
+
+]);

@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-100 questions, une réponse modèle, trois niveaux de maîtrise, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
+126 questions, une réponse modèle, trois niveaux de maîtrise, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -24,12 +24,13 @@ index.html                 écrans Accueil · Séance · Bilan · Banque · Pitc
 assets/style.css           thème « parcours » : émeraude/menthe, fond animé, chemin coloré
 assets/app.js              état, répétition espacée, séances, sauvegarde, Drive, bibliothèque
 data/1-parcours.js         8 questions
-data/2-motivations.js      12 questions
+data/2-motivations.js      13 questions
 data/3-dgfip.js            20 questions (dont 5 DGDDI)
 data/4-savoir-etre.js      14 questions
 data/5-situations.js       20 mises en situation
 data/6-pieges.js           12 questions pièges
 data/7-actualite.js        14 questions de culture et d'actualité
+data/9-technique.js        25 questions de technique interne (catégorie 8)
 data/8-documents.js        catalogue des 19 documents photographiés
 documents/                 pages classées : guide/, fiches/, memoires/, officiels/
 manifest.json              installation sur mobile (PWA)
@@ -41,7 +42,7 @@ assets/icone-*.png         icônes
 ```js
 {
   id: "d-sip",              // clé de sauvegarde, ne pas modifier
-  cat: 3,                    // 1 à 7
+  cat: 3,                    // 1 à 8
   theme: "Le SIP",
   statut: "probable",        // officiel | probable | piege | methode
   question: "…",
@@ -55,6 +56,8 @@ assets/icone-*.png         icônes
   source: "…"
 }
 ```
+
+Seul `reponse` est affiché dans l'application. `attentes`, `eviter`, `relances` et `source` restent des notes internes, volontairement masquées pour ne garder que la réponse à apprendre.
 
 ## Moteur de révision
 

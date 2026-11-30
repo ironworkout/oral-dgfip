@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 2 : Motivations (12 questions)
+  BANQUE — catégorie 2 : Motivations (13 questions)
 */
 window.BANQUE = (window.BANQUE || []).concat([
 
@@ -13,7 +13,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Question d'ouverture quasi certaine. Le jury attend une raison personnelle reliée à ce que fait réellement la direction, pas un slogan sur les impôts.",
     reponse: [
       "La DGFiP m'attire d'abord parce que son action est **concrète et quotidienne**. Elle établit l'assiette, contrôle et recouvre les impôts, mais elle tient aussi la comptabilité de l'État et des collectivités, gère le cadastre et les retraites de l'État. Derrière chaque dossier, il y a un usager, une collectivité ou un service public qui fonctionne.",
-      "Ensuite, le métier d'agent administratif correspond à ce que je sais faire et à ce que j'aime : **accueillir**, écouter, expliquer une règle, traiter un dossier avec rigueur et confidentialité. La DGFiP est présente sur tout le territoire, avec des services de proximité et des missions variées ; c'est une direction où l'on peut commencer en accueil et découvrir ensuite la fiscalité des particuliers, des entreprises ou la gestion comptable locale.",
+      "Ensuite, le métier d'agent administratif correspond à ce que je sais faire et à ce que j'aime : **accueillir**, écouter, expliquer une règle, traiter un dossier avec rigueur et confidentialité. La DGFiP est présente sur tout le territoire, avec des services de proximité et des missions variées ; c'est une direction où l'on peut commencer en accueil et découvrir ensuite la fiscalité des particuliers, des entreprises ou la gestion comptable locale. J'ai déjà travaillé à la DGFiP : j'y ai vu la rigueur des procédures, le rythme des campagnes et l'importance de l'accueil, et je veux y construire la suite de mon parcours.",
       "Enfin, je cherche une administration qui forme et qui permet d'évoluer. La scolarité à l'ENFiP, les formations internes et les concours internes vers contrôleur donnent un cadre de progression. **Je ne viens pas chercher seulement un emploi** : je viens chercher un métier de service public avec des règles et une utilité claire."
     ],
     attentes: [
@@ -349,6 +349,21 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["accueil", "usagers", "pédagogie", "écoute", "sang-froid"],
     source: "Fiches métiers DGFiP ; questions classiques d'admission"
+  },
+
+  {
+    id: "m-interne",
+    cat: 2,
+    theme: "L'expérience interne",
+    statut: "probable",
+    question: "Vous connaissez déjà la DGFiP de l'intérieur : qu'est-ce que cela change ?",
+    duree: 75,
+    reponse: [
+      "Je connais déjà la DGFiP de l'intérieur : j'y ai travaillé et j'ai vu fonctionner ses services, ses procédures et son rythme de campagne. Je sais ce qu'est un dossier à instruire, une échéance à tenir et un usager à recevoir.",
+      "Cette expérience me donne une **crédibilité** et une **rapidité d'adaptation** : je connais le vocabulaire, les applications et les circuits. Elle ne me dispense pas de la formation, car les règles évoluent et le concours apporte un cadre juridique plus large.",
+      "**Exemple concret :** la préparation d'une campagne déclarative m'a appris à prioriser les dossiers, à vérifier une pièce avant de la transmettre et à expliquer une règle simplement. Ce sont exactement les réflexes attendus d'un agent administratif."
+    ],
+    motsCles: ["interne", "DGFiP", "expérience", "procédures", "campagne"]
   }
 
 ]);

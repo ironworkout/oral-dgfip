@@ -23,7 +23,8 @@
     4: { nom: "Savoir-être & déontologie", court: "Savoir-être" },
     5: { nom: "Mises en situation", court: "Situations" },
     6: { nom: "Questions pièges", court: "Pièges" },
-    7: { nom: "Culture & actualité", court: "Actualité" }
+    7: { nom: "Culture & actualité", court: "Actualité" },
+    8: { nom: "Technique interne DGFiP", court: "Technique" }
   };
 
   var NIVEAU = {
@@ -591,8 +592,40 @@
 
   /* ---------------- rendu : blocs réponse ---------------- */
 
+  /* Réponse personnelle : elle remplace la réponse modèle dès qu'elle existe.
+     Les anciennes sauvegardes stockaient un seul bloc de texte : on le découpe. */
+  function reponsePerso(q) {
+    var r = etat.reponses && etat.reponses[q.id];
+    if (!r) return null;
+    if (r.blocs && r.blocs.length) return r.blocs;
+    if (r.texte) {
+      var blocs = decouperParagraphes(r.texte);
+      if (blocs.length) return blocs;
+    }
+    return null;
+  }
+
+  /* Découpe le texte collé : une ligne vide sépare deux paragraphes. Les lignes
+     qui ne portent qu'un intitulé (Introduction, 2., Conclusion) sont retirées. */
+  function decouperParagraphes(texte) {
+    return String(texte)
+      .replace(/\r\n?/g, "\n")
+      .split(/\n\s*\n/)
+      .map(function (bloc) {
+        return bloc
+          .split("\n")
+          .filter(function (ligne) {
+            return !/^\s*(\*\*)?(introduction|conclusion|\d{1,2}\s*[.)]?)(\*\*)?\s*:?\s*$/i.test(ligne);
+          })
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim();
+      })
+      .filter(function (b) { return b.length > 0; });
+  }
+
   function blocsReponse(q) {
-    var textes = q.reponse || [];
+    var textes = reponsePerso(q) || q.reponse || [];
     var numeros = 0;
     return textes.map(function (p, i) {
       var role;
@@ -611,67 +644,40 @@
     var opts = options || {};
     var edition = !!opts.edition;
     var trous = etat.preferences.trous && !edition;
-    var perso = etat.reponses && etat.reponses[q.id];
+    var perso = reponsePerso(q);
+    var blocs = blocsReponse(q);
     var html = "";
 
     html += '<div class="reponse__barre">' +
-      '<span class="reponse__legende">' + (edition ? "Ma réponse" : "Réponse modèle") + "</span>" +
+      '<span class="reponse__legende">' + (edition ? "Modifier la réponse" : (perso ? "Ma réponse · annotée" : "Réponse modèle")) + "</span>" +
       '<div class="reponse__outils">' +
         (edition ? "" :
           '<button type="button" class="mini-btn ' + (trous ? "actif" : "") + '" data-action="trous">Mots masqués</button>' +
-          '<button type="button" class="mini-btn" data-action="editer" data-id="' + q.id + '">' + (perso ? "Modifier ma réponse" : "Ma réponse") + "</button>") +
+          '<button type="button" class="mini-btn" data-action="editer" data-id="' + q.id + '">Modifier</button>' +
+          (perso ? '<button type="button" class="mini-btn" data-action="reinitialiser-reponse" data-id="' + q.id + '">Origine</button>' : "")) +
       "</div>" +
     "</div>";
 
     if (edition) {
-      html += '<p class="bloc__aide" style="margin-bottom:8px">Écris ta propre réponse. Elle reste sur cet appareil et dans ta sauvegarde, elle n\'est jamais publiée.</p>' +
-        '<textarea id="editeur-reponse" class="editeur" style="width:100%;min-height:220px;border:1px solid var(--trait);border-radius:13px;padding:12px 14px;font-size:14.5px;line-height:1.55;resize:vertical" aria-label="Ma réponse">' +
-          echapper(perso && perso.texte ? perso.texte : "") +
+      html += '<p class="bloc__aide" style="margin-bottom:8px">La réponse est chargée dans le cadre : remplace-la par ta version. Une ligne vide sépare deux paragraphes, les **mots entre astérisques** restent en gras, et « Origine » rétablit la réponse fournie.</p>' +
+        '<textarea id="editeur-reponse" class="editeur" style="width:100%;min-height:260px;border:1px solid var(--trait);border-radius:13px;padding:12px 14px;font-size:14.5px;line-height:1.55;resize:vertical" aria-label="Texte de la réponse">' +
+          echapper(blocs.map(function (b) { return b.texte; }).join("\n\n")) +
         "</textarea>" +
         '<div class="sauvegarde__actions" style="margin-top:10px">' +
           '<button type="button" class="btn btn--primaire" data-action="enregistrer-reponse" data-id="' + q.id + '">Enregistrer</button>' +
           '<button type="button" class="btn btn--fantome" data-action="annuler-edition">Annuler</button>' +
-          (perso ? '<button type="button" class="btn btn--fantome" data-action="reinitialiser-reponse" data-id="' + q.id + '">Rétablir</button>' : "") +
+          (perso ? '<button type="button" class="btn btn--fantome" data-action="reinitialiser-reponse" data-id="' + q.id + '">Origine</button>' : "") +
         "</div>";
       return html;
     }
 
-    if (perso && perso.texte) {
-      html += '<div class="ma-reponse"><div class="ma-reponse__tete"><span class="ma-reponse__titre">Ma réponse</span></div>' +
-        "<p>" + texteRiche(perso.texte).replace(/\n+/g, "<br>") + "</p></div>";
-    }
-
-    html += '<div class="reponse__barre" style="margin-top:16px"><span class="reponse__legende">Structure de la réponse</span></div>';
-
-    blocsReponse(q).forEach(function (b) {
+    html += blocs.map(function (b) {
       var corps = trous ? texteRicheTrous(b.texte) : texteRiche(b.texte);
-      html += '<div class="bloc-texte bloc-texte--' + b.role + '">' +
+      return '<div class="bloc-texte bloc-texte--' + b.role + '">' +
         '<span class="bloc-texte__label">' + b.libelle + "</span>" +
         "<p>" + corps.replace(/\n+/g, "<br>") + "</p>" +
       "</div>";
-    });
-
-    if (q.attentes && q.attentes.length) {
-      html += '<div class="encadre encadre--attentes"><p class="encadre__titre">Ce que le jury écoute</p><ul>' +
-        q.attentes.map(function (a) { return "<li>" + texteRiche(a) + "</li>"; }).join("") +
-      "</ul></div>";
-    }
-
-    if (q.eviter && q.eviter.length) {
-      html += '<div class="encadre encadre--eviter"><p class="encadre__titre">À éviter</p><ul>' +
-        q.eviter.map(function (a) { return "<li>" + texteRiche(a) + "</li>"; }).join("") +
-      "</ul></div>";
-    }
-
-    if (q.relances && q.relances.length) {
-      html += '<p class="reponse__sous-titre">Relances possibles</p><div class="relances">' +
-        q.relances.map(function (r) { return '<span class="relance">' + texteRiche(r) + "</span>"; }).join("") +
-      "</div>";
-    }
-
-    if (q.source) {
-      html += '<p class="source-ligne">Source : ' + echapper(q.source) + "</p>";
-    }
+    }).join("");
 
     return html;
   }
@@ -720,8 +726,8 @@
       return `<button type="button" class="segment${longueur === n ? " actif" : ""}" data-action="longueur" data-n="${n}">${n}</button>`;
     }).join("");
 
-    var couleurs = { 1: "#1cb0f6", 2: "#ff4b4b", 3: "#ce82ff", 4: "#58cc02", 5: "#ff9600", 6: "#ffc800", 7: "#2ec4b6" };
-    var emojis = { 1: "🧭", 2: "❤️", 3: "🏛️", 4: "🤝", 5: "💬", 6: "🎯", 7: "📰" };
+    var couleurs = { 1: "#1cb0f6", 2: "#ff4b4b", 3: "#ce82ff", 4: "#58cc02", 5: "#ff9600", 6: "#ffc800", 7: "#2ec4b6", 8: "#e84393" };
+    var emojis = { 1: "🧭", 2: "❤️", 3: "🏛️", 4: "🤝", 5: "💬", 6: "🎯", 7: "📰", 8: "🧾" };
     var path = Object.keys(CATEGORIES).map(function (cat) {
       var c = bilanCategorie(Number(cat));
       return `<button type="button" class="duo-node" data-action="categorie" data-cat="${cat}" data-n="5" style="--c:${couleurs[cat]}" aria-label="${echapper(CATEGORIES[cat].nom)} : ${c.travaillees} questions sur ${c.total}">
@@ -736,7 +742,7 @@
         <div>
           <p class="duo-kicker">Agent administratif principal · DGFiP</p>
           <h1 class="duo-titre">Salut,<br>prêt pour l'oral ?</h1>
-          <p class="duo-sub">100 questions, 7 catégories, pour arriver à l'aise le jour J.</p>
+          <p class="duo-sub">${BANQUE.length} questions, ${Object.keys(CATEGORIES).length} catégories, pour arriver à l'aise le jour J.</p>
         </div>
         <div class="duo-ring" style="--pct:${b.pct}" role="img" aria-label="Progression : ${b.pct} pour cent">
           <div class="duo-ring__in"><strong>${b.pct}%</strong><span>maîtrisé</span></div>
@@ -1447,15 +1453,15 @@
   function enregistrerReponse(id) {
     var zone = $("#editeur-reponse");
     if (!zone) return;
-    var texte = zone.value.trim();
-    if (!texte) { toast("Le texte est vide : écris une réponse ou annule."); return; }
+    var blocs = decouperParagraphes(zone.value);
+    if (!blocs.length) { toast("Le texte est vide : écris une réponse ou annule."); return; }
     if (!etat.reponses) etat.reponses = {};
-    etat.reponses[id] = { texte: texte, maj: new Date().toISOString() };
+    etat.reponses[id] = { blocs: blocs, maj: new Date().toISOString() };
     editId = null;
     sauver();
     rafraichirModale();
     if (etat.seance) rendreSeance();
-    toast("Ma réponse est enregistrée.");
+    toast("Réponse enregistrée · " + blocs.length + " paragraphe" + (blocs.length > 1 ? "s" : ""));
   }
 
   /* ---------------- sauvegarde fichier ---------------- */
@@ -1952,6 +1958,7 @@
       editId = null;
       sauver();
       rafraichirModale();
+      if (etat.seance) rendreSeance();
       toast("Réponse d'origine rétablie.");
     } else if (action === "niveau-banque") {
       definirNiveau(cible.getAttribute("data-id"), cible.getAttribute("data-niveau"));
