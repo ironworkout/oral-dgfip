@@ -83,12 +83,6 @@
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
   }
 
-  function texteRicheTrous(t) {
-    return echapper(t)
-      .replace(/\*\*([^*]+)\*\*/g, '<span class="trou" data-trou="1" role="button" tabindex="0" aria-label="Terme masqué, cliquer pour révéler">$1</span>')
-      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
-  }
-
   function normaliser(t) {
     return String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
@@ -154,8 +148,9 @@
       evaluations: 0,
       jours: [],
       parJour: {},
-      preferences: { trous: false },
+      preferences: {},
       reponses: {},
+      surlignages: {},
       objectifCelebre: {},
       concours: CONCOURS_DEFAUT,
       derniereSauvegarde: null,
@@ -181,9 +176,10 @@
     for (var k in base) if (!(k in o)) o[k] = base[k];
     if (!o.questions || typeof o.questions !== "object" || Array.isArray(o.questions)) o.questions = {};
     if (!o.parJour || typeof o.parJour !== "object" || Array.isArray(o.parJour)) o.parJour = {};
-    if (!o.preferences || typeof o.preferences !== "object") o.preferences = { trous: false };
-    if (typeof o.preferences.trous !== "boolean") o.preferences.trous = false;
+    if (!o.preferences || typeof o.preferences !== "object" || Array.isArray(o.preferences)) o.preferences = {};
+    if ("trous" in o.preferences) delete o.preferences.trous;
     if (!o.reponses || typeof o.reponses !== "object" || Array.isArray(o.reponses)) o.reponses = {};
+    if (!o.surlignages || typeof o.surlignages !== "object" || Array.isArray(o.surlignages)) o.surlignages = {};
     if (!o.objectifCelebre || typeof o.objectifCelebre !== "object") o.objectifCelebre = {};
     if (!o.jours || !Array.isArray(o.jours)) o.jours = [];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(o.concours || "")) o.concours = CONCOURS_DEFAUT;
@@ -232,7 +228,7 @@
     var jour = aujourdhui();
     var actives = liste.filter(function (q) {
       var f = etat.questions[q.id];
-      return !(f && f.classee);
+      return !estMasquee(f);
     });
     actives.forEach(function (q) {
       var f = etat.questions[q.id];
@@ -278,12 +274,16 @@
     if (!etat.questions[id]) {
       etat.questions[id] = {
         niveau: null, derniereRevision: null, prochaineRevision: null,
-        nbTravaux: 0, serie: 0, intervalle: null, historique: [], classee: false
+        nbTravaux: 0, serie: 0, intervalle: null, historique: [], classee: false, corbeille: false
       };
     }
     var f = etat.questions[id];
     if (!f.historique) f.historique = [];
     return f;
+  }
+
+  function estMasquee(f) {
+    return !!(f && (f.classee || f.corbeille));
   }
 
   function estReportee(f) {
@@ -357,7 +357,7 @@
     var notes = [];
     BANQUE.forEach(function (q) {
       var f = etat.questions[q.id];
-      if (f && !f.classee && f.historique && f.historique.length) {
+      if (f && !estMasquee(f) && f.historique && f.historique.length) {
         notes.push(f.historique[f.historique.length - 1]);
       }
     });
@@ -387,7 +387,7 @@
   function questionsActives() {
     return BANQUE.filter(function (q) {
       var f = etat.questions[q.id];
-      return !(f && f.classee);
+      return !estMasquee(f);
     });
   }
 
@@ -399,7 +399,7 @@
     var j = aujourdhui();
     return BANQUE.filter(function (q) {
       var f = etat.questions[q.id];
-      return f && !f.classee && f.niveau && f.prochaineRevision && f.prochaineRevision <= j;
+      return f && !estMasquee(f) && f.niveau && f.prochaineRevision && f.prochaineRevision <= j;
     });
   }
 
@@ -481,7 +481,7 @@
     for (var i3 = 0; i3 < pool.length && choix.length < n; i3++) prendre(pool[i3], false, null);
     for (var k = 0; k < pool.length && choix.length < n; k++) prendre(pool[k], true, null);
 
-    var secours = melanger(BANQUE);
+    var secours = melanger(questionsDisponibles());
     for (var f2 = 0; f2 < secours.length && choix.length < n; f2++) {
       if (!deja[secours[f2].id] && !estReportee(etat.questions[secours[f2].id])) {
         choix.push(secours[f2]);
@@ -523,7 +523,7 @@
   function lancerSeance(mode, questions) {
     questions = (questions || []).filter(function (q) {
       var f = etat.questions[q.id];
-      return !(f && f.classee) && !estReportee(f);
+      return !estMasquee(f) && !estReportee(f);
     });
     if (!questions.length) {
       toast("Aucune question disponible pour ce mode.");
@@ -631,6 +631,12 @@
     '<path d="M12 15V3.5"/><path d="M8.5 7L12 3.5 15.5 7"/>' +
     '<path d="M5.5 13.5v6a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-6"/></svg>';
 
+  var ICONE_POUBELLE =
+    '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/>' +
+    '<path d="M10 11v5"/><path d="M14 11v5"/></svg>';
+
   function reponsePerso(q) {
     var r = etat.reponses && etat.reponses[q.id];
     if (!r) return null;
@@ -680,7 +686,6 @@
   function rendreReponse(q, options) {
     var opts = options || {};
     var edition = !!opts.edition;
-    var trous = etat.preferences.trous && !edition;
     var perso = reponsePerso(q);
     var blocs = blocsReponse(q);
     var html = "";
@@ -689,7 +694,6 @@
       '<span class="reponse__legende">' + (edition ? "Modifier la réponse" : (perso ? "Ma réponse · annotée" : "Réponse modèle")) + "</span>" +
       '<div class="reponse__outils">' +
         (edition ? "" :
-          '<button type="button" class="mini-btn ' + (trous ? "actif" : "") + '" data-action="trous">Mots masqués</button>' +
           '<button type="button" class="mini-btn" data-action="editer" data-id="' + q.id + '">Modifier</button>' +
           '<button type="button" class="mini-btn mini-btn--ia" data-action="partager" data-id="' + q.id + '" aria-label="Copier la question et la réponse pour une IA" title="Copier la question et la réponse pour une IA">' + ICONE_PARTAGE + " Copier pour l'IA</button>" +
           (perso ? '<button type="button" class="mini-btn" data-action="reinitialiser-reponse" data-id="' + q.id + '">Origine</button>' : "")) +
@@ -709,15 +713,184 @@
       return html;
     }
 
-    html += blocs.map(function (b) {
-      var corps = trous ? texteRicheTrous(b.texte) : texteRiche(b.texte);
+    html += '<div class="surlignage__barre">' +
+      '<span class="surlignage__label">Surligner</span>' +
+      '<span class="surlignage__stylos">' +
+        ["jaune", "vert", "rose", "bleu"].map(function (c) {
+          return '<button type="button" class="stylo stylo--' + c + '" data-action="surligner" data-id="' + q.id + '" data-couleur="' + c + '" title="Surligner en ' + c + '" aria-label="Surligner en ' + c + '"><span class="stylo__trait"></span></button>';
+        }).join("") +
+        '<button type="button" class="stylo stylo--gomme" data-action="effacer-surlignage" data-id="' + q.id + '" title="Gomme : effacer le surlignage sélectionné" aria-label="Effacer le surlignage sélectionné">Gomme</button>' +
+      "</span>" +
+      '<span class="surlignage__aide">Sélectionne un passage, puis un stylo.</span>' +
+    "</div>";
+
+    html += '<div class="reponse__contenu" data-reponse="' + q.id + '">';
+    html += blocs.map(function (b, i) {
       return '<div class="bloc-texte bloc-texte--' + b.role + '">' +
         '<span class="bloc-texte__label">' + b.libelle + "</span>" +
-        "<p>" + corps.replace(/\n+/g, "<br>") + "</p>" +
+        '<p data-bloc="' + i + '">' + texteRiche(b.texte).replace(/\n+/g, "<br>") + "</p>" +
       "</div>";
     }).join("");
+    html += "</div>";
 
     return html;
+  }
+
+  /* ---------------- surlignage de la réponse ---------------- */
+
+  var COULEURS_SURLIGNAGE = { jaune: true, vert: true, rose: true, bleu: true };
+  var selectionMemorisee = null;
+
+  function surlignagesDe(id) {
+    var liste = etat.surlignages && etat.surlignages[id];
+    if (!Array.isArray(liste)) return [];
+    return liste.filter(function (s) {
+      return s && typeof s.bloc === "number" && typeof s.debut === "number" &&
+        typeof s.fin === "number" && s.fin > s.debut && COULEURS_SURLIGNAGE[s.couleur];
+    });
+  }
+
+  function enregistrerSurlignages(id, liste) {
+    if (!etat.surlignages) etat.surlignages = {};
+    if (liste.length) etat.surlignages[id] = liste;
+    else delete etat.surlignages[id];
+    sauver();
+  }
+
+  function ajouterSurlignage(id, bloc, debut, fin, couleur) {
+    var propre = [];
+    surlignagesDe(id).forEach(function (s) {
+      if (s.bloc !== bloc || s.fin <= debut || s.debut >= fin) { propre.push(s); return; }
+      if (s.debut < debut) propre.push({ bloc: bloc, debut: s.debut, fin: debut, couleur: s.couleur });
+      if (s.fin > fin) propre.push({ bloc: bloc, debut: fin, fin: s.fin, couleur: s.couleur });
+    });
+    propre.push({ bloc: bloc, debut: debut, fin: fin, couleur: couleur });
+    propre.sort(function (a, b) { return a.bloc - b.bloc || a.debut - b.debut; });
+    enregistrerSurlignages(id, propre);
+  }
+
+  function retirerSurlignage(id, bloc, debut, fin) {
+    var propre = [];
+    surlignagesDe(id).forEach(function (s) {
+      if (s.bloc !== bloc || s.fin <= debut || s.debut >= fin) { propre.push(s); return; }
+      if (s.debut < debut) propre.push({ bloc: bloc, debut: s.debut, fin: debut, couleur: s.couleur });
+      if (s.fin > fin) propre.push({ bloc: bloc, debut: fin, fin: s.fin, couleur: s.couleur });
+    });
+    enregistrerSurlignages(id, propre);
+  }
+
+  function plageDepuisRange(p, range) {
+    var pre = document.createRange();
+    pre.selectNodeContents(p);
+    pre.setEnd(range.startContainer, range.startOffset);
+    var debut = pre.toString().length;
+    var preFin = document.createRange();
+    preFin.selectNodeContents(p);
+    preFin.setEnd(range.endContainer, range.endOffset);
+    var fin = preFin.toString().length;
+    if (debut > fin) { var tampon = debut; debut = fin; fin = tampon; }
+    var texte = p.textContent.slice(debut, fin);
+    var gauche = (texte.match(/^\s+/) || [""])[0].length;
+    var droite = (texte.match(/\s+$/) || [""])[0].length;
+    debut += gauche;
+    fin -= droite;
+    if (fin <= debut) return null;
+    return { bloc: Number(p.getAttribute("data-bloc")), debut: debut, fin: fin };
+  }
+
+  function plageSelection(id) {
+    var sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+    var range = sel.getRangeAt(0);
+    var debutEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentNode;
+    var finEl = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentNode;
+    var pDebut = debutEl && debutEl.closest ? debutEl.closest("p[data-bloc]") : null;
+    var pFin = finEl && finEl.closest ? finEl.closest("p[data-bloc]") : null;
+    if (!pDebut || pDebut !== pFin) return null;
+    var conteneur = pDebut.closest("[data-reponse]");
+    if (!conteneur || conteneur.getAttribute("data-reponse") !== id) return null;
+    return plageDepuisRange(pDebut, range);
+  }
+
+  function envelopperPlage(p, debut, fin, couleur) {
+    var promeneur = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null, false);
+    var noeuds = [];
+    var noeud;
+    while ((noeud = promeneur.nextNode())) noeuds.push(noeud);
+    var position = 0;
+    noeuds.forEach(function (texteNoeud) {
+      var longueur = texteNoeud.nodeValue.length;
+      var debutNoeud = position;
+      var finNoeud = position + longueur;
+      position = finNoeud;
+      var a = Math.max(debut, debutNoeud);
+      var b = Math.min(fin, finNoeud);
+      if (a >= b) return;
+      var cible = texteNoeud;
+      var localDebut = a - debutNoeud;
+      var localFin = b - debutNoeud;
+      if (localDebut > 0) {
+        cible = cible.splitText(localDebut);
+        localFin -= localDebut;
+      }
+      if (localFin < cible.nodeValue.length) cible.splitText(localFin);
+      var marque = document.createElement("mark");
+      marque.className = "surlignage surlignage--" + couleur;
+      cible.parentNode.insertBefore(marque, cible);
+      marque.appendChild(cible);
+    });
+  }
+
+  function appliquerSurlignages(id, racine) {
+    if (!racine) return;
+    var conteneur = racine.matches && racine.matches("[data-reponse]")
+      ? racine
+      : racine.querySelector('[data-reponse="' + id + '"]');
+    if (!conteneur) return;
+    surlignagesDe(id).forEach(function (s) {
+      var p = conteneur.querySelector('p[data-bloc="' + s.bloc + '"]');
+      if (p) envelopperPlage(p, s.debut, s.fin, s.couleur);
+    });
+  }
+
+  function retirerSurlignagesDOM(racine) {
+    if (!racine) return;
+    Array.prototype.slice.call(racine.querySelectorAll("mark.surlignage")).forEach(function (marque) {
+      var parent = marque.parentNode;
+      while (marque.firstChild) parent.insertBefore(marque.firstChild, marque);
+      parent.removeChild(marque);
+      parent.normalize();
+    });
+  }
+
+  function majSurlignagesDOM(id) {
+    var conteneur = document.querySelector('[data-reponse="' + id + '"]');
+    if (!conteneur) return;
+    retirerSurlignagesDOM(conteneur);
+    appliquerSurlignages(id, conteneur);
+  }
+
+  function surlignerSelection(id, couleur) {
+    if (!COULEURS_SURLIGNAGE[couleur]) return;
+    var plage = selectionMemorisee && selectionMemorisee.id === id
+      ? selectionMemorisee.plage
+      : plageSelection(id);
+    selectionMemorisee = null;
+    if (!plage) { toast("Sélectionne un passage dans un seul paragraphe, puis clique un stylo."); return; }
+    ajouterSurlignage(id, plage.bloc, plage.debut, plage.fin, couleur);
+    majSurlignagesDOM(id);
+    toast("Surlignage enregistré.");
+  }
+
+  function effacerSurlignageSelection(id) {
+    var plage = selectionMemorisee && selectionMemorisee.id === id
+      ? selectionMemorisee.plage
+      : plageSelection(id);
+    selectionMemorisee = null;
+    if (!plage) { toast("Sélectionne le passage surligné à effacer."); return; }
+    retirerSurlignage(id, plage.bloc, plage.debut, plage.fin);
+    majSurlignagesDOM(id);
+    toast("Surlignage effacé.");
   }
 
   /* ---------------- rendu : accueil ---------------- */
@@ -925,6 +1098,7 @@
         '<div class="seance__actions-secondaires">' +
           '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
           '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
+          '<button type="button" class="mini-btn mini-btn--poubelle" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>' +
         "</div>";
     } else {
       html += '<div class="carte carte--reponse">' + rendreReponse(q, {}) + "</div>" +
@@ -945,11 +1119,13 @@
         '<div class="seance__actions-secondaires">' +
           '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
           '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
+          '<button type="button" class="mini-btn mini-btn--poubelle" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>' +
         "</div>";
     }
 
     html += "</div></div>";
     zone.innerHTML = html;
+    appliquerSurlignages(q.id, zone);
     afficherChrono();
   }
 
@@ -1064,6 +1240,7 @@
   /* ---------------- rendu : banque ---------------- */
 
   function niveauBadge(f) {
+    if (f && f.corbeille) return '<span class="badge badge--corbeille">Corbeille</span>';
     if (f && f.classee) return '<span class="badge badge--classee">Classée</span>';
     if (!f || !f.niveau) return '<span class="badge">Nouvelle</span>';
     var info = NIVEAU[f.niveau];
@@ -1073,6 +1250,10 @@
   function rendreBanque() {
     var zone = $("#ecran-banque");
     if (!zone) return;
+    var nbCorbeille = BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return f && f.corbeille;
+    }).length;
 
     var optionsCat = '<option value="0">Toutes les catégories</option>' +
       Object.keys(CATEGORIES).map(function (c) {
@@ -1089,12 +1270,13 @@
       ["encours", "presque", "pret"].map(function (n) {
         return '<option value="' + n + '"' + (n === filtreNiveau ? " selected" : "") + ">" + NIVEAU[n].label + "</option>";
       }).join("") +
-      '<option value="classee"' + (filtreNiveau === "classee" ? " selected" : "") + ">Classées</option>";
+      '<option value="classee"' + (filtreNiveau === "classee" ? " selected" : "") + ">Classées</option>" +
+      '<option value="corbeille"' + (filtreNiveau === "corbeille" ? " selected" : "") + ">Corbeille" + (nbCorbeille ? " (" + nbCorbeille + ")" : "") + "</option>";
 
     zone.innerHTML = '<div class="page">' +
       '<span class="etiquette">Banque de questions</span>' +
       '<h1 class="titre-page">Les ' + BANQUE.length + " questions.</h1>" +
-      '<p class="sous-titre">Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées, et ne sont plus proposées.</p>' +
+      '<p class="sous-titre">Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.</p>' +
       '<div class="legende-marqueurs" aria-label="Légende des types de questions">' +
         '<span><span class="marqueur marqueur--3">■</span>Connaissance</span>' +
         '<span><span class="marqueur marqueur--1">▲</span>Motivation</span>' +
@@ -1113,6 +1295,7 @@
           '<select class="champ" id="filtre-niveau">' + optionsNiveau + "</select>" +
         "</div>" +
         '<div class="banque__compte"><span id="compte-banque"></span>' +
+          (nbCorbeille && filtreNiveau !== "corbeille" ? '<button type="button" class="mini-btn mini-btn--poubelle" data-action="voir-corbeille">' + ICONE_POUBELLE + ' Corbeille · ' + nbCorbeille + '</button>' : "") +
           '<button type="button" class="mini-btn" data-action="reset-filtres">Réinitialiser</button></div>' +
         '<div class="liste-questions" id="liste-banque"></div>' +
       "</div>" +
@@ -1137,12 +1320,17 @@
       if (filtrePartie && q.cat !== filtrePartie) return false;
       if (filtreStatut !== "tous" && q.statut !== filtreStatut) return false;
       var f = etat.questions[q.id];
-      if (filtreNiveau === "classee") {
-        if (!(f && f.classee)) return false;
-      } else if (filtreNiveau === "nouvelle") {
-        if (f && (f.niveau || f.classee)) return false;
-      } else if (filtreNiveau !== "tous") {
-        if (!f || f.niveau !== filtreNiveau || f.classee) return false;
+      if (filtreNiveau === "corbeille") {
+        if (!(f && f.corbeille)) return false;
+      } else {
+        if (f && f.corbeille) return false;
+        if (filtreNiveau === "classee") {
+          if (!(f && f.classee)) return false;
+        } else if (filtreNiveau === "nouvelle") {
+          if (f && (f.niveau || f.classee)) return false;
+        } else if (filtreNiveau !== "tous") {
+          if (!f || f.niveau !== filtreNiveau || f.classee) return false;
+        }
       }
       if (!r) return true;
       var texte = normaliser([
@@ -1152,29 +1340,43 @@
     });
 
     var classees = BANQUE.filter(function (q) {
-      return etat.questions[q.id] && etat.questions[q.id].classee;
+      var f = etat.questions[q.id];
+      return f && f.classee && !f.corbeille;
+    }).length;
+    var corbeillees = BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return f && f.corbeille;
     }).length;
     compte.textContent = pluriel(resultats.length, "question") + " sur " + BANQUE.length +
-      (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "");
+      (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "") +
+      (corbeillees ? " · " + corbeillees + " dans la corbeille" : "");
 
     if (!resultats.length) {
-      liste.innerHTML = '<p class="vide">Aucune question ne correspond à cette recherche.</p>';
+      liste.innerHTML = '<p class="vide">' + (filtreNiveau === "corbeille" ? "La corbeille est vide." : "Aucune question ne correspond à cette recherche.") + '</p>';
       return;
     }
 
     liste.innerHTML = resultats.map(function (q) {
       var f = etat.questions[q.id];
-      var classee = !!(f && f.classee);
-      var revue = f && f.prochaineRevision && !classee ? " · revue " + dateCourte(f.prochaineRevision) : "";
-      return '<button type="button" class="ligne-question' + (classee ? " classee" : "") + '" data-question="' + q.id + '" data-cat="' + q.cat + '">' +
-        '<span class="ligne-question__corps">' +
-          '<span class="ligne-question__q">' + marqueurQuestion(q) + echapper(q.question) + "</span>" +
-          '<span class="ligne-question__m"><span class="ligne-question__cat">' + CATEGORIES[q.cat].court + "</span><span>" + echapper(q.theme) + "</span>" +
-            (q.statut !== "probable" ? "<span>·</span><span>" + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
-            "<span>" + revue + "</span></span>" +
-        "</span>" +
-        niveauBadge(f) +
-      "</button>";
+      var enCorbeille = !!(f && f.corbeille);
+      var classee = !!(f && f.classee && !enCorbeille);
+      var revue = f && f.prochaineRevision && !classee && !enCorbeille ? " · revue " + dateCourte(f.prochaineRevision) : "";
+      var classes = "ligne-question" + (classee ? " classee" : "") + (enCorbeille ? " corbeille" : "");
+      var action = enCorbeille
+        ? '<button type="button" class="ligne-question__poubelle ligne-question__poubelle--restaurer" data-action="restaurer" data-id="' + q.id + '" title="Restaurer cette question" aria-label="Restaurer cette question">↩</button>'
+        : '<button type="button" class="ligne-question__poubelle" data-action="corbeille" data-id="' + q.id + '" title="Mettre cette question à la poubelle" aria-label="Mettre cette question à la poubelle">' + ICONE_POUBELLE + '</button>';
+      return '<div class="' + classes + '" data-cat="' + q.cat + '">' +
+        '<button type="button" class="ligne-question__ouvrir" data-question="' + q.id + '">' +
+          '<span class="ligne-question__corps">' +
+            '<span class="ligne-question__q">' + marqueurQuestion(q) + echapper(q.question) + "</span>" +
+            '<span class="ligne-question__m"><span class="ligne-question__cat">' + CATEGORIES[q.cat].court + "</span><span>" + echapper(q.theme) + "</span>" +
+              (q.statut !== "probable" ? "<span>·</span><span>" + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
+              "<span>" + revue + "</span></span>" +
+          "</span>" +
+          niveauBadge(f) +
+        "</button>" +
+        action +
+      "</div>";
     }).join("");
   }
 
@@ -1469,6 +1671,7 @@
     var q = parId(modaleId);
     if (!q) return;
     $("#modale-reponse").innerHTML = rendreReponse(q, { edition: editId === q.id });
+    appliquerSurlignages(q.id, $("#modale-reponse"));
     $("#modale-niveaux").innerHTML = editId === q.id ? "" : rendreNiveauxBanque(q);
     if (editId === q.id) {
       var ta = $("#editeur-reponse");
@@ -1478,10 +1681,16 @@
 
   function rendreNiveauxBanque(q) {
     var f = etat.questions[q.id] || {};
+    if (f.corbeille) {
+      return '<p class="niveaux__titre">Dans la corbeille</p>' +
+        '<p class="bloc__aide">Elle ne figure plus dans la banque ni dans les séances. Tu peux la restaurer à tout moment.</p>' +
+        '<button type="button" class="mini-btn classeur-btn" data-action="restaurer" data-id="' + q.id + '">↩ Restaurer cette question</button>';
+    }
     if (f.classee) {
       return '<p class="niveaux__titre">Question classée</p>' +
         '<p class="bloc__aide">Elle reste dans la banque, barrée, et ne sera plus proposée dans les séances.</p>' +
-        '<button type="button" class="mini-btn classeur-btn" data-action="reclasser" data-id="' + q.id + '">Réactiver cette question</button>';
+        '<button type="button" class="mini-btn classeur-btn" data-action="reclasser" data-id="' + q.id + '">Réactiver cette question</button>' +
+        '<button type="button" class="mini-btn mini-btn--poubelle classeur-btn" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>';
     }
     var actuel = f.niveau || null;
     return '<p class="niveaux__titre">Ton niveau</p><div class="niveaux__grille">' +
@@ -1495,7 +1704,8 @@
       }).join("") +
     "</div>" +
     (f.prochaineRevision ? '<p class="pied-reponse__info" style="margin-top:10px">Prochaine revue : ' + dateCourte(f.prochaineRevision) + " · " + f.intervalle + " jour" + (f.intervalle > 1 ? "s" : "") + "</p>" : "") +
-    '<button type="button" class="mini-btn classeur-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>';
+    '<button type="button" class="mini-btn classeur-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
+    '<button type="button" class="mini-btn mini-btn--poubelle classeur-btn" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>';
   }
 
   function fermerModale() {
@@ -1518,6 +1728,19 @@
     toast("Niveau enregistré : " + NIVEAU[niveau].label + " · revue le " + dateCourte(f.prochaineRevision));
   }
 
+  function retirerDeLaSeance(id) {
+    var s = etat.seance;
+    if (!s || s.finie) return false;
+    var i = s.ids.indexOf(id);
+    if (i === -1) return false;
+    s.ids.splice(i, 1);
+    if (s.evaluations) delete s.evaluations[id];
+    if (!s.ids.length) { etat.seance = null; return true; }
+    if (i < s.index) s.index--;
+    else if (i === s.index && s.index >= s.ids.length) s.index = s.ids.length - 1;
+    return false;
+  }
+
   function classerQuestion(id) {
     var q = parId(id);
     if (!q) return;
@@ -1525,31 +1748,63 @@
     var f = fiche(id);
     f.classee = true;
     f.classeeLe = aujourdhui();
-    var s = etat.seance;
-    if (s && !s.finie && s.ids.indexOf(id) !== -1) {
-      var i = s.ids.indexOf(id);
-      s.ids.splice(i, 1);
-      if (s.evaluations && s.evaluations[id]) delete s.evaluations[id];
-      if (!s.ids.length) {
-        etat.seance = null;
-        sauver();
-        fermerModale();
-        if (ecran === "seance") afficher("accueil");
-        else if (ecran === "banque") rendreBanque();
-        else rendreAccueil();
-        toast("Question classée. La séance est terminée.");
-        return;
-      }
-      if (i < s.index) s.index--;
-      else if (i === s.index && s.index >= s.ids.length) s.index = s.ids.length - 1;
-    }
+    var seanceTerminee = retirerDeLaSeance(id);
     sauver();
     fermerModale();
+    if (seanceTerminee) {
+      if (ecran === "seance") afficher("accueil");
+      else if (ecran === "banque") rendreBanque();
+      else rendreAccueil();
+      majEntete();
+      toast("Question classée. La séance est terminée.");
+      return;
+    }
     if (ecran === "seance") rendreSeance();
     else if (ecran === "banque") rendreBanque();
     else if (ecran === "accueil") rendreAccueil();
     majEntete();
     toast("Question classée : elle ne sera plus proposée.");
+  }
+
+  function mettreALaCorbeille(id) {
+    var q = parId(id);
+    if (!q) return;
+    var ecran = document.body.dataset.ecran;
+    var f = fiche(id);
+    f.corbeille = true;
+    f.corbeilleLe = aujourdhui();
+    delete f.classee;
+    delete f.classeeLe;
+    var seanceTerminee = retirerDeLaSeance(id);
+    sauver();
+    fermerModale();
+    revele = false;
+    if (seanceTerminee) {
+      if (ecran === "seance") afficher("accueil");
+      else if (ecran === "banque") rendreBanque();
+      else rendreAccueil();
+      majEntete();
+      toast("Question mise à la poubelle. La séance est terminée.");
+      return;
+    }
+    if (ecran === "seance") rendreSeance();
+    else if (ecran === "banque") rendreBanque();
+    else if (ecran === "accueil") rendreAccueil();
+    majEntete();
+    toast("Question mise à la poubelle. Restaure-la depuis la corbeille.");
+  }
+
+  function restaurerQuestion(id) {
+    var f = etat.questions[id];
+    if (!f || !f.corbeille) return;
+    delete f.corbeille;
+    delete f.corbeilleLe;
+    sauver();
+    if (modaleId === id) rafraichirModale();
+    if (document.body.dataset.ecran === "banque") rendreBanque();
+    else if (document.body.dataset.ecran === "accueil") rendreAccueil();
+    majEntete();
+    toast("Question restaurée : elle revient dans la banque et les séances.");
   }
 
   function reclasserQuestion(id) {
@@ -1570,8 +1825,11 @@
     if (!zone) return;
     var blocs = decouperParagraphes(zone.value);
     if (!blocs.length) { toast("Le texte est vide : écris une réponse ou annule."); return; }
+    var q = parId(id);
+    var avant = q ? (reponsePerso(q) || []).join("\n\n") : "";
     if (!etat.reponses) etat.reponses = {};
     etat.reponses[id] = { blocs: blocs, maj: new Date().toISOString() };
+    if (avant !== blocs.join("\n\n") && etat.surlignages) delete etat.surlignages[id];
     editId = null;
     sauver();
     rafraichirModale();
@@ -2013,10 +2271,25 @@
 
   /* ---------------- événements ---------------- */
 
-  document.addEventListener("click", function (e) {
-    var trou = e.target.closest ? e.target.closest(".trou") : null;
-    if (trou) { trou.classList.toggle("ouvert"); return; }
+  document.addEventListener("selectionchange", function () {
+    var sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+    var range = sel.getRangeAt(0);
+    var debutEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentNode;
+    var p = debutEl && debutEl.closest ? debutEl.closest("p[data-bloc]") : null;
+    var conteneur = p ? p.closest("[data-reponse]") : null;
+    if (!p || !conteneur) return;
+    var plage = plageDepuisRange(p, range);
+    if (plage) selectionMemorisee = { id: conteneur.getAttribute("data-reponse"), plage: plage };
+  });
 
+  document.addEventListener("mousedown", function (e) {
+    var bouton = e.target.closest ? e.target.closest('[data-action="surligner"], [data-action="effacer-surlignage"]') : null;
+    if (!bouton) { selectionMemorisee = null; return; }
+    e.preventDefault();
+  });
+
+  document.addEventListener("click", function (e) {
     var nav = e.target.closest("[data-nav]");
     if (nav) {
       e.preventDefault();
@@ -2097,18 +2370,12 @@
       sauvegarderDansDrive(false);
     } else if (action === "drive-charger") {
       chargerDepuisDrive();
-    } else if (action === "trous") {
-      etat.preferences.trous = !etat.preferences.trous;
-      sauver();
-      if (modaleId) rafraichirModale();
-      if (etat.seance) rendreSeance();
     } else if (action === "partager") {
       partagerReponse(id);
     } else if (action === "editer") {
       var cibleId = cible.getAttribute("data-id") || modaleId;
       if (!modaleId && cibleId) ouvrirModale(cibleId);
       editId = cibleId;
-      if (etat.preferences.trous) { etat.preferences.trous = false; sauver(); }
       rafraichirModale();
     } else if (action === "annuler-edition") {
       editId = null;
@@ -2117,6 +2384,7 @@
       enregistrerReponse(id || modaleId);
     } else if (action === "reinitialiser-reponse") {
       if (etat.reponses) delete etat.reponses[id || modaleId];
+      if (etat.surlignages) delete etat.surlignages[id || modaleId];
       editId = null;
       sauver();
       rafraichirModale();
@@ -2128,6 +2396,17 @@
       classerQuestion(id);
     } else if (action === "reclasser") {
       reclasserQuestion(id);
+    } else if (action === "corbeille") {
+      mettreALaCorbeille(id || modaleId);
+    } else if (action === "restaurer") {
+      restaurerQuestion(id || modaleId);
+    } else if (action === "voir-corbeille") {
+      filtreNiveau = "corbeille";
+      rendreBanque();
+    } else if (action === "surligner") {
+      surlignerSelection(id || modaleId, cible.getAttribute("data-couleur"));
+    } else if (action === "effacer-surlignage") {
+      effacerSurlignageSelection(id || modaleId);
     } else if (action === "reset-filtres") {
       recherche = ""; filtrePartie = 0; filtreStatut = "tous"; filtreNiveau = "tous";
       rendreBanque();

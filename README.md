@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-126 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
+126 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -48,7 +48,7 @@ assets/icone-*.png         icônes
   question: "…",
   duree: 75,                 // secondes conseillées
   enjeu: "…",                // pourquoi le jury pose la question
-  reponse: ["…", "…"],       // paragraphes ; **gras** masquable
+  reponse: ["…", "…"],       // paragraphes ; **gras**
   attentes: ["…"],
   eviter: ["…"],
   relances: ["…"],
