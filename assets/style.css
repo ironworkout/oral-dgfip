@@ -809,6 +809,17 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
 .mini-btn:hover { color: var(--encre-2); }
 .mini-btn.actif { background: var(--vert-tres-clair); border-color: var(--vert); color: var(--vert-fonce); }
 
+.mini-btn--ia {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bleu-clair);
+  border-color: #cfe0ff;
+  color: var(--bleu-fonce);
+}
+.mini-btn--ia:hover { color: var(--bleu-fonce); border-color: var(--bleu); }
+.mini-btn--ia svg { flex: 0 0 auto; }
+
 /* ---------- séance ---------- */
 
 .seance {

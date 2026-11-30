@@ -608,6 +608,12 @@
 
   /* Réponse personnelle : elle remplace la réponse modèle dès qu'elle existe.
      Les anciennes sauvegardes stockaient un seul bloc de texte : on le découpe. */
+  var ICONE_PARTAGE =
+    '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 15V3.5"/><path d="M8.5 7L12 3.5 15.5 7"/>' +
+    '<path d="M5.5 13.5v6a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-6"/></svg>';
+
   function reponsePerso(q) {
     var r = etat.reponses && etat.reponses[q.id];
     if (!r) return null;
@@ -668,6 +674,7 @@
         (edition ? "" :
           '<button type="button" class="mini-btn ' + (trous ? "actif" : "") + '" data-action="trous">Mots masqués</button>' +
           '<button type="button" class="mini-btn" data-action="editer" data-id="' + q.id + '">Modifier</button>' +
+          '<button type="button" class="mini-btn mini-btn--ia" data-action="partager" data-id="' + q.id + '" aria-label="Copier la question et la réponse pour une IA" title="Copier la question et la réponse pour une IA">' + ICONE_PARTAGE + " Copier pour l'IA</button>" +
           (perso ? '<button type="button" class="mini-btn" data-action="reinitialiser-reponse" data-id="' + q.id + '">Origine</button>' : "")) +
       "</div>" +
     "</div>";
@@ -1549,6 +1556,51 @@
     toast("Réponse enregistrée · " + blocs.length + " paragraphe" + (blocs.length > 1 ? "s" : ""));
   }
 
+  /* Prépare un texte prêt à coller dans une IA : contexte, question, réponse
+     actuelle et notions attendues, puis la demande de reformulation. */
+  function textePourIA(q) {
+    var corps = blocsReponse(q).map(function (b) { return b.libelle + " — " + b.texte; }).join("\n\n");
+    return "Contexte : je prépare l'oral d'admission d'agent administratif principal des Finances publiques (DGFiP). " +
+      "C'est un entretien avec un jury : présentation, motivations, connaissances de la DGFiP et mises en situation. " +
+      "Je veux des réponses simples, directes et concrètes, en français courant, sans jargon inutile.\n\n" +
+      "Catégorie : " + CATEGORIES[q.cat].nom + " · " + q.theme + "\n\n" +
+      "Question : " + q.question + "\n\n" +
+      "Réponse type à retravailler :\n\n" + corps + "\n\n" +
+      (q.motsCles && q.motsCles.length ? "Notions attendues : " + q.motsCles.join(" · ") + "\n\n" : "") +
+      "Peux-tu m'en proposer une version plus simple et une version plus complète, en gardant le même plan et à peu près la même longueur ? " +
+      "Termine par les points que le jury attend le plus.";
+  }
+
+  function copieSecours(texte, retour) {
+    var zone = document.createElement("textarea");
+    zone.value = texte;
+    zone.setAttribute("readonly", "");
+    zone.style.position = "fixed";
+    zone.style.top = "-2000px";
+    document.body.appendChild(zone);
+    zone.select();
+    zone.setSelectionRange(0, texte.length);
+    var reussi = false;
+    try { reussi = document.execCommand("copy"); } catch (e) { reussi = false; }
+    zone.remove();
+    retour(reussi);
+  }
+
+  function partagerReponse(id) {
+    var q = parId(id);
+    if (!q) return;
+    var texte = textePourIA(q);
+    var fini = function (ok) {
+      if (ok) toast("Question et réponse copiées. Colle-les dans ton IA, puis demande une version plus simple ou plus complète.");
+      else toast("Copie automatique impossible : sélectionne le texte et copie-le à la main.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(texte).then(function () { fini(true); }, function () { copieSecours(texte, fini); });
+    } else {
+      copieSecours(texte, fini);
+    }
+  }
+
   /* ---------------- sauvegarde fichier ---------------- */
 
   function paquetSauvegarde() {
@@ -2027,6 +2079,8 @@
       sauver();
       if (modaleId) rafraichirModale();
       if (etat.seance) rendreSeance();
+    } else if (action === "partager") {
+      partagerReponse(id);
     } else if (action === "editer") {
       var cibleId = cible.getAttribute("data-id") || modaleId;
       if (!modaleId && cibleId) ouvrirModale(cibleId);
