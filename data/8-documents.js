@@ -51,7 +51,7 @@ window.DOCUMENTS = [
     points: [
       "Le SIP gère l'impôt sur le revenu, la taxe foncière, la taxe d'habitation et les contributions sociales.",
       "Avril à juin : campagne déclarative ; juillet-août : avis d'imposition ; septembre-décembre : soldes et paiements.",
-      "La CSG et la CRDS sont recouvrées avec l'impôt sur le revenu."
+      "La CSG et la CRDS dues sur les revenus du patrimoine sont recouvrées avec l'impôt sur le revenu."
     ],
     image: "documents/guide/p05-sip-chiffres-calendrier.jpg",
     vignette: "documents/_vignettes/guide-p05-sip-chiffres-calendrier.jpg",
@@ -328,7 +328,7 @@ window.DOCUMENTS = [
     resume: "Le dépliant officiel de la déclaration de travaux en vue du paiement des taxes d'urbanisme.",
     points: [
       "À déclarer dans les 90 jours suivant l'achèvement des travaux.",
-      "La taxe d'aménagement et la taxe d'archéologie préventive financent les équipements publics.",
+      "La taxe d'aménagement finance les équipements publics rendus nécessaires par l'urbanisation ; la taxe d'archéologie préventive finance les diagnostics et fouilles archéologiques.",
       "La déclaration se fait en ligne, avec les justificatifs de surface."
     ],
     image: "documents/officiels/taxes-urbanisme-tu2025.jpg",
