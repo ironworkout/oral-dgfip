@@ -71,7 +71,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Notion souvent confondue avec la neutralité : le jury vérifie que vous savez la définir et l'appliquer.",
     reponse: [
       "Le devoir de réserve est l'obligation de **mesure dans l'expression publique** de ses opinions, en particulier politiques, syndicales ou religieuses, lorsque cette expression peut être rattachée à l'administration ou porter atteinte à sa neutralité et à sa réputation.",
-      "Il ne supprime pas la liberté d'opinion ni l'engagement syndical : un agent peut voter, adhérer, manifester ou s'exprimer, mais il ne doit pas laisser croire qu'il parle au nom du service, ni attaquer publiquement l'institution ou sa hiérarchie de manière injurieuse. La réserve est plus forte pour les agents qui occupent des fonctions d'autorité ou d'accueil.",
+      "Il ne supprime pas la liberté d'opinion ni l'engagement syndical : un agent peut voter, adhérer, manifester ou s'exprimer, mais il ne doit pas laisser croire qu'il parle au nom du service, ni attaquer publiquement l'institution ou sa hiérarchie de manière injurieuse. La réserve est plus forte pour les agents qui occupent des fonctions d'autorité ou de représentation.",
       "En pratique, je ne publie pas sur les réseaux sociaux des propos politiques en me présentant comme agent de la DGFiP, je ne commente pas les décisions du service en public, et je réserve mes désaccords aux **circuits internes** : hiérarchie, représentants du personnel, recours. La réserve protège la crédibilité de l'administration et la sérénité de l'équipe."
     ],
     attentes: [
@@ -100,7 +100,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Le jury évalue votre capacité à traiter tout le monde de la même façon, y compris quand l'usager est sympathique ou désagréable.",
     reponse: [
       "La neutralité, c'est **appliquer la même règle à tout le monde**, sans tenir compte des opinions, de l'origine, de la religion, du sexe, de l'âge ou de la situation sociale de la personne. Elle ne signifie pas être froid : on peut être courtois et attentif tout en restant strictement égal dans le traitement.",
-      "Concrètement, je ne donne pas de rendez-vous prioritaire à quelqu'un parce qu'il est insistant, je ne accélère pas un dossier parce que l'usager est un ami, je ne ralentis pas parce qu'il est désagréable, et je ne commente pas ses opinions. Si une situation personnelle justifie un traitement particulier, c'est le **droit applicable** qui le prévoit, pas mon appréciation.",
+      "Concrètement, je ne donne pas de rendez-vous prioritaire à quelqu'un parce qu'il est insistant, je n'accélère pas un dossier parce que l'usager est un ami, je ne ralentis pas parce qu'il est désagréable, et je ne commente pas ses opinions. Si une situation personnelle justifie un traitement particulier, c'est le **droit applicable** qui le prévoit, pas mon appréciation.",
       "Face à un usager qui me demande mon avis politique ou religieux, je réponds que ce n'est pas le sujet et je reviens à sa démarche. **La neutralité est ce qui rend la règle crédible** : si elle varie selon la personne, elle n'est plus une règle."
     ],
     attentes: [
