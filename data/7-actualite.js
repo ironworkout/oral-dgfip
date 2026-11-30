@@ -13,7 +13,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de culture civique : elle doit être précise, avec la devise et le cadre constitutionnel.",
     reponse: [
-      "La devise de la République est **« Liberté, Égalité, Fraternité »**. Ces trois valeurs figurent à l'article 2 de la Constitution de 1958, avec le principe de **laïcité** et l'organisation décentralisée de la République.",
+      "La devise de la République est **« Liberté, Égalité, Fraternité »**. Elle figure à l'**article 2** de la Constitution de 1958. L'**article 1er** pose les principes : une République indivisible, **laïque**, démocratique et sociale, qui assure l'égalité devant la loi et respecte toutes les croyances ; il précise aussi que son organisation est **décentralisée**.",
       "La **liberté** garantit les droits fondamentaux et les libertés publiques ; l'**égalité** assure l'égalité devant la loi et devant le service public, sans discrimination ; la **fraternité** fonde la solidarité nationale. La **laïcité** garantit la liberté de conscience et la neutralité de l'État. L'article 1er rappelle que la France est une République indivisible, laïque, démocratique et sociale.",
       "Ces valeurs ne sont pas abstraites : elles se traduisent dans le service public par l'égal accès, la neutralité, la continuité et l'adaptation aux usagers. **Un agent public en est le garant quotidien**, y compris quand la situation est difficile."
     ],
@@ -390,7 +390,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le candidat doit connaître l'épreuve qu'il passe : c'est un minimum de préparation et un signal de sérieux.",
     reponse: [
-      "La réforme, prévue par l'**arrêté du 23 mars 2026** qui modifie l'arrêté du 12 avril 2016, allège l'écrit et renforce l'évaluation des compétences comportementales à l'oral. Les épreuves restent organisées en trois temps : préadmissibilité, admissibilité, admission.",
+      "La réforme est prévue par l'**arrêté du 23 mars 2026**, qui modifie l'arrêté du 12 avril 2016. Elle rénove les trois étapes du concours — préadmissibilité, admissibilité, admission — et fixe le format décrit ci-dessous : QCM, cas pratique et oral de 20 minutes avec **mises en situation**.",
       "La **préadmissibilité** est un QCM de 1 h 30 (coefficient 1) portant sur les mathématiques et le raisonnement logique, la culture générale, l'environnement numérique et les missions des ministères économiques et financiers. L'**admissibilité** est une résolution de cas pratiques de 3 h (coefficient 2) avec réponses, synthèse et support de communication.",
       "L'**oral** dure 20 minutes, coefficient 3 : une présentation du parcours de 2 minutes maximum, puis un échange avec le jury comprenant des **mises en situation**. Toute note inférieure à 5/20 est éliminatoire. **Je connais ce format** : c'est lui qui structure ma préparation et le présent site."
     ],

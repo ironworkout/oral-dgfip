@@ -16,8 +16,8 @@ window.DOCUMENTS = [
     resume: "Le service départemental des impôts fonciers, ses missions, et la mécanique complète de la taxe foncière : base, taux, exonérations.",
     points: [
       "La taxe foncière est due par le propriétaire au 1er janvier de l'année d'imposition.",
-      "Base = valeur locative cadastrale ; taux votés par la commune, le département et la région.",
-      "Le SDIF évalue les locaux, tient le foncier et gère les demandes de dégrèvement."
+      "Base = valeur locative cadastrale ; taux votés par la commune, le département et l'EPCI.",
+      "Le SDIF évalue les locaux, tient le foncier et instruit les demandes de rectification de valeur locative ; la réclamation sur l'avis est déposée au SIP."
     ],
     image: "documents/guide/p02-sdif-taxe-fonciere.jpg",
     vignette: "documents/_vignettes/guide-p02-sdif-taxe-fonciere.jpg",

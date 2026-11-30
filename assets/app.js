@@ -27,6 +27,23 @@
     8: { nom: "Technique interne DGFiP", court: "Technique" }
   };
 
+  var MARQUEURS = {
+    1: { signe: "▲", nom: "Parcours et motivation" },
+    2: { signe: "▲", nom: "Motivation" },
+    3: { signe: "■", nom: "Connaissance de la DGFiP" },
+    4: { signe: "●", nom: "Savoir-être" },
+    5: { signe: "●", nom: "Mise en situation" },
+    6: { signe: "—", nom: "Question piège" },
+    7: { signe: "—", nom: "Actualité et vigilance" },
+    8: { signe: "■", nom: "Technique DGFiP" }
+  };
+
+  function marqueurQuestion(q) {
+    var m = MARQUEURS[q.cat];
+    if (!m) return "";
+    return '<span class="marqueur marqueur--' + q.cat + '" role="img" title="' + m.nom + '" aria-label="' + m.nom + '">' + m.signe + "</span> ";
+  }
+
   var NIVEAU = {
     encours: { label: "À travailler", aide: "Je ne maîtrise pas encore", classe: "vert", poids: 0 },
     presque: { label: "Presque", aide: "L'essentiel est là, il manque des précisions", classe: "orange", poids: 0.5 },
@@ -893,7 +910,7 @@
           '<span class="puce">' + echapper(q.theme) + "</span>" +
           (q.statut !== "probable" ? '<span class="puce puce--' + q.statut + '">' + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
         "</div>" +
-        '<h2 class="question__texte">' + echapper(q.question) + "</h2>" +
+        '<h2 class="question__texte">' + marqueurQuestion(q) + echapper(q.question) + "</h2>" +
         (q.enjeu ? '<p class="question__enjeu">' + echapper(q.enjeu) + "</p>" : "") +
         '<div class="question__pied">' +
           '<button type="button" id="chrono-btn" class="chrono' + (chrono.restant <= 0 ? " fini" : "") + '" data-action="chrono" aria-label="Chronomètre conseillé : ' + (q.duree || 90) + ' secondes">' +
@@ -1028,7 +1045,7 @@
               var q = parId(id);
               if (!q) return "";
               return '<button type="button" class="bilan__ligne" data-question="' + id + '">' +
-                '<span class="point point--vert"></span><span>' + echapper(q.question) + "</span><span>voir</span></button>";
+                '<span class="point point--vert"></span><span>' + marqueurQuestion(q) + echapper(q.question) + "</span><span>voir</span></button>";
             }).join("") +
           "</div></section>"
         : "") +
@@ -1078,6 +1095,12 @@
       '<span class="etiquette">Banque de questions</span>' +
       '<h1 class="titre-page">Les ' + BANQUE.length + " questions.</h1>" +
       '<p class="sous-titre">Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées, et ne sont plus proposées.</p>' +
+      '<div class="legende-marqueurs" aria-label="Légende des types de questions">' +
+        '<span><span class="marqueur marqueur--3">■</span>Connaissance</span>' +
+        '<span><span class="marqueur marqueur--1">▲</span>Motivation</span>' +
+        '<span><span class="marqueur marqueur--4">●</span>Situation</span>' +
+        '<span><span class="marqueur marqueur--6">—</span>Piège / actualité</span>' +
+      "</div>" +
       '<div style="margin-top:20px">' +
         '<label class="sr-only" for="recherche">Rechercher une question</label>' +
         '<input class="recherche" id="recherche" type="search" placeholder="Rechercher un thème, un mot-clé…" value="' + echapper(recherche) + '">' +
@@ -1145,7 +1168,7 @@
       var revue = f && f.prochaineRevision && !classee ? " · revue " + dateCourte(f.prochaineRevision) : "";
       return '<button type="button" class="ligne-question' + (classee ? " classee" : "") + '" data-question="' + q.id + '" data-cat="' + q.cat + '">' +
         '<span class="ligne-question__corps">' +
-          '<span class="ligne-question__q">' + echapper(q.question) + "</span>" +
+          '<span class="ligne-question__q">' + marqueurQuestion(q) + echapper(q.question) + "</span>" +
           '<span class="ligne-question__m"><span class="ligne-question__cat">' + CATEGORIES[q.cat].court + "</span><span>" + echapper(q.theme) + "</span>" +
             (q.statut !== "probable" ? "<span>·</span><span>" + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
             "<span>" + revue + "</span></span>" +
@@ -1437,7 +1460,7 @@
     editId = null;
     var d = $("#modale");
     $("#modale-etiquette").textContent = CATEGORIES[q.cat].nom + " · " + q.theme;
-    $("#modale-question").textContent = q.question;
+    $("#modale-question").innerHTML = marqueurQuestion(q) + echapper(q.question);
     rafraichirModale();
     if (!d.hasAttribute("open")) d.showModal();
   }

@@ -14,7 +14,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Qu'est-ce qu'un service départemental des impôts fonciers (SDIF) ?",
     duree: 75,
     reponse: [
-      "Le **SDIF** est le service déconcentré de la DGFiP chargé des **impôts fonciers** dans le département. Il évalue les locaux d'habitation et professionnels, établit les bases de la taxe foncière et des taxes d'urbanisme, tient et met à jour le plan cadastral, et traite les réclamations foncières.",
+      "Le **SDIF** est le service déconcentré de la DGFiP chargé des **impôts fonciers** dans le département. Il évalue les locaux d'habitation et professionnels, établit les bases de la taxe foncière et des taxes d'urbanisme, tient et met à jour le plan cadastral, et répond aux questions d'**assiette et de valeur locative**. La réclamation sur l'avis de taxe foncière relève du **SIP** ; le SDIF intervient quand la contestation porte sur l'évaluation du local.",
       "Il s'organise autour de **trois pôles** — le PELH pour les locaux d'habitation, le PELP pour les locaux professionnels et le PTGC pour la topographie et la gestion cadastrale — auxquels s'ajoute un secrétariat général. Les équipes travaillent sur les fichiers fonciers, les déclarations de travaux et les demandes des usagers.",
       "**Exemple concret :** une piscine construite sans déclaration est repérée sur une image aérienne par Foncier innovant ; le SDIF vérifie, reporte la piscine au plan cadastral, met à jour la base et invite le propriétaire à régulariser sa taxe foncière."
     ],
@@ -30,8 +30,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "Le **PELP** est le pôle d'évaluation des locaux professionnels du SDIF. Il évalue les bureaux, commerces, entrepôts, hôtels et autres locaux professionnels qui servent de base à la taxe foncière et à la cotisation foncière des entreprises.",
-      "La valeur locative est calculée à partir de la **surface pondérée**, d'un **tarif au mètre carré** par catégorie et par secteur, et d'un **coefficient de localisation**. Le pôle vérifie les déclarations, traite les changements de situation et répond aux contestations.",
-      "**Exemple concret :** un commerce qui ouvre dans un local réaménagé fait l'objet d'une déclaration ; le PELP met à jour sa valeur locative, ce qui ajuste la CFE et la taxe foncière de l'entreprise."
+      "La valeur locative est calculée à partir de la **surface pondérée**, d'un **tarif au mètre carré** par catégorie et par secteur, et d'un **coefficient de localisation**. Le pôle vérifie les déclarations, traite les changements de situation et répond aux contestations de valeur locative.",
+      "**Exemple concret :** un commerce qui ouvre dans un local réaménagé fait l'objet d'une déclaration ; le PELP met à jour sa valeur locative, ce qui ajuste la CFE de l'entreprise et, si elle est propriétaire des locaux, sa taxe foncière."
     ],
     motsCles: ["PELP", "locaux professionnels", "valeur locative", "CFE", "SDIF"]
   },
@@ -46,7 +46,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La **taxe foncière sur les propriétés bâties** est due par le propriétaire ou l'usufruitier au **1er janvier** de l'année. Elle porte sur les constructions et leurs dépendances, même si le bien est loué ou inoccupé.",
       "Sa base est la **valeur locative cadastrale**, après un abattement de **50 %**. Les taux sont votés chaque année par la commune, le département et l'EPCI ; s'y ajoutent les taxes annexes, comme la taxe d'enlèvement des ordures ménagères.",
-      "**Exemple concret :** une construction neuve est exonérée pendant **deux ans à compter de l'année qui suit son achèvement**, puis entre progressivement dans le rôle. À l'inverse, une piscine ou une extension non déclarée peut être rattrapée et imposée."
+      "**Exemple concret :** une construction neuve achevée en cours d'année est exonérée de taxe foncière pendant **deux ans à compter du 1er janvier suivant son achèvement** ; elle est imposée ensuite, et la **TEOM** reste due pendant l'exonération. À l'inverse, une piscine ou une extension non déclarée peut être rattrapée et imposée."
     ],
     motsCles: ["taxe foncière", "propriétés bâties", "valeur locative", "taux", "exonération"]
   },
@@ -63,7 +63,7 @@ window.BANQUE = (window.BANQUE || []).concat([
       "Elle dépend de la **surface**, de la **catégorie**, de l'état, de la situation et des dépendances du local. Elle est revalorisée chaque année par un coefficient voté en loi de finances.",
       "**Exemple concret :** deux appartements identiques dans la même rue peuvent avoir des valeurs locatives différentes si l'un dispose d'une terrasse ou d'un garage. Un propriétaire qui constate une erreur peut demander une rectification au SDIF."
     ],
-    motsCles: ["valeur locative cadastrale", "VLC", "base imposable", "taxe foncière", "réévaluation"]
+    motsCles: ["valeur locative cadastrale", "VLC", "base imposable", "taxe foncière", "revalorisation"]
   },
 
   {
@@ -75,7 +75,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La taxe d'habitation sur la **résidence principale** est supprimée depuis le **1er janvier 2023**. Elle reste due pour les **résidences secondaires**, les logements meublés non affectés à l'habitation principale et certains logements vacants.",
-      "La TH sur résidence secondaire est calculée sur la valeur locative, sans abattement, avec les taux de la commune ; certaines communes appliquent une **majoration de 5 à 60 %**. La taxe sur les logements vacants s'ajoute dans les zones tendues.",
+      "La **TH sur résidence secondaire (THRS)** est calculée sur la valeur locative, sans abattement, avec les taux de la commune ; certaines communes appliquent une **majoration de 5 à 60 %**. Pour les logements vacants, deux régimes coexistent : la **THLV** dans les communes hors zone tendue qui l'ont instituée, après plus de deux ans de vacance, et la **TLV** en zone tendue après un an. Les deux fusionnent au **1er janvier 2027**.",
       "**Exemple concret :** un propriétaire d'un appartement à la mer paie la TH sur cette résidence secondaire, même s'il n'y séjourne que quelques semaines. Sa résidence principale, elle, n'est plus imposée."
     ],
     motsCles: ["taxe d'habitation", "résidence secondaire", "suppression", "THLV", "majoration"]
@@ -120,7 +120,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La **taxe sur les logements vacants (TLV)** s'applique dans les communes situées en **zone tendue**. Elle vise les logements inoccupés depuis **plus d'un an**.",
-      "Elle est due par le propriétaire, avec un taux qui augmente selon la durée de vacance. La taxe d'habitation sur les logements vacants peut s'appliquer dans les autres communes qui l'ont instituée.",
+      "Elle est due par le propriétaire : **17 %** la première année de vacance, **34 %** à partir de la deuxième. Hors zone tendue, la **taxe d'habitation sur les logements vacants (THLV)** s'applique dans les communes qui l'ont instituée, après plus de deux ans de vacance. Les deux taxes fusionnent au **1er janvier 2027**.",
       "**Exemple concret :** un appartement vide depuis deux ans à Bordeaux peut être soumis à la TLV. Le propriétaire a intérêt à le remettre en location ou à justifier une vacance indépendante de sa volonté."
     ],
     motsCles: ["TLV", "logement vacant", "zone tendue", "propriétaire", "THLV"]
@@ -166,7 +166,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "L'année d'un SIP suit trois temps forts. D'**avril à juin**, c'est la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus et le service traite les demandes, les corrections et les réclamations simples.",
       "De **juillet à août**, les avis d'impôt sur le revenu sont envoyés. De **septembre à décembre**, la **campagne des avis** concerne le paiement du solde d'IR et de la taxe foncière. Le contrôle et le contentieux se poursuivent toute l'année.",
-      "**Exemple concret :** un usager qui conteste sa taxe foncière s'adresse au SDIF ; s'il demande un délai de paiement pour sa taxe foncière ou son IR, il s'adresse au SIP."
+      "**Exemple concret :** un usager qui conteste l'avis de taxe foncière (montant, exonération, dégrèvement) dépose sa réclamation au **SIP** ; si le litige porte sur la **valeur locative** du local, le dossier est transmis au **SDIF**. Pour un délai de paiement d'IR ou de taxe foncière, il s'adresse au SIP."
     ],
     motsCles: ["campagne IR", "campagne des avis", "SIP", "taxe foncière", "calendrier"]
   },
@@ -195,8 +195,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "Une **réclamation** est une contestation écrite et motivée d'une imposition. Elle se dépose via la messagerie sécurisée d'impots.gouv.fr ou par courrier, avec les justificatifs utiles.",
-      "Pour les impôts locaux, le délai court jusqu'au **31 décembre de l'année qui suit la mise en recouvrement**. Le service vérifie, rectifie si la demande est fondée, ou rejette en expliquant les motifs.",
-      "**Exemple concret :** un propriétaire qui constate que sa maison est classée en local professionnel demande la correction ; après vérification, le SDIF modifie la base et le dégrèvement est calculé."
+      "Pour les impôts locaux, le délai court jusqu'au **31 décembre de l'année qui suit la mise en recouvrement**. La réclamation est traitée par le **SIP** ; si elle porte sur l'**évaluation ou la valeur locative**, le SDIF est saisi pour avis technique. Le service vérifie, rectifie si la demande est fondée, ou rejette en expliquant les motifs.",
+      "**Exemple concret :** un propriétaire qui constate que sa maison est classée en local professionnel dépose sa réclamation au SIP ; le SDIF vérifie la description et la valeur locative, puis la base est corrigée et le dégrèvement calculé."
     ],
     motsCles: ["réclamation", "contentieux", "dégrèvement", "délai", "SDIF"]
   },
@@ -240,7 +240,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "Un achat suit un circuit : expression du besoin, recherche de fournisseurs et **devis**, **bon de commande**, réception, **service fait**, facture et paiement.",
-      "Le service doit respecter les seuils et les règles de la commande publique, comparer les offres et conserver les pièces. Le stock est suivi par inventaire et réapprovisionnement.",
+      "Le service doit respecter les seuils et les règles de la commande publique, comparer les offres et conserver les pièces. Au sein de la DGFiP, le **BIL** (division Budget, Immobilier, Logistique) accompagne les services sur ces achats et sur la logistique. Le stock est suivi par inventaire et réapprovisionnement.",
       "**Exemple concret :** pour acheter des cartouches d'encre, le service compare deux devis, émet un bon de commande, vérifie la livraison puis transmet la facture au comptable."
     ],
     motsCles: ["achats", "BIL", "devis", "bon de commande", "service fait"]
@@ -255,8 +255,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La **loi ESSOC** du 10 août 2018, « État au service d'une société de confiance », instaure le **droit à l'erreur** pour l'usager de bonne foi.",
-      "Elle permet de régulariser une situation sans sanction, dans un dialogue avec l'administration, et renforce le conseil et la transparence. Elle ne supprime pas l'obligation de déclarer.",
-      "**Exemple concret :** un usager qui a oublié de déclarer un revenu peut le signaler et régulariser ; s'il est de bonne foi, il évite la pénalité mais paie l'impôt dû. À ne pas confondre avec l'ESS, l'économie sociale et solidaire."
+      "Pour une **première erreur de bonne foi**, elle ouvre un droit à régularisation : l'usager corrige sa situation et évite la sanction pécuniaire, dans un dialogue avec l'administration. L'**impôt dû reste payable**, et le droit à l'erreur ne couvre ni la fraude, ni la récidive, ni les retards et omissions qui ne peuvent pas être régularisés. Elle renforce aussi le conseil et la transparence.",
+      "**Exemple concret :** un usager qui a oublié de déclarer un revenu le signale spontanément ; s'il s'agit d'une première erreur de bonne foi, il régularise sans pénalité mais paie l'impôt dû. À ne pas confondre avec l'ESS, l'économie sociale et solidaire."
     ],
     motsCles: ["ESSOC", "droit à l'erreur", "bonne foi", "régularisation", "confiance"]
   },
@@ -286,7 +286,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "**Foncier innovant** est un projet de la DGFiP qui utilise l'**intelligence artificielle** pour exploiter les images aériennes de l'IGN. Les algorithmes détectent les piscines et les bâtiments qui ne figurent pas au plan cadastral.",
       "Les détections sont croisées avec les fichiers fonciers ; **chaque anomalie est vérifiée par un agent** avant toute relance. Le propriétaire est ensuite invité à déclarer, et la base est mise à jour.",
-      "**Exemple concret :** une piscine construite sans déclaration est repérée sur une photo aérienne ; après contrôle, le SDIF régularise la situation et la taxe foncière est ajustée. Le premier passage a permis de détecter plus de 150 000 piscines non imposées."
+      "**Exemple concret :** une piscine construite sans déclaration est repérée sur une photo aérienne ; après contrôle, le SDIF régularise la situation et la taxe foncière est ajustée. Le premier passage national a permis de détecter plus de 150 000 piscines non imposées, hors Paris et départements d'outre-mer."
     ],
     motsCles: ["Foncier innovant", "IA", "piscines", "cadastre", "IGN"]
   },
@@ -299,7 +299,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Que font concrètement un agent C, un contrôleur et un inspecteur ?",
     duree: 75,
     reponse: [
-      "La **catégorie C** correspond aux emplois d'exécution : accueil, saisie, tenue de fichiers, application des procédures. La **catégorie B** correspond à la gestion et au contrôle : dossiers complexes, vérification, encadrement d'une petite équipe. La **catégorie A** correspond à la conception et au pilotage.",
+      "La **catégorie C** correspond aux emplois d'exécution : accueil, saisie, tenue de fichiers, application des procédures. La **catégorie B** correspond à la gestion et au contrôle : dossiers complexes, vérification, encadrement d'une petite équipe. La **catégorie A** correspond à la conception et au pilotage ; un agent A peut encadrer une équipe ou un service.",
       "Les concours et les grilles indiciaires sont distincts ; on progresse par concours interne ou par examen professionnel.",
       "**Exemple concret :** dans un SDIF, un agent C traite les déclarations et les courriers, un contrôleur B vérifie les évaluations et encadre une équipe, un inspecteur A pilote le pôle et prend les décisions."
     ],
@@ -331,7 +331,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "L'impôt sur le revenu distingue plusieurs catégories : **traitements et salaires, pensions, revenus fonciers, revenus mobiliers, bénéfices agricoles, bénéfices non commerciaux, bénéfices industriels et commerciaux et plus-values**.",
       "Chaque catégorie a ses règles de calcul et ses abattements. Les revenus sont ensuite additionnés pour former le revenu net global du foyer.",
-      "**Exemple concret :** un salarié qui loue un appartement meublé déclare ses salaires et ses revenus fonciers ; s'il vend des actions, la plus-value est imposée selon un régime distinct."
+      "**Exemple concret :** un salarié qui loue un logement **meublé** déclare ses salaires et des **bénéfices industriels et commerciaux (BIC)** ; s'il loue un logement **nu**, il déclare des revenus fonciers. S'il vend des actions, la plus-value est imposée selon un régime distinct."
     ],
     motsCles: ["catégories de revenus", "salaires", "pensions", "revenus fonciers", "plus-values"]
   },
@@ -345,7 +345,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La **TVA** est un impôt indirect sur la consommation. Elle est collectée par les entreprises sur leurs ventes et reversée à la DGFiP, après déduction de la TVA payée sur leurs achats.",
-      "Le taux normal est de **20 %** ; il existe des taux réduits à **10 %, 5,5 % et 2,1 %** pour certains biens et services. La TVA est aussi perçue à l'importation par la Douane.",
+      "Le taux normal est de **20 %** ; il existe des taux réduits à **10 %, 5,5 % et 2,1 %** pour certains biens et services. Depuis 2022, la **TVA à l'importation** est autoliquidée sur la déclaration de TVA auprès de la DGFiP pour les entreprises identifiées à la TVA ; la Douane ne la recouvre que pour les particuliers et les organismes non identifiés.",
       "**Exemple concret :** un commerce vend un produit 120 € TTC ; il collecte 20 € de TVA, déduit la TVA de ses achats et reverse la différence à l'État."
     ],
     motsCles: ["TVA", "taux", "impôt indirect", "collecte", "importation"]
@@ -376,7 +376,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "Le **SIP** gère les particuliers : impôt sur le revenu, taxe d'habitation, taxe foncière, accueil et réclamations. Le **SIE** gère les entreprises : TVA, impôt sur les sociétés, CFE et déclarations professionnelles.",
       "Le **SDIF** évalue les locaux et tient le cadastre ; le **SGC** tient la comptabilité des collectivités et paie leurs dépenses. La **trésorerie** encaisse et paie pour l'État et les collectivités.",
-      "**Exemple concret :** une entreprise qui conteste sa CFE s'adresse au SIE ; un propriétaire qui conteste sa taxe foncière s'adresse au SDIF ; une commune qui paie une facture passe par le SGC."
+      "**Exemple concret :** une entreprise qui conteste sa CFE s'adresse au SIE ; un propriétaire qui conteste l'avis de taxe foncière s'adresse au SIP, et le SDIF n'intervient que sur la valeur locative ; une commune qui paie une facture passe par le SGC."
     ],
     motsCles: ["SIP", "SIE", "SDIF", "SGC", "réseau"]
   }

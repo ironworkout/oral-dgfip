@@ -102,7 +102,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "Le **SIP** est le service de proximité qui gère la fiscalité des particuliers : impôt sur le revenu, taxe foncière, taxe d'habitation sur les résidences secondaires, contributions sociales, et certains impôts locaux. Il reçoit les déclarations, met à jour les dossiers des contribuables et calcule les impositions.",
       "Il assure aussi l'**accueil** physique et téléphonique, l'aide à la déclaration en ligne, la prise de rendez-vous, le traitement des courriers et des réclamations simples. Il peut accorder des délais de paiement et suivre les échéanciers, dans le cadre des règles fixées.",
-      "Le SIP suit le **rythme de l'année fiscale**. De janvier à février, le service traite surtout le contrôle et le contentieux, notamment la taxe foncière. D'avril à juin se déroule la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus par plusieurs canaux — accueil physique, téléphone, messagerie, rendez-vous, permanences en mairie ou en France Services. En juillet-août, les avis d'imposition sont envoyés : l'impôt est calculé en tenant compte du prélèvement à la source. De septembre à décembre, c'est la campagne des avis et le paiement du solde d'impôt sur le revenu et de la taxe foncière.",
+      "Le SIP suit le **rythme de l'année fiscale**. En début d'année, le service traite les dossiers courants, les réclamations et les situations signalées. D'avril à juin se déroule la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus par plusieurs canaux — accueil physique, téléphone, messagerie, rendez-vous, permanences en mairie ou en France Services. En juillet-août, les avis d'imposition sont envoyés : l'impôt est calculé en tenant compte du prélèvement à la source. De septembre à décembre, c'est la campagne des avis et le paiement du solde d'impôt sur le revenu et de la taxe foncière.",
       "Un agent administratif y occupe des fonctions d'appui : accueil, saisie, enregistrement, préparation de dossiers, orientation. **Le SIP est la vitrine de la DGFiP** : c'est là que l'usager rencontre l'administration fiscale, souvent dans un moment de doute."
     ],
     attentes: [
@@ -449,7 +449,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le concours C est commun : le jury peut être douanier et attend au moins une connaissance générale de la Douane.",
     reponse: [
-      "La **Direction générale des douanes et droits indirects (DGDDI)** est l'administration de la frontière et de la fiscalité indirecte. Elle perçoit les droits de douane, la TVA à l'importation et les **accises** sur les alcools, les tabacs et les énergies.",
+      "La **Direction générale des douanes et droits indirects (DGDDI)** est l'administration de la frontière et de la fiscalité indirecte. Elle perçoit les **droits de douane** et les **accises** sur les alcools, les tabacs et les énergies. Depuis 2022, la TVA à l'importation est autoliquidée sur la déclaration de TVA auprès de la DGFiP pour les redevables identifiés à la TVA ; la Douane ne la recouvre plus que pour les particuliers et les organismes non identifiés.",
       "Elle contrôle les marchandises et les voyageurs, lutte contre les trafics — stupéfiants, contrefaçons, armes, espèces — et protège la santé, l'environnement et la sécurité. Elle assure aussi la **sûreté de la chaîne logistique** et produit les statistiques du commerce extérieur. Par exemple, un conteneur de jouets contrôlé au port du Havre peut faire l'objet d'un contrôle documentaire et physique.",
       "Elle dispose d'un réseau de bureaux de douane, de brigades et de services d'enquête, et d'une branche surveillance. Comme la DGFiP, elle recrute des agents de catégorie C par un concours commun, avec une branche administrative et une branche surveillance."
     ],
@@ -507,12 +507,12 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question de vérification factuelle : elle permet de distinguer fiscalité intérieure et fiscalité de frontière.",
     reponse: [
-      "La Douane perçoit les **droits de douane** à l'entrée dans l'Union européenne, selon le tarif douanier commun, ainsi que la **TVA à l'importation** pour les marchandises importées.",
+      "La Douane perçoit les **droits de douane** à l'entrée dans l'Union européenne, selon le tarif douanier commun. Depuis 2022, la **TVA à l'importation** est autoliquidée sur la déclaration de TVA auprès de la DGFiP pour les entreprises identifiées à la TVA ; la Douane la recouvre seulement pour les particuliers et les organismes non identifiés.",
       "Elle perçoit aussi les **accises**, c'est-à-dire les taxes sur les alcools, les tabacs et les produits énergétiques, et diverses taxes affectées liées à ces produits. Ces recettes sont encaissées pour le compte de l'État et, pour partie, de l'Union européenne.",
       "Cette mission complète celle de la DGFiP : la DGFiP gère la fiscalité **intérieure** — revenus, sociétés, impôts locaux — tandis que la Douane intervient sur les **flux internationaux** et les droits indirects. Les deux directions travaillent ensemble sur certains dossiers, notamment les accises."
     ],
     attentes: [
-      "Droits de douane, TVA à l'importation, accises.",
+      "Droits de douane, accises, et TVA à l'importation seulement pour les particuliers et organismes non identifiés à la TVA.",
       "La distinction avec la fiscalité intérieure de la DGFiP."
     ],
     eviter: [
@@ -566,7 +566,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Question de synthèse : elle montre si vous avez compris la logique des deux directions du concours commun.",
     reponse: [
       "La **DGFiP** intervient à l'intérieur du territoire : impôts des particuliers et des entreprises, contrôle fiscal, recouvrement, comptabilité de l'État et des collectivités, cadastre, retraites de l'État. Son cœur est la **fiscalité intérieure et la gestion publique**.",
-      "La **DGDDI** intervient sur les **frontières et les flux** : droits de douane, TVA à l'importation, accises, contrôle des marchandises et des voyageurs, lutte contre les trafics, statistiques du commerce extérieur. Son cœur est la **fiscalité indirecte et la protection du territoire**. Par exemple, une entreprise qui importe des marchandises paie la TVA à l'importation à la Douane, puis déclare sa TVA intérieure au SIE.",
+      "La **DGDDI** intervient sur les **frontières et les flux** : droits de douane, accises, contrôle des marchandises et des voyageurs, lutte contre les trafics, statistiques du commerce extérieur. Son cœur est la **fiscalité indirecte et la protection du territoire**. Par exemple, une entreprise qui importe des marchandises autoliquide la TVA à l'importation sur sa déclaration de TVA au SIE ; la Douane contrôle la marchandise et perçoit les droits de douane.",
       "Les deux directions partagent un même concours de catégorie C et des compétences proches : rigueur, intégrité, sens du service, capacité à travailler en équipe et à rendre compte. **Ce n'est donc pas un choix par défaut** : c'est un choix de métier, entre le guichet fiscal et la frontière."
     ],
     attentes: [
