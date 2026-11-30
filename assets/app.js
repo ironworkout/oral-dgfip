@@ -213,7 +213,11 @@
     var travaillees = 0;
     var aRevoir = 0;
     var jour = aujourdhui();
-    liste.forEach(function (q) {
+    var actives = liste.filter(function (q) {
+      var f = etat.questions[q.id];
+      return !(f && f.classee);
+    });
+    actives.forEach(function (q) {
       var f = etat.questions[q.id];
       if (!f || !f.niveau || !NIVEAU[f.niveau]) return;
       compte[f.niveau]++;
@@ -222,11 +226,11 @@
       if (f.prochaineRevision && f.prochaineRevision <= jour) aRevoir++;
     });
     return {
-      total: liste.length,
+      total: actives.length,
       compte: compte,
       travaillees: travaillees,
       aRevoir: aRevoir,
-      pct: liste.length ? Math.round((somme / liste.length) * 100) : 0
+      pct: actives.length ? Math.round((somme / actives.length) * 100) : 0
     };
   }
 
@@ -257,7 +261,7 @@
     if (!etat.questions[id]) {
       etat.questions[id] = {
         niveau: null, derniereRevision: null, prochaineRevision: null,
-        nbTravaux: 0, serie: 0, intervalle: null, historique: []
+        nbTravaux: 0, serie: 0, intervalle: null, historique: [], classee: false
       };
     }
     var f = etat.questions[id];
@@ -336,7 +340,7 @@
     var notes = [];
     BANQUE.forEach(function (q) {
       var f = etat.questions[q.id];
-      if (f && f.historique && f.historique.length) {
+      if (f && !f.classee && f.historique && f.historique.length) {
         notes.push(f.historique[f.historique.length - 1]);
       }
     });
@@ -363,15 +367,22 @@
     return a;
   }
 
+  function questionsActives() {
+    return BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return !(f && f.classee);
+    });
+  }
+
   function questionsDisponibles() {
-    return BANQUE.filter(function (q) { return !estReportee(etat.questions[q.id]); });
+    return questionsActives().filter(function (q) { return !estReportee(etat.questions[q.id]); });
   }
 
   function questionsARevoir() {
     var j = aujourdhui();
     return BANQUE.filter(function (q) {
       var f = etat.questions[q.id];
-      return f && f.niveau && f.prochaineRevision && f.prochaineRevision <= j;
+      return f && !f.classee && f.niveau && f.prochaineRevision && f.prochaineRevision <= j;
     });
   }
 
@@ -409,7 +420,7 @@
        toujours au moins une nouveauté tant que la banque n'est pas couverte. */
     var taux = reussiteRecente();
     var partNouvelles = taux === null ? 0.4 : (taux >= 0.85 ? 0.6 : (taux >= 0.65 ? 0.4 : (taux >= 0.45 ? 0.2 : 0)));
-    var restantes = BANQUE.length - bilanGlobal().travaillees;
+    var restantes = questionsActives().length - bilanGlobal().travaillees;
     var plancher = restantes > 0 ? (n >= 10 ? 2 : 1) : 0;
     var maxNouvelles = Math.min(nouvelles.length, Math.max(Math.round(n * partNouvelles), plancher));
 
@@ -493,7 +504,10 @@
   /* ---------------- séance ---------------- */
 
   function lancerSeance(mode, questions) {
-    questions = (questions || []).filter(function (q) { return !estReportee(etat.questions[q.id]); });
+    questions = (questions || []).filter(function (q) {
+      var f = etat.questions[q.id];
+      return !(f && f.classee) && !estReportee(f);
+    });
     if (!questions.length) {
       toast("Aucune question disponible pour ce mode.");
       return;
@@ -742,7 +756,7 @@
         <div>
           <p class="duo-kicker">Agent administratif principal · DGFiP</p>
           <h1 class="duo-titre">Salut,<br>prêt pour l'oral ?</h1>
-          <p class="duo-sub">${BANQUE.length} questions, ${Object.keys(CATEGORIES).length} catégories, pour arriver à l'aise le jour J.</p>
+          <p class="duo-sub">${b.total} questions, ${Object.keys(CATEGORIES).length} catégories, pour arriver à l'aise le jour J.</p>
         </div>
         <div class="duo-ring" style="--pct:${b.pct}" role="img" aria-label="Progression : ${b.pct} pour cent">
           <div class="duo-ring__in"><strong>${b.pct}%</strong><span>maîtrisé</span></div>
@@ -884,7 +898,10 @@
 
     if (!montre) {
       html += '<p class="bloc__aide" style="text-align:center;margin-top:12px">Réponds à voix haute, puis révèle la réponse et note ton niveau.</p>' +
-        '<div style="text-align:center;margin-top:6px"><button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button></div>';
+        '<div class="seance__actions-secondaires">' +
+          '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
+          '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
+        "</div>";
     } else {
       html += '<div class="carte carte--reponse">' + rendreReponse(q, {}) + "</div>" +
         '<div class="pied-reponse">' +
@@ -901,7 +918,10 @@
           '<button type="button" class="btn btn--primaire" data-action="suivante"' + (deja ? "" : " disabled") + ">" +
             (s.index + 1 >= s.ids.length ? "Terminer" : "Suivant") + " →</button>" +
         "</div>" +
-        '<div style="text-align:center;margin-top:10px"><button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button></div>';
+        '<div class="seance__actions-secondaires">' +
+          '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
+          '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
+        "</div>";
     }
 
     html += "</div></div>";
@@ -1020,6 +1040,7 @@
   /* ---------------- rendu : banque ---------------- */
 
   function niveauBadge(f) {
+    if (f && f.classee) return '<span class="badge badge--classee">Classée</span>';
     if (!f || !f.niveau) return '<span class="badge">Nouvelle</span>';
     var info = NIVEAU[f.niveau];
     return '<span class="badge badge--' + info.classe + '">' + info.label + "</span>";
@@ -1043,12 +1064,13 @@
       '<option value="nouvelle"' + (filtreNiveau === "nouvelle" ? " selected" : "") + ">Non travaillées</option>" +
       ["encours", "presque", "pret"].map(function (n) {
         return '<option value="' + n + '"' + (n === filtreNiveau ? " selected" : "") + ">" + NIVEAU[n].label + "</option>";
-      }).join("");
+      }).join("") +
+      '<option value="classee"' + (filtreNiveau === "classee" ? " selected" : "") + ">Classées</option>";
 
     zone.innerHTML = '<div class="page">' +
       '<span class="etiquette">Banque de questions</span>' +
       '<h1 class="titre-page">Les ' + BANQUE.length + " questions.</h1>" +
-      '<p class="sous-titre">Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse.</p>' +
+      '<p class="sous-titre">Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées, et ne sont plus proposées.</p>' +
       '<div style="margin-top:20px">' +
         '<label class="sr-only" for="recherche">Rechercher une question</label>' +
         '<input class="recherche" id="recherche" type="search" placeholder="Rechercher un thème, un mot-clé…" value="' + echapper(recherche) + '">' +
@@ -1085,8 +1107,13 @@
       if (filtrePartie && q.cat !== filtrePartie) return false;
       if (filtreStatut !== "tous" && q.statut !== filtreStatut) return false;
       var f = etat.questions[q.id];
-      if (filtreNiveau === "nouvelle" && f && f.niveau) return false;
-      if (filtreNiveau !== "tous" && filtreNiveau !== "nouvelle" && (!f || f.niveau !== filtreNiveau)) return false;
+      if (filtreNiveau === "classee") {
+        if (!(f && f.classee)) return false;
+      } else if (filtreNiveau === "nouvelle") {
+        if (f && (f.niveau || f.classee)) return false;
+      } else if (filtreNiveau !== "tous") {
+        if (!f || f.niveau !== filtreNiveau || f.classee) return false;
+      }
       if (!r) return true;
       var texte = normaliser([
         q.question, q.theme, (q.motsCles || []).join(" "), CATEGORIES[q.cat].nom, (q.reponse || []).join(" ")
@@ -1094,7 +1121,11 @@
       return texte.indexOf(r) !== -1;
     });
 
-    compte.textContent = pluriel(resultats.length, "question") + " sur " + BANQUE.length;
+    var classees = BANQUE.filter(function (q) {
+      return etat.questions[q.id] && etat.questions[q.id].classee;
+    }).length;
+    compte.textContent = pluriel(resultats.length, "question") + " sur " + BANQUE.length +
+      (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "");
 
     if (!resultats.length) {
       liste.innerHTML = '<p class="vide">Aucune question ne correspond à cette recherche.</p>';
@@ -1103,8 +1134,9 @@
 
     liste.innerHTML = resultats.map(function (q) {
       var f = etat.questions[q.id];
-      var revue = f && f.prochaineRevision ? " · revue " + dateCourte(f.prochaineRevision) : "";
-      return '<button type="button" class="ligne-question" data-question="' + q.id + '" data-cat="' + q.cat + '">' +
+      var classee = !!(f && f.classee);
+      var revue = f && f.prochaineRevision && !classee ? " · revue " + dateCourte(f.prochaineRevision) : "";
+      return '<button type="button" class="ligne-question' + (classee ? " classee" : "") + '" data-question="' + q.id + '" data-cat="' + q.cat + '">' +
         '<span class="ligne-question__corps">' +
           '<span class="ligne-question__q">' + echapper(q.question) + "</span>" +
           '<span class="ligne-question__m"><span class="ligne-question__cat">' + CATEGORIES[q.cat].court + "</span><span>" + echapper(q.theme) + "</span>" +
@@ -1416,6 +1448,11 @@
 
   function rendreNiveauxBanque(q) {
     var f = etat.questions[q.id] || {};
+    if (f.classee) {
+      return '<p class="niveaux__titre">Question classée</p>' +
+        '<p class="bloc__aide">Elle reste dans la banque, barrée, et ne sera plus proposée dans les séances.</p>' +
+        '<button type="button" class="mini-btn classeur-btn" data-action="reclasser" data-id="' + q.id + '">Réactiver cette question</button>';
+    }
     var actuel = f.niveau || null;
     return '<p class="niveaux__titre">Ton niveau</p><div class="niveaux__grille">' +
       ["encours", "presque", "pret"].map(function (n) {
@@ -1427,7 +1464,8 @@
           '<span class="niveau__s">' + info.aide + "</span></button>";
       }).join("") +
     "</div>" +
-    (f.prochaineRevision ? '<p class="pied-reponse__info" style="margin-top:10px">Prochaine revue : ' + dateCourte(f.prochaineRevision) + " · " + f.intervalle + " jour" + (f.intervalle > 1 ? "s" : "") + "</p>" : "");
+    (f.prochaineRevision ? '<p class="pied-reponse__info" style="margin-top:10px">Prochaine revue : ' + dateCourte(f.prochaineRevision) + " · " + f.intervalle + " jour" + (f.intervalle > 1 ? "s" : "") + "</p>" : "") +
+    '<button type="button" class="mini-btn classeur-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>';
   }
 
   function fermerModale() {
@@ -1448,6 +1486,53 @@
     rafraichirModale();
     filtrerBanque();
     toast("Niveau enregistré : " + NIVEAU[niveau].label + " · revue le " + dateCourte(f.prochaineRevision));
+  }
+
+  function classerQuestion(id) {
+    var q = parId(id);
+    if (!q) return;
+    var ecran = document.body.dataset.ecran;
+    var f = fiche(id);
+    f.classee = true;
+    f.classeeLe = aujourdhui();
+    var s = etat.seance;
+    if (s && !s.finie && s.ids.indexOf(id) !== -1) {
+      var i = s.ids.indexOf(id);
+      s.ids.splice(i, 1);
+      if (s.evaluations && s.evaluations[id]) delete s.evaluations[id];
+      if (!s.ids.length) {
+        etat.seance = null;
+        sauver();
+        fermerModale();
+        if (ecran === "seance") afficher("accueil");
+        else if (ecran === "banque") rendreBanque();
+        else rendreAccueil();
+        toast("Question classée. La séance est terminée.");
+        return;
+      }
+      if (i < s.index) s.index--;
+      else if (i === s.index && s.index >= s.ids.length) s.index = s.ids.length - 1;
+    }
+    sauver();
+    fermerModale();
+    if (ecran === "seance") rendreSeance();
+    else if (ecran === "banque") rendreBanque();
+    else if (ecran === "accueil") rendreAccueil();
+    majEntete();
+    toast("Question classée : elle ne sera plus proposée.");
+  }
+
+  function reclasserQuestion(id) {
+    var f = etat.questions[id];
+    if (!f) return;
+    delete f.classee;
+    delete f.classeeLe;
+    sauver();
+    majEntete();
+    if (modaleId === id) rafraichirModale();
+    if (document.body.dataset.ecran === "banque") filtrerBanque();
+    else if (document.body.dataset.ecran === "accueil") rendreAccueil();
+    toast("Question réactivée : elle revient dans les séances.");
   }
 
   function enregistrerReponse(id) {
@@ -1962,6 +2047,10 @@
       toast("Réponse d'origine rétablie.");
     } else if (action === "niveau-banque") {
       definirNiveau(cible.getAttribute("data-id"), cible.getAttribute("data-niveau"));
+    } else if (action === "classer") {
+      classerQuestion(id);
+    } else if (action === "reclasser") {
+      reclasserQuestion(id);
     } else if (action === "reset-filtres") {
       recherche = ""; filtrePartie = 0; filtreStatut = "tous"; filtreNiveau = "tous";
       rendreBanque();
