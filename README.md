@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-130 questions dans la banque complète, avec un questionnaire essentiel séparé de 22 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
+130 questions dans la banque complète, avec un questionnaire essentiel séparé de 22 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch, discours de 2 minutes version SG DGFiP et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -20,7 +20,7 @@ Le site fonctionne aussi bien depuis GitHub Pages (fichiers statiques, chemins r
 ## Structure
 
 ```
-index.html                 écrans Accueil · Séance · Bilan · Banque · Pitch · Docs
+index.html                 écrans Accueil · Séance · Bilan · Banque · Pitch · Discours · Docs
 assets/style.css           thème « parcours » : émeraude/menthe, fond animé, chemin coloré
 assets/app.js              état, répétition espacée, séances, sauvegarde, Drive, bibliothèque
 data/1-parcours.js         8 questions
@@ -32,6 +32,7 @@ data/6-pieges.js           12 questions pièges
 data/7-actualite.js        15 questions de culture et d'actualité
 data/9-technique.js        26 questions de technique interne (catégorie 8)
 data/10-essentiel.js       sélection des 22 questions du questionnaire essentiel
+data/11-discours.js        trame et texte du discours de 2 minutes, version SG DGFiP
 data/8-documents.js        catalogue des 19 documents photographiés
 documents/                 pages classées : guide/, fiches/, memoires/, officiels/
 manifest.json              installation sur mobile (PWA)
@@ -71,6 +72,10 @@ L'objectif quotidien part de 5 questions et s'adapte à la date de l'oral : il c
 - Progression locale : `localStorage`, clé `oral-dgfip-v1`.
 - Sauvegarde fichier : export / import JSON.
 - Google Drive (optionnel) : fichier `oral-dgfip-revision.json`, scope `drive.file`, via Google Identity Services. Le bouton n'apparaît qu'une fois le service Google chargé.
+
+## Discours de 2 minutes
+
+Depuis **Pitch**, le bouton « Mon discours 2 min · version SG DGFiP » ouvre une feuille séparée qui reprend la trame manuscrite : parcours, expériences, formation, fonctions d'appui du secrétariat général et projection sur le poste. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
 
 ## Documents
 

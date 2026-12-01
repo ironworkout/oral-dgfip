@@ -68,6 +68,7 @@
 
   var chrono = { id: null, restant: 0, interval: null };
   var pitchChrono = { interval: null, ecoule: 0 };
+  var discoursChrono = { interval: null, ecoule: 0 };
 
   /* ---------------- utilitaires ---------------- */
 
@@ -1622,6 +1623,12 @@
       '<h1 class="titre-page">Deux minutes<br>pour être choisi.</h1>' +
       '<p class="sous-titre">Le jury écoute d\'abord une présentation de ton parcours, deux minutes au maximum. Écris ta trame ici, entraîne-toi avec le chrono, puis répète-la à voix haute.</p>' +
 
+      '<button type="button" class="discours-acces" data-nav="discours">' +
+        '<span class="discours-acces__ico" aria-hidden="true">✍️</span>' +
+        '<span class="discours-acces__txt"><strong>Mon discours 2 min · version SG DGFiP</strong><small>La trame manuscrite, mise au goût du jour</small></span>' +
+        '<span class="discours-acces__go">Ouvrir →</span>' +
+      "</button>" +
+
       '<div class="pitch__chrono">' +
         '<div class="pitch__tete">' +
           '<span class="pitch__phase-label" id="pitch-phase">Prêt</span>' +
@@ -1716,6 +1723,175 @@
       afficherPitchChrono();
     }, 1000);
     afficherPitchChrono();
+  }
+
+  /* ---------------- rendu : discours 2 minutes ---------------- */
+
+  var DISCOURS_PHASES = [
+    { nom: "Accroche", duree: 15 },
+    { nom: "Parcours", duree: 65 },
+    { nom: "Aujourd'hui", duree: 25 },
+    { nom: "Projection", duree: 15 }
+  ];
+
+  /* Remplace quelques expressions par un surlignage, sans mélanger le HTML
+     de mise en page avec le texte du discours. */
+  function enrichirDiscours(texte, regles) {
+    var html = texteRiche(texte || "");
+    (regles || []).forEach(function (regle) {
+      html = html.replace(regle[0], regle[1]);
+    });
+    return html;
+  }
+
+  function rendreDiscours() {
+    var zone = $("#ecran-discours");
+    if (!zone) return;
+    var d = window.DISCOURS_2MIN;
+    if (!d || !d.texte) {
+      zone.innerHTML = '<div class="page"><p class="vide">Le discours n\'a pas chargé.</p></div>';
+      return;
+    }
+
+    var mots = compterMots(d.texte);
+    var estimation = Math.round((mots / 140) * 60);
+    var ouverture = enrichirDiscours(d.ouverture, [
+      ["deux envies", '<span class="feuille__surligne">deux envies</span>'],
+      ["domaine fiscal", '<span class="feuille__souligne feuille__souligne--orange">domaine fiscal</span>'],
+      ["informatique", '<span class="feuille__souligne feuille__souligne--violet">informatique</span>']
+    ]);
+    var premiere = enrichirDiscours(d.premiereExperience, [
+      ["au contact direct des usagers", '<span class="feuille__surligne">au contact direct des usagers</span>']
+    ]);
+    var alternance = enrichirDiscours(d.alternance, [
+      ["tests de recette", '<span class="feuille__surligne">tests de recette</span>'],
+      ["support et formation", '<span class="feuille__souligne feuille__souligne--rose">support et formation</span>']
+    ]);
+    var formation = enrichirDiscours(d.formation, [
+      ["BTS SIO", '<span class="feuille__surligne">BTS SIO</span>'],
+      ["titre professionnel AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre professionnel AIS</span>']
+    ]);
+    var aujourdhui = enrichirDiscours(d.aujourdhui, [
+      ["budget, ressources humaines, communication, gestion documentaire", '<span class="feuille__surligne">budget, ressources humaines, communication, gestion documentaire</span>']
+    ]);
+    var projet = enrichirDiscours(d.projet, [
+      ["agent administratif principal", '<span class="feuille__surligne">agent administratif principal</span>']
+    ]);
+
+    var liste = (d.apprentissages || []).map(function (x) {
+      return "<li>" + echapper(x) + "</li>";
+    }).join("");
+    var points = (d.points || []).map(function (x) {
+      return '<span class="feuille__point"><b aria-hidden="true">▲</b> ' + echapper(x) + "</span>";
+    }).join("");
+
+    zone.innerHTML = '<div class="page page--discours">' +
+      '<div class="discours__barre">' +
+        '<button type="button" class="discours__retour" data-nav="pitch">← Retour au pitch</button>' +
+        '<div class="discours__chrono">' +
+          '<span class="discours__phase" id="discours-phase">Prêt</span>' +
+          '<strong class="discours__temps" id="discours-temps">2:00</strong>' +
+          '<button type="button" class="mini-btn" data-action="discours-start" id="discours-bouton">Lancer</button>' +
+          '<button type="button" class="mini-btn" data-action="discours-reset">Reset</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="discours__meta"><span>2 minutes</span><span>' + pluriel(mots, "mot") + '</span><span>≈ ' + formatSecondes(estimation) + " à 140 mots/min</span></div>" +
+
+      '<article class="feuille" aria-label="Trame manuscrite du discours de présentation">' +
+        '<span class="feuille__scotch feuille__scotch--g" aria-hidden="true"></span>' +
+        '<span class="feuille__scotch feuille__scotch--d" aria-hidden="true"></span>' +
+        '<h1 class="feuille__titre">' + echapper(d.titre) + "</h1>" +
+        '<p class="feuille__legende">' + echapper(d.legende) + "</p>" +
+        '<p class="feuille__aide">✎ Remplace les … par ton prénom.</p>' +
+
+        '<div class="feuille__bloc feuille__bloc--rose">' +
+          '<span class="feuille__annotation feuille__annotation--rose">2 envies !</span>' +
+          '<p class="feuille__texte">' + ouverture + "</p>" +
+        "</div>" +
+
+        '<div class="feuille__bloc feuille__bloc--orange">' +
+          '<span class="feuille__annotation feuille__annotation--orange">1re expérience</span>' +
+          '<p class="feuille__texte">' + premiere + "</p>" +
+        "</div>" +
+
+        '<div class="feuille__bloc feuille__bloc--violet">' +
+          '<span class="feuille__annotation feuille__annotation--violet">recette · support · formation</span>' +
+          '<p class="feuille__texte">' + alternance + "</p>" +
+        "</div>" +
+
+        '<div class="feuille__bloc feuille__bloc--vert">' +
+          '<p class="feuille__sous-titre">Missions m\'ont appris à :</p>' +
+          '<ul class="feuille__liste">' + liste + "</ul>" +
+        "</div>" +
+
+        '<div class="feuille__bloc feuille__bloc--bleu">' +
+          '<p class="feuille__sous-titre">Ma formation :</p>' +
+          '<p class="feuille__texte">' + formation + "</p>" +
+        "</div>" +
+
+        '<div class="feuille__aujourdhui">' +
+          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>au SG DGFiP</span></div>' +
+          '<p class="feuille__texte">' + aujourdhui + "</p>" +
+          '<p class="feuille__texte">' + projet + "</p>" +
+          '<div class="feuille__points">' + points + "</div>" +
+          '<p class="feuille__signature">' + enrichirDiscours(d.conclusion, []) + "</p>" +
+        "</div>" +
+      "</article>" +
+
+      '<details class="discours__transcription">' +
+        '<summary>Texte suivi · ' + pluriel(mots, "mot") + "</summary>" +
+        '<div class="discours__transcription-corps"><p>' + echapper(d.texte).replace(/\n\n/g, "</p><p>") + "</p></div>" +
+      "</details>" +
+    "</div>";
+
+    afficherDiscoursChrono();
+  }
+
+  function afficherDiscoursChrono() {
+    var temps = document.getElementById("discours-temps");
+    var label = document.getElementById("discours-phase");
+    var bouton = document.getElementById("discours-bouton");
+    if (!temps || !label) return;
+    var restant = Math.max(0, 120 - discoursChrono.ecoule);
+    temps.textContent = Math.floor(restant / 60) + ":" + String(restant % 60).padStart(2, "0");
+
+    var cumul = 0;
+    var active = -1;
+    DISCOURS_PHASES.forEach(function (ph, i) {
+      cumul += ph.duree;
+      if (discoursChrono.ecoule < cumul && active === -1) active = i;
+    });
+    label.textContent = restant <= 0 ? "Temps écoulé" : (active === -1 ? "Prêt" : DISCOURS_PHASES[active].nom);
+    if (bouton) bouton.textContent = discoursChrono.interval ? "Pause" : "Lancer";
+  }
+
+  function basculerDiscoursChrono() {
+    if (discoursChrono.interval) {
+      clearInterval(discoursChrono.interval);
+      discoursChrono.interval = null;
+      afficherDiscoursChrono();
+      return;
+    }
+    if (discoursChrono.ecoule >= 120) discoursChrono.ecoule = 0;
+    discoursChrono.interval = setInterval(function () {
+      discoursChrono.ecoule++;
+      if (discoursChrono.ecoule >= 120) {
+        discoursChrono.ecoule = 120;
+        clearInterval(discoursChrono.interval);
+        discoursChrono.interval = null;
+      }
+      afficherDiscoursChrono();
+    }, 1000);
+    afficherDiscoursChrono();
+  }
+
+  function reinitialiserDiscoursChrono() {
+    if (discoursChrono.interval) {
+      clearInterval(discoursChrono.interval);
+      discoursChrono.interval = null;
+    }
+    discoursChrono.ecoule = 0;
+    afficherDiscoursChrono();
   }
 
   /* ---------------- modale ---------------- */
@@ -2306,8 +2482,9 @@
     $$(".ecran").forEach(function (el) { el.classList.remove("actif"); });
     var cible = document.getElementById("ecran-" + ecran);
     if (cible) cible.classList.add("actif");
+    var navActif = ecran === "discours" ? "pitch" : ecran;
     $$(".nav__lien").forEach(function (b) {
-      var actif = b.getAttribute("data-nav") === ecran;
+      var actif = b.getAttribute("data-nav") === navActif;
       b.classList.toggle("actif", actif);
       b.setAttribute("aria-current", actif ? "page" : "false");
     });
@@ -2316,9 +2493,11 @@
     else if (ecran === "bilan") rendreBilan();
     else if (ecran === "banque") rendreBanque();
     else if (ecran === "pitch") rendrePitch();
+    else if (ecran === "discours") rendreDiscours();
     else if (ecran === "docs") rendreDocs();
     majEntete();
     if (ecran !== "seance" && chrono.interval) { clearInterval(chrono.interval); chrono.interval = null; }
+    if (ecran !== "discours" && discoursChrono.interval) { clearInterval(discoursChrono.interval); discoursChrono.interval = null; }
     window.scrollTo(0, 0);
   }
 
@@ -2490,6 +2669,10 @@
       rendreBanque();
     } else if (action === "pitch-start") {
       basculerPitchChrono();
+    } else if (action === "discours-start") {
+      basculerDiscoursChrono();
+    } else if (action === "discours-reset") {
+      reinitialiserDiscoursChrono();
     } else if (action === "pitch-reset") {
       if (pitchChrono.interval) { clearInterval(pitchChrono.interval); pitchChrono.interval = null; }
       pitchChrono.ecoule = 0;
