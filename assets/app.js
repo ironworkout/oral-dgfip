@@ -442,10 +442,13 @@
   }
 
   /* Phrase qui explique comment l'objectif du jour est calé sur la date. */
-  function noteObjectif(objectif, charge, jours) {
+  function noteObjectif(objectif, charge, jours, total) {
     if (jours === null) return "Renseigne la date de l'oral pour caler l'objectif sur le temps restant.";
     if (jours < 0) return "L'oral est passé : garde le rythme avec " + objectif + " questions par jour.";
-    if (!charge) return "Tout est marqué prêt : " + objectif + " questions d'entretien par jour pour garder le rythme.";
+    if (!charge) {
+      if (!total) return "Aucune question active : restaure une question pour reprendre.";
+      return "Tout est marqué prêt : " + objectif + " questions d'entretien par jour pour garder le rythme.";
+    }
     if (jours === 0) return "C'est le jour J : " + charge + " questions restent à traiter.";
     return "Objectif calé sur l'oral : " + objectif + " questions par jour · " + charge +
       " à traiter pour tout maîtriser avant le " + dateCourte(etat.concours) + ".";
@@ -965,7 +968,7 @@
     var serie = serieJours();
     var objectif = objectifJour();
     var charge = chargeRestante();
-    var objectifNote = noteObjectif(objectif, charge, jours);
+    var objectifNote = noteObjectif(objectif, charge, jours, b.total);
     var dateTxt = jours === null ? "" : (jours > 0 ? "J−" + jours + " avant l'oral" : (jours === 0 ? "C'est le jour J" : "Oral passé"));
     var pctObjectif = Math.min(100, Math.round((faitAujourdhui / objectif) * 100));
 
