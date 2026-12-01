@@ -1625,7 +1625,7 @@
 
       '<button type="button" class="discours-acces" data-nav="discours">' +
         '<span class="discours-acces__ico" aria-hidden="true">✍️</span>' +
-        '<span class="discours-acces__txt"><strong>Mon discours 2 min · version SG DGFiP</strong><small>La trame manuscrite, mise au goût du jour</small></span>' +
+        '<span class="discours-acces__txt"><strong>Mon discours 2 min · version agent</strong><small>La trame SG DGFiP, mise au goût du jour</small></span>' +
         '<span class="discours-acces__go">Ouvrir →</span>' +
       "</button>" +
 
@@ -1758,18 +1758,18 @@
     var ouverture = enrichirDiscours(d.ouverture, [
       ["deux envies", '<span class="feuille__surligne">deux envies</span>'],
       ["domaine fiscal", '<span class="feuille__souligne feuille__souligne--orange">domaine fiscal</span>'],
-      ["informatique", '<span class="feuille__souligne feuille__souligne--violet">informatique</span>']
+      ["service aux usagers", '<span class="feuille__souligne feuille__souligne--violet">service aux usagers</span>']
     ]);
     var premiere = enrichirDiscours(d.premiereExperience, [
       ["au contact direct des usagers", '<span class="feuille__surligne">au contact direct des usagers</span>']
     ]);
     var alternance = enrichirDiscours(d.alternance, [
-      ["tests de recette", '<span class="feuille__surligne">tests de recette</span>'],
-      ["support et formation", '<span class="feuille__souligne feuille__souligne--rose">support et formation</span>']
+      ["recette", '<span class="feuille__surligne">recette</span>'],
+      ["support, formation", '<span class="feuille__souligne feuille__souligne--rose">support, formation</span>']
     ]);
     var formation = enrichirDiscours(d.formation, [
       ["BTS SIO", '<span class="feuille__surligne">BTS SIO</span>'],
-      ["titre professionnel AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre professionnel AIS</span>']
+      ["titre AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre AIS</span>']
     ]);
     var aujourdhui = enrichirDiscours(d.aujourdhui, [
       ["budget, ressources humaines, communication, gestion documentaire", '<span class="feuille__surligne">budget, ressources humaines, communication, gestion documentaire</span>']
