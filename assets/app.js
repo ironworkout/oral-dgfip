@@ -69,6 +69,7 @@
   var chrono = { id: null, restant: 0, interval: null };
   var pitchChrono = { interval: null, ecoule: 0 };
   var discoursChrono = { interval: null, ecoule: 0 };
+  var editionDiscours = false;
 
   /* ---------------- utilitaires ---------------- */
 
@@ -156,6 +157,7 @@
       reponses: {},
       surlignages: {},
       objectifCelebre: {},
+      discours: { textes: {}, notes: "", apprentissages: null, points: null, maj: null },
       concours: CONCOURS_DEFAUT,
       derniereSauvegarde: null,
       pitch: { accroche: "", parcours: "", motivations: "", projet: "", maj: null }
@@ -185,6 +187,11 @@
     if (!o.reponses || typeof o.reponses !== "object" || Array.isArray(o.reponses)) o.reponses = {};
     if (!o.surlignages || typeof o.surlignages !== "object" || Array.isArray(o.surlignages)) o.surlignages = {};
     if (!o.objectifCelebre || typeof o.objectifCelebre !== "object") o.objectifCelebre = {};
+    if (!o.discours || typeof o.discours !== "object" || Array.isArray(o.discours)) o.discours = base.discours;
+    if (!o.discours.textes || typeof o.discours.textes !== "object" || Array.isArray(o.discours.textes)) o.discours.textes = {};
+    if (typeof o.discours.notes !== "string") o.discours.notes = "";
+    if (!Array.isArray(o.discours.apprentissages)) o.discours.apprentissages = null;
+    if (!Array.isArray(o.discours.points)) o.discours.points = null;
     if (!o.jours || !Array.isArray(o.jours)) o.jours = [];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(o.concours || "")) o.concours = CONCOURS_DEFAUT;
     if (!o.pitch || typeof o.pitch !== "object") o.pitch = base.pitch;
@@ -1623,12 +1630,6 @@
       '<h1 class="titre-page">Deux minutes<br>pour être choisi.</h1>' +
       '<p class="sous-titre">Le jury écoute d\'abord une présentation de ton parcours, deux minutes au maximum. Écris ta trame ici, entraîne-toi avec le chrono, puis répète-la à voix haute.</p>' +
 
-      '<button type="button" class="discours-acces" data-nav="discours">' +
-        '<span class="discours-acces__ico" aria-hidden="true">✍️</span>' +
-        '<span class="discours-acces__txt"><strong>Mon discours 2 min · version agent</strong><small>La trame SG DGFiP, mise au goût du jour</small></span>' +
-        '<span class="discours-acces__go">Ouvrir →</span>' +
-      "</button>" +
-
       '<div class="pitch__chrono">' +
         '<div class="pitch__tete">' +
           '<span class="pitch__phase-label" id="pitch-phase">Prêt</span>' +
@@ -1744,6 +1745,54 @@
     return html;
   }
 
+  function discoursEtat() {
+    if (!etat.discours || typeof etat.discours !== "object") {
+      etat.discours = { textes: {}, notes: "", apprentissages: null, points: null, maj: null };
+    }
+    if (!etat.discours.textes || typeof etat.discours.textes !== "object") etat.discours.textes = {};
+    return etat.discours;
+  }
+
+  function texteDiscours(cle, defaut, regles) {
+    var textes = discoursEtat().textes;
+    if (Object.prototype.hasOwnProperty.call(textes, cle)) {
+      return echapper(textes[cle]).replace(/\n/g, "<br>");
+    }
+    return enrichirDiscours(defaut, regles);
+  }
+
+  function listeDiscours(cle, defaut) {
+    var valeur = discoursEtat()[cle];
+    return Array.isArray(valeur) ? valeur : (defaut || []);
+  }
+
+  var CHAMPS_DISCOURS = ["ouverture", "premiereExperience", "alternance", "formation", "aujourdhui", "projet", "conclusion"];
+
+  function texteCompletDiscours() {
+    var d = window.DISCOURS_2MIN || {};
+    var textes = discoursEtat().textes;
+    var lignes = CHAMPS_DISCOURS.map(function (cle) {
+      return Object.prototype.hasOwnProperty.call(textes, cle) ? textes[cle] : (d[cle] || "");
+    });
+    if (!Object.prototype.hasOwnProperty.call(textes, "ouverture") && lignes[0]) {
+      lignes[0] = "Bonjour. " + lignes[0];
+    }
+    return lignes.join("\n\n");
+  }
+
+  function attrEditionDiscours() {
+    return editionDiscours ? ' contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true"' : "";
+  }
+
+  function majCompteurDiscours() {
+    var mots = compterMots(texteCompletDiscours());
+    var estimation = Math.round((mots / 140) * 60);
+    var compte = document.getElementById("discours-mots");
+    var duree = document.getElementById("discours-duree");
+    if (compte) compte.textContent = pluriel(mots, "mot");
+    if (duree) duree.textContent = "≈ " + formatSecondes(estimation) + " à 140 mots/min";
+  }
+
   function rendreDiscours() {
     var zone = $("#ecran-discours");
     if (!zone) return;
@@ -1753,49 +1802,53 @@
       return;
     }
 
-    var mots = compterMots(d.texte);
+    var mots = compterMots(texteCompletDiscours());
     var estimation = Math.round((mots / 140) * 60);
-    var ouverture = enrichirDiscours(d.ouverture, [
+    var ouverture = texteDiscours("ouverture", d.ouverture, [
       ["deux envies", '<span class="feuille__surligne">deux envies</span>'],
       ["domaine fiscal", '<span class="feuille__souligne feuille__souligne--orange">domaine fiscal</span>'],
       ["service aux usagers", '<span class="feuille__souligne feuille__souligne--violet">service aux usagers</span>']
     ]);
-    var premiere = enrichirDiscours(d.premiereExperience, [
+    var premiere = texteDiscours("premiereExperience", d.premiereExperience, [
       ["au contact direct des usagers", '<span class="feuille__surligne">au contact direct des usagers</span>']
     ]);
-    var alternance = enrichirDiscours(d.alternance, [
+    var alternance = texteDiscours("alternance", d.alternance, [
       ["recette", '<span class="feuille__surligne">recette</span>'],
       ["support, formation", '<span class="feuille__souligne feuille__souligne--rose">support, formation</span>']
     ]);
-    var formation = enrichirDiscours(d.formation, [
+    var formation = texteDiscours("formation", d.formation, [
       ["BTS SIO", '<span class="feuille__surligne">BTS SIO</span>'],
       ["titre AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre AIS</span>']
     ]);
-    var aujourdhui = enrichirDiscours(d.aujourdhui, [
+    var aujourdhui = texteDiscours("aujourdhui", d.aujourdhui, [
       ["budget, ressources humaines, communication, gestion documentaire", '<span class="feuille__surligne">budget, ressources humaines, communication, gestion documentaire</span>']
     ]);
-    var projet = enrichirDiscours(d.projet, [
+    var projet = texteDiscours("projet", d.projet, [
       ["agent administratif principal", '<span class="feuille__surligne">agent administratif principal</span>']
     ]);
+    var conclusion = texteDiscours("conclusion", d.conclusion, []);
+    var notes = discoursEtat().notes || "";
 
-    var liste = (d.apprentissages || []).map(function (x) {
-      return "<li>" + echapper(x) + "</li>";
+    var liste = listeDiscours("apprentissages", d.apprentissages).map(function (x, i) {
+      return '<li data-discours-apprentissage="' + i + '"' + attrEditionDiscours() + '>' + echapper(x) + "</li>";
     }).join("");
-    var points = (d.points || []).map(function (x) {
-      return '<span class="feuille__point"><b aria-hidden="true">▲</b> ' + echapper(x) + "</span>";
+    var points = listeDiscours("points", d.points).map(function (x, i) {
+      return '<span class="feuille__point"><b aria-hidden="true">▲</b> <span data-discours-point="' + i + '"' + attrEditionDiscours() + '>' + echapper(x) + "</span></span>";
     }).join("");
 
     zone.innerHTML = '<div class="page page--discours">' +
       '<div class="discours__barre">' +
-        '<button type="button" class="discours__retour" data-nav="pitch">← Retour au pitch</button>' +
+        '<span class="discours__kicker">Ma présentation · version agent</span>' +
         '<div class="discours__chrono">' +
+          '<button type="button" class="mini-btn" data-action="discours-editer">' + (editionDiscours ? "Terminer" : "Modifier") + '</button>' +
           '<span class="discours__phase" id="discours-phase">Prêt</span>' +
           '<strong class="discours__temps" id="discours-temps">2:00</strong>' +
           '<button type="button" class="mini-btn" data-action="discours-start" id="discours-bouton">Lancer</button>' +
           '<button type="button" class="mini-btn" data-action="discours-reset">Reset</button>' +
         "</div>" +
       "</div>" +
-      '<div class="discours__meta"><span>2 minutes</span><span>' + pluriel(mots, "mot") + '</span><span>≈ ' + formatSecondes(estimation) + " à 140 mots/min</span></div>" +
+      '<div class="discours__meta"><span>2 minutes</span><span id="discours-mots">' + pluriel(mots, "mot") + '</span><span id="discours-duree">≈ ' + formatSecondes(estimation) + " à 140 mots/min</span></div>" +
+      (editionDiscours ? '<p class="discours__edition">✎ Mode édition : clique dans un cadre pour corriger le texte, ou dans « Mes annotations ». Tout est sauvegardé automatiquement.</p>' : "") +
 
       '<article class="feuille" aria-label="Trame manuscrite du discours de présentation">' +
         '<span class="feuille__scotch feuille__scotch--g" aria-hidden="true"></span>' +
@@ -1806,17 +1859,17 @@
 
         '<div class="feuille__bloc feuille__bloc--rose">' +
           '<span class="feuille__annotation feuille__annotation--rose">2 envies !</span>' +
-          '<p class="feuille__texte">' + ouverture + "</p>" +
+          '<p class="feuille__texte" data-discours-champ="ouverture"' + attrEditionDiscours() + ">" + ouverture + "</p>" +
         "</div>" +
 
         '<div class="feuille__bloc feuille__bloc--orange">' +
           '<span class="feuille__annotation feuille__annotation--orange">1re expérience</span>' +
-          '<p class="feuille__texte">' + premiere + "</p>" +
+          '<p class="feuille__texte" data-discours-champ="premiereExperience"' + attrEditionDiscours() + ">" + premiere + "</p>" +
         "</div>" +
 
         '<div class="feuille__bloc feuille__bloc--violet">' +
           '<span class="feuille__annotation feuille__annotation--violet">recette · support · formation</span>' +
-          '<p class="feuille__texte">' + alternance + "</p>" +
+          '<p class="feuille__texte" data-discours-champ="alternance"' + attrEditionDiscours() + ">" + alternance + "</p>" +
         "</div>" +
 
         '<div class="feuille__bloc feuille__bloc--vert">' +
@@ -1826,21 +1879,26 @@
 
         '<div class="feuille__bloc feuille__bloc--bleu">' +
           '<p class="feuille__sous-titre">Ma formation :</p>' +
-          '<p class="feuille__texte">' + formation + "</p>" +
+          '<p class="feuille__texte" data-discours-champ="formation"' + attrEditionDiscours() + ">" + formation + "</p>" +
         "</div>" +
 
         '<div class="feuille__aujourdhui">' +
           '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>au SG DGFiP</span></div>' +
-          '<p class="feuille__texte">' + aujourdhui + "</p>" +
-          '<p class="feuille__texte">' + projet + "</p>" +
+          '<p class="feuille__texte" data-discours-champ="aujourdhui"' + attrEditionDiscours() + ">" + aujourdhui + "</p>" +
+          '<p class="feuille__texte" data-discours-champ="projet"' + attrEditionDiscours() + ">" + projet + "</p>" +
           '<div class="feuille__points">' + points + "</div>" +
-          '<p class="feuille__signature">' + enrichirDiscours(d.conclusion, []) + "</p>" +
+          '<p class="feuille__signature" data-discours-champ="conclusion"' + attrEditionDiscours() + ">" + conclusion + "</p>" +
         "</div>" +
       "</article>" +
 
+      '<details class="discours__notes"' + (notes ? " open" : "") + ">" +
+        '<summary>Mes annotations</summary>' +
+        '<textarea id="discours-notes" placeholder="Tes remarques, les points à ralentir, les mots à ne pas oublier…" aria-label="Mes annotations sur le discours">' + echapper(notes) + "</textarea>" +
+        '<p class="discours__notes-aide">Sauvegardé automatiquement avec ta progression.</p>' +
+      "</details>" +
       '<details class="discours__transcription">' +
         '<summary>Texte suivi · ' + pluriel(mots, "mot") + "</summary>" +
-        '<div class="discours__transcription-corps"><p>' + echapper(d.texte).replace(/\n\n/g, "</p><p>") + "</p></div>" +
+        '<div class="discours__transcription-corps"><p>' + echapper(texteCompletDiscours()).replace(/\n\n/g, "</p><p>") + "</p></div>" +
       "</details>" +
     "</div>";
 
@@ -2478,13 +2536,16 @@
   }
 
   function afficher(ecran) {
+    if (document.body.dataset.ecran === "discours" && ecran !== "discours") {
+      sauver();
+      editionDiscours = false;
+    }
     document.body.dataset.ecran = ecran;
     $$(".ecran").forEach(function (el) { el.classList.remove("actif"); });
     var cible = document.getElementById("ecran-" + ecran);
     if (cible) cible.classList.add("actif");
-    var navActif = ecran === "discours" ? "pitch" : ecran;
     $$(".nav__lien").forEach(function (b) {
-      var actif = b.getAttribute("data-nav") === navActif;
+      var actif = b.getAttribute("data-nav") === ecran;
       b.classList.toggle("actif", actif);
       b.setAttribute("aria-current", actif ? "page" : "false");
     });
@@ -2514,6 +2575,50 @@
   }
 
   /* ---------------- événements ---------------- */
+
+  document.addEventListener("input", function (e) {
+    if (document.body.dataset.ecran !== "discours") return;
+    var cible = e.target;
+    if (!cible || !cible.closest) return;
+
+    var champ = cible.closest("[data-discours-champ]");
+    if (champ) {
+      var cle = champ.getAttribute("data-discours-champ");
+      discoursEtat().textes[cle] = champ.innerText.replace(/\n+$/, "");
+      discoursEtat().maj = new Date().toISOString();
+      majCompteurDiscours();
+      programmerSauvegarde();
+      return;
+    }
+
+    var apprentissage = cible.closest("[data-discours-apprentissage]");
+    if (apprentissage) {
+      var i = Number(apprentissage.getAttribute("data-discours-apprentissage"));
+      var liste = listeDiscours("apprentissages", (window.DISCOURS_2MIN || {}).apprentissages).slice();
+      liste[i] = apprentissage.innerText.replace(/\n+$/, "");
+      discoursEtat().apprentissages = liste;
+      discoursEtat().maj = new Date().toISOString();
+      programmerSauvegarde();
+      return;
+    }
+
+    var point = cible.closest("[data-discours-point]");
+    if (point) {
+      var j = Number(point.getAttribute("data-discours-point"));
+      var points = listeDiscours("points", (window.DISCOURS_2MIN || {}).points).slice();
+      points[j] = point.innerText.replace(/\n+$/, "");
+      discoursEtat().points = points;
+      discoursEtat().maj = new Date().toISOString();
+      programmerSauvegarde();
+      return;
+    }
+
+    if (cible.id === "discours-notes") {
+      discoursEtat().notes = cible.value;
+      discoursEtat().maj = new Date().toISOString();
+      programmerSauvegarde();
+    }
+  });
 
   document.addEventListener("selectionchange", function () {
     var sel = window.getSelection ? window.getSelection() : null;
@@ -2669,6 +2774,10 @@
       rendreBanque();
     } else if (action === "pitch-start") {
       basculerPitchChrono();
+    } else if (action === "discours-editer") {
+      editionDiscours = !editionDiscours;
+      sauver();
+      rendreDiscours();
     } else if (action === "discours-start") {
       basculerDiscoursChrono();
     } else if (action === "discours-reset") {

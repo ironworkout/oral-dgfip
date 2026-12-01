@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-130 questions dans la banque complète, avec un questionnaire essentiel séparé de 22 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch, discours de 2 minutes version SG DGFiP et sauvegarde de la progression.
+130 questions dans la banque complète, avec un questionnaire essentiel séparé de 22 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch, discours de 2 minutes version agent et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -75,7 +75,7 @@ L'objectif quotidien part de 5 questions et s'adapte à la date de l'oral : il c
 
 ## Discours de 2 minutes
 
-Depuis **Pitch**, le bouton « Mon discours 2 min · version SG DGFiP » ouvre une feuille séparée qui reprend la trame manuscrite : parcours, expériences, formation, fonctions d'appui du secrétariat général et projection sur le poste. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
+L'onglet **Discours** ouvre une feuille séparée qui reprend la trame manuscrite : parcours, expériences, formation, fonctions d'appui du secrétariat général et projection sur le poste. Le bouton **Modifier** rend les cadres éditables ; les corrections et les annotations sont sauvegardées dans le navigateur et dans la sauvegarde. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
 
 ## Documents
 
