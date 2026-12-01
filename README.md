@@ -64,7 +64,7 @@ Seul `reponse` est affiché dans l'application. `attentes`, `eviter`, `relances`
 
 La planification reprend celle du site de référence : facilité propre à chaque question (2,5 au départ), séries, rechutes, questions fragiles, intervalles de 1, 2, 7, 14, 30, 60 et 120 jours, avec une butée pour que la dernière revue tombe avant l'oral.
 
-L'objectif quotidien varie de 5 à 12 questions selon la charge à revoir. La séance intelligente priorise les questions dues (retard, niveau, fragilité), ouvre plus ou moins de nouveautés selon le taux de réussite récent et limite à deux questions par catégorie. Les révisions ciblées sortent les questions les plus en retard en premier.
+L'objectif quotidien part de 5 questions et s'adapte à la date de l'oral : il couvre chaque jour la part de questions non maîtrisées et de révisions dues pour que tout soit traité avant le jour J. La séance intelligente priorise les questions dues (retard, niveau, fragilité), ouvre plus ou moins de nouveautés selon le taux de réussite récent et limite à deux questions par catégorie. Les révisions ciblées sortent les questions les plus en retard en premier.
 
 ## Progression et sauvegarde
 

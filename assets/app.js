@@ -417,9 +417,38 @@
     });
   }
 
-  /* Objectif du jour : la charge à revoir, jamais moins de 5 ni plus de 12. */
+  /* Charge restante : une question compte une fois si elle n'est pas encore
+     maîtrisée ou si sa révision est due. C'est la base du rythme quotidien. */
+  function chargeRestante() {
+    var jour = aujourdhui();
+    var restant = 0;
+    questionsActives().forEach(function (q) {
+      var f = etat.questions[q.id];
+      var aMaitriser = !f || f.niveau !== "pret";
+      var aRevoir = f && f.niveau && f.prochaineRevision && f.prochaineRevision <= jour;
+      if (aMaitriser || aRevoir) restant++;
+    });
+    return restant;
+  }
+
+  /* Objectif du jour : la charge restante répartie sur les jours qui restent
+     avant l'oral, avec un plancher de 5 questions pour garder le rythme. */
   function objectifJour() {
-    return Math.min(12, Math.max(5, Math.round(questionsARevoir().length / 2)));
+    var base = 5;
+    var jours = joursRestants();
+    if (jours === null || jours < 0) return base;
+    var joursUtiles = Math.max(1, jours);
+    return Math.max(base, Math.ceil(chargeRestante() / joursUtiles));
+  }
+
+  /* Phrase qui explique comment l'objectif du jour est calé sur la date. */
+  function noteObjectif(objectif, charge, jours) {
+    if (jours === null) return "Renseigne la date de l'oral pour caler l'objectif sur le temps restant.";
+    if (jours < 0) return "L'oral est passé : garde le rythme avec " + objectif + " questions par jour.";
+    if (!charge) return "Tout est marqué prêt : " + objectif + " questions d'entretien par jour pour garder le rythme.";
+    if (jours === 0) return "C'est le jour J : " + charge + " questions restent à traiter.";
+    return "Objectif calé sur l'oral : " + objectif + " questions par jour · " + charge +
+      " à traiter pour tout maîtriser avant le " + dateCourte(etat.concours) + ".";
   }
 
   function aleatoire(n) {
@@ -935,6 +964,8 @@
     var faitAujourdhui = (etat.parJour && etat.parJour[aujourdhui()]) || 0;
     var serie = serieJours();
     var objectif = objectifJour();
+    var charge = chargeRestante();
+    var objectifNote = noteObjectif(objectif, charge, jours);
     var dateTxt = jours === null ? "" : (jours > 0 ? "J−" + jours + " avant l'oral" : (jours === 0 ? "C'est le jour J" : "Oral passé"));
     var pctObjectif = Math.min(100, Math.round((faitAujourdhui / objectif) * 100));
 
@@ -979,6 +1010,7 @@
         <div class="duo-daily__bloc duo-daily__bloc--right"><div><strong>${faitAujourdhui}/${objectif}</strong><span>objectif du jour</span></div></div>
       </div>
       <div class="duo-progress" role="progressbar" aria-valuenow="${faitAujourdhui}" aria-valuemin="0" aria-valuemax="${objectif}"><span style="width:${pctObjectif}%"></span></div>
+      <p class="duo-objectif"><span aria-hidden="true">🎯</span><span>${objectifNote}</span></p>
 
       <div class="duo-date">
         <label for="date-concours">📅 Mon oral</label>
@@ -2533,6 +2565,9 @@
   /* Expose un utilitaire de diagnostic discret. */
   window.oralDgfip = {
     bilan: bilanGlobal,
+    objectif: objectifJour,
+    charge: chargeRestante,
+    jours: joursRestants,
     questions: function () { return BANQUE.length; },
     categories: function () {
       return Object.keys(CATEGORIES).map(function (c) {

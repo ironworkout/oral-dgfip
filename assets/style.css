@@ -383,6 +383,20 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
   background: rgba(255, 255, 255, .34);
 }
 
+.duo-objectif {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--encre-2);
+}
+
+.duo-objectif > span:first-child { flex: 0 0 auto; }
+
 .duo-date {
   display: flex;
   align-items: center;
