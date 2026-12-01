@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 5 : Mises en situation professionnelle (20 questions)
+  BANQUE — catégorie 5 : Mises en situation professionnelle (21 questions)
   Méthode commune : accueillir, qualifier, agir dans son périmètre, alerter, tracer.
 */
 window.BANQUE = (window.BANQUE || []).concat([
@@ -582,6 +582,35 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["harcèlement", "signalement", "RH", "témoin", "protection"],
     source: "Code du travail et statut ; prévention du harcèlement"
+  },
+
+  {
+    id: "x-conseil-fiscal",
+    cat: 5,
+    theme: "La demande de conseil fiscal",
+    statut: "probable",
+    question: "Un usager vous demande un conseil fiscal personnalisé. Que faites-vous ?",
+    duree: 60,
+    enjeu: "Mise en situation de déontologie : il faut distinguer l'information due à l'usager du conseil personnalisé qui engage l'administration.",
+    reponse: [
+      "Je l'écoute et je distingue **information** et **conseil personnalisé**. Je peux expliquer la règle, aider à lire un avis, indiquer la démarche et les outils officiels ; je ne choisis pas à sa place un régime fiscal, je ne promets pas un résultat et je ne lui conseille pas un montage.",
+      "Je m'appuie sur les documents du service et les simulateurs publics. Si la situation est complexe — patrimoine, succession, contentieux, choix d'un régime —, j'oriente vers le service compétent ou vers un professionnel (expert-comptable, avocat fiscaliste), sans donner d'avis qui engagerait l'administration.",
+      "Je note la demande et la réponse, je reste neutre et je ne sors pas de mon périmètre. **Un conseil personnalisé peut engager la responsabilité de l'administration et créer une rupture d'égalité** : l'agent doit informer et orienter, pas décider à la place de l'usager."
+    ],
+    attentes: [
+      "La distinction entre information et conseil personnalisé.",
+      "Une orientation vers le bon interlocuteur, sans promesse."
+    ],
+    eviter: [
+      "Donner un avis fiscal personnel pour rendre service.",
+      "Renvoyer l'usager sans explication ni orientation."
+    ],
+    relances: [
+      "Où se situe la limite entre informer et conseiller ?",
+      "Que faites-vous si l'usager insiste ?"
+    ],
+    motsCles: ["conseil fiscal", "information", "neutralité", "responsabilité", "orientation"],
+    source: "Guide ENFiP 2026 ; déontologie ; missions d'accueil DGFiP"
   }
 
 ]);

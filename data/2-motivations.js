@@ -14,7 +14,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La DGFiP m'attire d'abord parce que son action est **concrète et quotidienne**. Elle établit l'assiette, contrôle et recouvre les impôts, mais elle tient aussi la comptabilité de l'État et des collectivités, gère le cadastre et les retraites de l'État. Derrière chaque dossier, il y a un usager, une collectivité ou un service public qui fonctionne.",
       "Ensuite, le métier d'agent administratif correspond à ce que je sais faire et à ce que j'aime : **accueillir**, écouter, expliquer une règle, traiter un dossier avec rigueur et confidentialité. La DGFiP est présente sur tout le territoire, avec des services de proximité et des missions variées ; c'est une direction où l'on peut commencer en accueil et découvrir ensuite la fiscalité des particuliers, des entreprises ou la gestion comptable locale. J'ai déjà travaillé à la DGFiP : j'y ai vu la rigueur des procédures, le rythme des campagnes et l'importance de l'accueil, et je veux y construire la suite de mon parcours.",
-      "Enfin, je cherche une administration qui forme et qui permet d'évoluer. La scolarité à l'ENFiP, les formations internes et les concours internes vers contrôleur donnent un cadre de progression. **Je ne viens pas chercher seulement un emploi** : je viens chercher un métier de service public avec des règles et une utilité claire."
+      "Enfin, je cherche une administration qui forme et qui permet d'évoluer. La scolarité à l'ENFiP, les formations internes et les concours internes vers contrôleur donnent un cadre de progression. **Je ne viens pas chercher seulement un emploi** : je viens chercher un métier de service public avec des règles et une utilité claire.",
+      "Par rapport à une autre administration, la DGFiP a un **périmètre plus large** : fiscalité, gestion publique, cadastre, retraites et réseau de proximité. Ce n'est pas un choix par défaut : c'est cette diversité de métiers et cette présence territoriale qui m'attirent."
     ],
     attentes: [
       "Une connaissance minimale mais exacte des missions de la DGFiP.",
@@ -30,6 +31,35 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["DGFiP", "missions", "service public", "usagers", "ENFiP"],
     source: "Guide ENFiP 2026 ; site officiel Rejoindre les Finances publiques"
+  },
+
+  {
+    id: "m-service",
+    cat: 2,
+    theme: "Le service de rattachement",
+    statut: "probable",
+    question: "Quel service de la DGFiP vous attire le plus : SIP, SIE, SGC ou SDIF ? Pourquoi ?",
+    duree: 75,
+    enjeu: "Le jury vérifie une motivation concrète et la connaissance des services de proximité, pas seulement le nom de la direction.",
+    reponse: [
+      "Mon choix se porterait sur le **SIP**, parce que c'est le service où la relation à l'usager est la plus directe : accueil, aide à la déclaration, explication d'un avis, traitement des réclamations simples. J'y retrouve ce qui me motive dans ce concours : comprendre une situation, expliquer une règle et rendre une démarche plus claire.",
+      "Je connais aussi les autres services : le **SIE** accompagne les entreprises (TVA, IS, CFE), le **SGC** tient la comptabilité des collectivités et exécute leurs dépenses, le **SDIF** évalue les locaux et tient le cadastre. Chacun a un public et un rythme différents, mais tous demandent la même rigueur et la même discrétion.",
+      "Je ne choisis pas le SIP pour éviter les autres services : je suis prêt à être affecté là où le service a besoin de moi. **Le SIP correspond à mon expérience de l'accueil**, mais je veux apprendre la fiscalité des entreprises ou la gestion comptable si mon affectation m'y conduit."
+    ],
+    attentes: [
+      "Un service nommé et un exemple concret de tâches.",
+      "La connaissance des trois autres services et l'acceptation de l'affectation."
+    ],
+    eviter: [
+      "Répondre « peu importe » sans projet.",
+      "Confondre SIP et SIE, ou SGC et SDIF."
+    ],
+    relances: [
+      "Que feriez-vous si vous êtes affecté au SIE ?",
+      "Quel service vous semble le plus difficile ?"
+    ],
+    motsCles: ["SIP", "SIE", "SGC", "SDIF", "affectation"],
+    source: "Guide ENFiP 2026 ; site officiel DGFiP, services de proximité"
   },
 
   {
@@ -293,34 +323,6 @@ window.BANQUE = (window.BANQUE || []).concat([
     source: "Fiches métiers DGFiP ; questions classiques d'admission"
   },
 
-  {
-    id: "m-autre-admin",
-    cat: 2,
-    theme: "Le choix de la direction",
-    statut: "probable",
-    question: "Pourquoi la DGFiP plutôt qu'une autre administration ?",
-    duree: 75,
-    enjeu: "Le jury vérifie que votre candidature n'est pas interchangeable et que vous connaissez la spécificité fiscale et financière de la direction.",
-    reponse: [
-      "La DGFiP a une **double compétence** que peu d'administrations réunissent : la fiscalité et la gestion publique. Elle calcule et recouvre l'impôt, contrôle, traite les réclamations, mais elle tient aussi les comptes de l'État et des collectivités, gère le cadastre et les retraites de l'État.",
-      "Cette diversité m'intéresse parce qu'elle permet de commencer dans un service de proximité et de découvrir plusieurs métiers au fil de sa carrière. Une autre administration aurait un périmètre plus étroit, ou un contact avec le public différent.",
-      "Enfin, la DGFiP est présente partout en France, y compris en outre-mer, avec un maillage territorial dense. **Je cherche une administration de proximité, avec des règles claires et une utilité immédiate pour les usagers** : c'est exactement ce que propose la DGFiP."
-    ],
-    attentes: [
-      "Une spécificité réelle de la DGFiP, pas un argument valable pour toute administration.",
-      "La connaissance du double métier fiscal et comptable."
-    ],
-    eviter: [
-      "« C'est la première qui recrutait ».",
-      "Décrire la DGFiP comme une simple perception d'impôts."
-    ],
-    relances: [
-      "Quelle autre administration avez-vous envisagée ?",
-      "Qu'est-ce qui vous plaît dans la gestion publique locale ?"
-    ],
-    motsCles: ["DGFiP", "fiscalité", "gestion publique", "proximité", "collectivités"],
-    source: "Site officiel Rejoindre les Finances publiques, 2026"
-  },
 
   {
     id: "m-contact",

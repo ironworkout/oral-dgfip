@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 3 : Connaissance de la DGFiP et de la DGDDI (20 questions)
+  BANQUE — catégorie 3 : Connaissance de la DGFiP et de la DGDDI (21 questions)
   Faits vérifiés sur les pages officielles DGFiP / economie.gouv.fr (2025-2026).
 */
 window.BANQUE = (window.BANQUE || []).concat([
@@ -34,33 +34,34 @@ window.BANQUE = (window.BANQUE || []).concat([
   },
 
   {
-    id: "d-creation",
+    id: "d-defis",
     cat: 3,
-    theme: "La création",
+    theme: "Les enjeux actuels",
     statut: "probable",
-    question: "Quand et comment la DGFiP a-t-elle été créée ?",
-    duree: 60,
-    enjeu: "Un repère simple, souvent demandé pour vérifier que la candidature est renseignée.",
+    question: "Quels sont les principaux enjeux de la DGFiP aujourd'hui ?",
+    duree: 90,
+    enjeu: "Question de synthèse : le jury attend des enjeux reliés aux missions, pas un catalogue de sigles.",
     reponse: [
-      "La DGFiP a été créée par le **décret du 3 avril 2008**. Elle est née de la fusion de deux administrations : la **Direction générale des impôts** (DGI), qui gérait l'assiette et le contrôle fiscal, et la **Direction générale de la comptabilité publique** (DGCP), qui tenait les comptes et payait les dépenses publiques.",
-      "Cette fusion poursuivait un objectif de cohérence : rapprocher au sein d'une même direction le calcul de l'impôt, son recouvrement et la tenue des comptes publics, pour mieux servir les usagers et les collectivités et simplifier les circuits.",
-      "Aujourd'hui, la DGFiP est la plus importante **direction à réseau** du ministère de l'Économie et des Finances. Elle conserve cette double culture, fiscale et comptable, qui explique la diversité de ses services et de ses métiers."
+      "La DGFiP doit d'abord concilier **qualité du service rendu à l'usager** et **efficacité de la gestion publique**. Le réseau de proximité a été réorganisé, l'accueil se fait davantage sur rendez-vous et les démarches sont dématérialisées ; il faut accompagner ceux qui restent éloignés du numérique sans renoncer à l'égalité d'accès.",
+      "Elle doit aussi renforcer la **lutte contre la fraude** et la **sécurité des données** : croisement de fichiers, coopération internationale, cyberattaques, protection du secret fiscal. La facturation électronique et l'intelligence artificielle transforment les outils et les compétences attendues, sans remplacer le contrôle humain.",
+      "Enfin, la DGFiP doit rester une administration **attractive et capable de transmettre ses savoir-faire**, alors que les agents expérimentés partent à la retraite et que les métiers évoluent. Pour un agent C, cela veut dire se former, s'adapter aux procédures, signaler une anomalie et travailler en équipe."
     ],
     attentes: [
-      "La date de 2008 et les deux directions fusionnées.",
-      "L'idée de rapprochement entre fiscalité et comptabilité publique."
+      "Deux ou trois enjeux reliés aux missions.",
+      "Une traduction concrète pour un agent C."
     ],
     eviter: [
-      "Confondre avec la création de la DGDDI ou avec la LOLF.",
-      "Donner une date approximative sans les deux entités d'origine."
+      "Réciter une liste de réformes sans expliquer les enjeux.",
+      "Prendre position sur une politique fiscale."
     ],
     relances: [
-      "Quel intérêt à réunir impôts et comptabilité publique ?",
-      "Quelle direction existait avant pour les collectivités ?"
+      "Quel enjeu vous semble le plus difficile à relever ?",
+      "Comment l'IA change-t-elle le travail d'un agent ?"
     ],
-    motsCles: ["2008", "DGI", "DGCP", "fusion", "direction à réseau"],
-    source: "Site officiel DGFiP, histoire et missions"
+    motsCles: ["enjeux", "dématérialisation", "fraude", "cybersécurité", "attractivité"],
+    source: "Guide ENFiP 2026 ; bilan DGFiP 2023-2027 ; actualité 2026"
   },
+
 
   {
     id: "d-organisation",
@@ -73,7 +74,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La DGFiP s'organise à **trois niveaux**. Au niveau central, des services animent les politiques publiques : le service de la gestion fiscale, le service de la sécurité juridique et du contrôle fiscal, le service des collectivités locales, le service des retraites de l'État, le service des ressources humaines, le service de la fonction financière et comptable de l'État et le service des systèmes d'information.",
       "Au niveau national, des directions et services à compétence nationale traitent des publics ou des missions spécifiques : la Direction des grandes entreprises, la Direction nationale des enquêtes fiscales, la Direction des impôts des non-résidents, le service de documentation nationale du cadastre, la Délégation à la transformation numérique. S'y ajoutent les directions des services informatiques et les directions spécialisées de contrôle fiscal.",
-      "Au niveau **territorial**, une centaine de directions régionales ou départementales pilotent les services de proximité : services des impôts des particuliers, services des impôts des entreprises, services de gestion comptable, trésoreries, services de publicité foncière et accueils de proximité. C'est dans ce réseau que travaille la majorité des agents. Par exemple, un agent C débute souvent en SIP, en SGC ou en SDIF, sous l'autorité d'un chef de service."
+      "Au niveau **territorial**, une centaine de directions régionales ou départementales pilotent les services de proximité : services des impôts des particuliers, services des impôts des entreprises, services de gestion comptable, trésoreries, services de publicité foncière et accueils de proximité. C'est dans ce réseau que travaille la majorité des agents. Par exemple, un agent C débute souvent en SIP, en SGC ou en SDIF, sous l'autorité d'un chef de service.",
+      "La DGFiP est née par le **décret du 3 avril 2008**, de la fusion de la **Direction générale des impôts** (DGI), chargée de l'assiette et du contrôle, et de la **Direction générale de la comptabilité publique** (DGCP), chargée des comptes et des dépenses. Cette double culture fiscale et comptable explique son organisation et la diversité de ses métiers."
     ],
     attentes: [
       "Une logique central / national / territorial.",
@@ -335,7 +337,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "Le **cadastre** est la documentation foncière de la France : il identifie les parcelles, leurs propriétaires et leurs caractéristiques. Il sert de base à la **fiscalité locale** — taxe foncière, cotisation foncière des entreprises — et à l'aménagement du territoire.",
       "La **publicité foncière** consiste à publier et conserver les actes relatifs aux immeubles : ventes, hypothèques, servitudes. Elle sécurise les transactions et permet à chacun de connaître la situation juridique d'un bien. Les services de publicité foncière de la DGFiP en sont responsables.",
-      "La DGFiP met à jour le plan cadastral avec les communes et gère les valeurs locatives, qui servent au calcul des impôts locaux. Un agent administratif peut y traiter des demandes, des formalités ou des recherches, avec une exigence de **précision** : une erreur de parcelle ou de propriétaire a des conséquences fiscales et juridiques. Par exemple, une piscine non déclarée repérée par Foncier innovant est vérifiée, reportée au plan et intégrée à la base de la taxe foncière."
+      "La DGFiP met à jour le plan cadastral avec les communes et gère les valeurs locatives, qui servent au calcul des impôts locaux. Un agent administratif peut y traiter des demandes, des formalités ou des recherches, avec une exigence de **précision** : une erreur de parcelle ou de propriétaire a des conséquences fiscales et juridiques. Par exemple, une piscine non déclarée repérée par Foncier innovant est vérifiée, reportée au plan et intégrée à la base de la taxe foncière.",
+      "Le **service de la publicité foncière** contrôle les actes déposés par les notaires, les publie et met à jour la documentation foncière ; cette publication rend les actes **opposables aux tiers**, sécurise l'achat et permet la mise à jour fiscale."
     ],
     attentes: [
       "Le lien cadastre / fiscalité locale.",
@@ -583,6 +586,35 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["DGFiP", "DGDDI", "fiscalité intérieure", "frontière", "comparaison"],
     source: "Sites officiels DGFiP et Douane, 2026"
+  },
+
+  {
+    id: "d-defis-douane",
+    cat: 3,
+    theme: "Les enjeux de la Douane",
+    statut: "probable",
+    question: "Quels sont les principaux enjeux de la Douane aujourd'hui ?",
+    duree: 75,
+    enjeu: "Le concours est commun : si le jury est douanier, il attend une connaissance des enjeux de la DGDDI et pas seulement de la DGFiP.",
+    reponse: [
+      "La Douane doit concilier **protection du territoire et fluidité du commerce**. Elle contrôle les marchandises, les voyageurs et les flux, tout en veillant à ne pas ralentir les échanges légitimes ; cette tension est au cœur de son métier.",
+      "Ses enjeux sont aussi la **lutte contre les trafics** — stupéfiants, contrefaçons, armes, espèces —, la **sûreté de la chaîne logistique**, la transition écologique et la fiscalité indirecte. La numérisation et la coopération européenne renforcent les échanges de données, mais exigent de la rigueur et de la confidentialité.",
+      "Pour un agent de catégorie C, cela signifie apprendre les procédures, contrôler avec discernement, rendre compte et résister à la pression. **La Douane n'est pas seulement un contrôle à la frontière** : c'est aussi un service fiscal et un acteur de la protection des personnes et de l'environnement."
+    ],
+    attentes: [
+      "La double mission : protection et fluidité du commerce.",
+      "Un ou deux enjeux concrets et le rôle de l'agent C."
+    ],
+    eviter: [
+      "Réduire la Douane au contrôle des valises.",
+      "Confondre ses missions avec celles de la police."
+    ],
+    relances: [
+      "Quel enjeu vous semble le plus important ?",
+      "Comment la Douane protège-t-elle l'environnement ?"
+    ],
+    motsCles: ["Douane", "trafics", "sûreté", "transition écologique", "coopération"],
+    source: "Site officiel de la Douane ; guide ENFiP 2026 ; actualité 2026"
   }
 
 ]);

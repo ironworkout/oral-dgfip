@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 7 : Culture administrative et actualité (14 questions)
+  BANQUE — catégorie 7 : Culture administrative et actualité (15 questions)
   Données vérifiées au 16 novembre 2026 ; chaque fiche indique sa source.
 */
 window.BANQUE = (window.BANQUE || []).concat([
@@ -321,6 +321,35 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["budget", "LOLF", "loi de finances", "Parlement", "Cour des comptes"],
     source: "LOLF 2001 ; Constitution ; finances publiques"
+  },
+
+  {
+    id: "a-dette",
+    cat: 7,
+    theme: "La dette publique",
+    statut: "probable",
+    question: "Qu'est-ce que la dette publique et pourquoi est-elle un enjeu ?",
+    duree: 75,
+    enjeu: "Question de culture budgétaire : il faut distinguer le déficit annuel du stock de dette et ne pas attribuer la gestion de la dette à la DGFiP.",
+    reponse: [
+      "La **dette publique** est le stock des engagements financiers des administrations publiques — État, collectivités, sécurité sociale. Elle résulte des **déficits accumulés** : chaque année où les dépenses dépassent les recettes, l'État emprunte pour financer l'écart.",
+      "Le **déficit** est donc le solde annuel, la **dette** est le stock. L'État finance sa dette en émettant des titres sur les marchés ; l'**Agence France Trésor** pilote ce financement pour l'État. La DGFiP recouvre les recettes et exécute les dépenses, mais elle ne gère pas la dette.",
+      "L'enjeu est double : la dette représente une **charge d'intérêts** qui réduit les marges budgétaires, et elle pose une question d'**équité entre générations**. Pour un agent, cela justifie la rigueur de chaque dépense et l'importance de recouvrer l'impôt dû, sans porter de jugement politique."
+    ],
+    attentes: [
+      "La distinction déficit / dette.",
+      "Le rôle de l'Agence France Trésor et la limite du rôle de la DGFiP."
+    ],
+    eviter: [
+      "Donner un chiffre de dette non maîtrisé.",
+      "Dire que la DGFiP gère directement la dette de l'État."
+    ],
+    relances: [
+      "Qu'est-ce qu'un déficit public ?",
+      "Pourquoi la charge d'intérêts est-elle un enjeu ?"
+    ],
+    motsCles: ["dette publique", "déficit", "Agence France Trésor", "intérêts", "générations"],
+    source: "LOLF ; Cour des comptes ; Agence France Trésor ; finances publiques 2026"
   },
 
   {

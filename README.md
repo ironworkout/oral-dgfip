@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-126 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
+130 questions dans la banque complète, avec un questionnaire essentiel séparé de 22 questions, une réponse modèle, trois niveaux de maîtrise, classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -25,12 +25,13 @@ assets/style.css           thème « parcours » : émeraude/menthe, fond animé
 assets/app.js              état, répétition espacée, séances, sauvegarde, Drive, bibliothèque
 data/1-parcours.js         8 questions
 data/2-motivations.js      13 questions
-data/3-dgfip.js            20 questions (dont 5 DGDDI)
+data/3-dgfip.js            21 questions (dont 6 sur la Douane)
 data/4-savoir-etre.js      14 questions
-data/5-situations.js       20 mises en situation
+data/5-situations.js       21 mises en situation
 data/6-pieges.js           12 questions pièges
-data/7-actualite.js        14 questions de culture et d'actualité
-data/9-technique.js        25 questions de technique interne (catégorie 8)
+data/7-actualite.js        15 questions de culture et d'actualité
+data/9-technique.js        26 questions de technique interne (catégorie 8)
+data/10-essentiel.js       sélection des 22 questions du questionnaire essentiel
 data/8-documents.js        catalogue des 19 documents photographiés
 documents/                 pages classées : guide/, fiches/, memoires/, officiels/
 manifest.json              installation sur mobile (PWA)

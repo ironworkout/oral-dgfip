@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 8 : technique interne DGFiP (25 questions)
+  BANQUE — catégorie 8 : technique interne DGFiP (26 questions)
   Réponses directes, avec un exemple concret dans chaque fiche.
   Sources : carnet d'oral (pages 2, 3, 5, 16, 17), fiches manuscrites,
   impots.gouv.fr, service-public.fr et documentation DGFiP.
@@ -142,6 +142,36 @@ window.BANQUE = (window.BANQUE || []).concat([
   },
 
   {
+    id: "t-is",
+    cat: 8,
+    theme: "L'impôt sur les sociétés",
+    statut: "probable",
+    question: "Qu'est-ce que l'impôt sur les sociétés ?",
+    duree: 60,
+    reponse: [
+      "L'**impôt sur les sociétés (IS)** est un impôt direct sur les **bénéfices** des sociétés et des autres personnes morales qui y sont soumises. L'assiette est le **résultat fiscal** : les produits imposables diminuent des charges déductibles, avec les règles fiscales propres.",
+      "Le taux normal est de **25 %** ; certaines PME peuvent bénéficier d'un **taux réduit de 15 %** sur une fraction de leur bénéfice. L'IS est déclaré et payé auprès du **SIE**, avec des acomptes et une régularisation après la clôture de l'exercice.",
+      "**Exemple concret :** une société soumise à l'IS réalise un bénéfice fiscal de 40 000 € ; elle calcule l'IS selon le taux applicable, verse des acomptes et dépose sa déclaration de résultats. L'agent C saisit et contrôle les pièces, sans confondre l'IS avec l'impôt sur le revenu des associés."
+    ],
+    motsCles: ["IS", "impôt sur les sociétés", "bénéfice", "SIE", "acomptes"]
+  },
+
+  {
+    id: "t-quotient",
+    cat: 8,
+    theme: "Le quotient familial",
+    statut: "probable",
+    question: "Qu'est-ce que le quotient familial ?",
+    duree: 60,
+    reponse: [
+      "Le **quotient familial** est un mécanisme de calcul de l'impôt sur le revenu : il divise le **revenu net imposable** du foyer par un nombre de **parts**, puis applique le barème progressif à ce quotient. Le résultat est ensuite multiplié par le nombre de parts.",
+      "Le nombre de parts dépend de la situation familiale et des personnes à charge : une personne seule a généralement **1 part**, un couple **2 parts**, chaque enfant à charge ajoute en principe **0,5 part**. L'avantage est **plafonné** pour les revenus élevés.",
+      "**Exemple concret :** un couple avec deux enfants dispose de **3 parts** ; son revenu est divisé par 3, imposé selon le barème, puis l'impôt est multiplié par 3. Le quotient familial n'est pas une réduction d'impôt directe : c'est une modalité de calcul."
+    ],
+    motsCles: ["quotient familial", "parts", "barème", "enfants", "plafonnement"]
+  },
+
+  {
     id: "t-pas",
     cat: 8,
     theme: "Le prélèvement à la source",
@@ -211,7 +241,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La dépense publique suit quatre étapes : **engagement, liquidation, mandatement, paiement**. L'ordonnateur engage et liquide ; le comptable public paie.",
       "L'**engagement** réserve le crédit, la **liquidation** vérifie le service fait et le montant, le **mandatement** ordonne le paiement, le **paiement** est exécuté par le comptable.",
-      "**Exemple concret :** pour l'achat de fournitures, le service commande (engagement), réceptionne et atteste le service fait (liquidation), puis l'ordonnateur mandate et le comptable paie le fournisseur."
+      "**Exemple concret :** pour l'achat de fournitures, le service commande (engagement), réceptionne et atteste le service fait (liquidation), puis l'ordonnateur mandate et le comptable paie le fournisseur.",
+      "Pour un achat de matériel, le service exprime le besoin, compare les **devis**, émet un bon de commande, réceptionne et atteste le service fait. Il doit respecter les **seuils de la commande publique**, comparer les offres et conserver les pièces ; le **BIL** (Budget, Immobilier, Logistique) accompagne les services sur ces achats et la logistique. Le stock est suivi par inventaire."
     ],
     motsCles: ["circuit de la dépense", "engagement", "liquidation", "mandatement", "paiement"]
   },
@@ -231,20 +262,6 @@ window.BANQUE = (window.BANQUE || []).concat([
     motsCles: ["ordonnateur", "comptable public", "séparation des fonctions", "SGC", "responsabilité"]
   },
 
-  {
-    id: "t-achats",
-    cat: 8,
-    theme: "Les achats et le BIL",
-    statut: "probable",
-    question: "Comment achète-t-on du matériel dans un service ?",
-    duree: 60,
-    reponse: [
-      "Un achat suit un circuit : expression du besoin, recherche de fournisseurs et **devis**, **bon de commande**, réception, **service fait**, facture et paiement.",
-      "Le service doit respecter les seuils et les règles de la commande publique, comparer les offres et conserver les pièces. Au sein de la DGFiP, le **BIL** (division Budget, Immobilier, Logistique) accompagne les services sur ces achats et sur la logistique. Le stock est suivi par inventaire et réapprovisionnement.",
-      "**Exemple concret :** pour acheter des cartouches d'encre, le service compare deux devis, émet un bon de commande, vérifie la livraison puis transmet la facture au comptable."
-    ],
-    motsCles: ["achats", "BIL", "devis", "bon de commande", "service fait"]
-  },
 
   {
     id: "t-essoc",
@@ -306,20 +323,6 @@ window.BANQUE = (window.BANQUE || []).concat([
     motsCles: ["catégorie C", "contrôleur", "inspecteur", "concours interne", "missions"]
   },
 
-  {
-    id: "t-publicite-fonciere",
-    cat: 8,
-    theme: "La publicité foncière",
-    statut: "probable",
-    question: "Qu'est-ce que la publicité foncière ?",
-    duree: 60,
-    reponse: [
-      "La **publicité foncière** consiste à publier les actes relatifs aux immeubles : ventes, hypothèques, servitudes, baux longs. Elle les rend **opposables aux tiers**.",
-      "Le **service de la publicité foncière** contrôle les actes déposés par les notaires, les publie et met à jour la documentation foncière. Le cadastre est ensuite actualisé.",
-      "**Exemple concret :** après une vente, le notaire dépose l'acte au SPF ; la publication inscrit le nouveau propriétaire, ce qui sécurise l'achat et permet la mise à jour fiscale."
-    ],
-    motsCles: ["publicité foncière", "SPF", "notaire", "hypothèque", "opposable"]
-  },
 
   {
     id: "t-revenus",
@@ -364,6 +367,22 @@ window.BANQUE = (window.BANQUE || []).concat([
       "**Exemple concret :** un artisan qui installe son atelier dans un local professionnel paie la CFE sur la valeur locative de ce local, en plus de la taxe foncière."
     ],
     motsCles: ["CFE", "entreprise", "valeur locative", "commune", "taxe foncière"]
+  },
+
+  {
+    id: "t-impots-locaux",
+    cat: 8,
+    theme: "Les impôts locaux",
+    statut: "probable",
+    question: "Quels sont les principaux impôts locaux et qui fixe leurs taux ?",
+    duree: 75,
+    reponse: [
+      "Les principaux impôts locaux sont la **taxe foncière sur les propriétés bâties**, la **taxe foncière sur les propriétés non bâties**, la **taxe d'habitation sur les résidences secondaires** et la **cotisation foncière des entreprises (CFE)**. S'y ajoutent des taxes annexes, comme la **TEOM** ou la taxe GEMAPI.",
+      "Les **collectivités** — communes, départements, EPCI — votent les taux et les exonérations. L'État fixe les bases et les règles ; la DGFiP établit et recouvre l'impôt. La **valeur locative cadastrale** sert de base à la plupart de ces taxes.",
+      "**Exemple concret :** une commune vote le taux de la taxe foncière ; un propriétaire reçoit son avis du SIP et paie selon la valeur locative de son bien. Une entreprise paie la CFE au SIE. L'agent oriente l'usager vers le bon service selon la taxe contestée."
+    ],
+    motsCles: ["impôts locaux", "taxe foncière", "CFE", "TEOM", "taux"],
+    source: "Site officiel DGFiP ; collectivités locales ; fiscalité locale 2026"
   },
 
   {

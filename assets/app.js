@@ -9,6 +9,8 @@
   "use strict";
 
   var BANQUE = window.BANQUE || [];
+  var QUESTIONNAIRE_ESSENTIEL = window.QUESTIONNAIRE_ESSENTIEL || { titre: "Les essentiels", sousTitre: "", ids: [] };
+  var BANQUE_ESSENTIELLE = null;
   var CLE = "oral-dgfip-v1";
   var CLE_DRIVE = "oral-dgfip-drive-v1";
   var GOOGLE_CLIENT_ID = "731283926358-viam3ulpgna14flfdeb9m92l8s620hoi.apps.googleusercontent.com";
@@ -51,7 +53,7 @@
   };
 
   var INTERVALLES_PRET = [7, 14, 30, 60, 120];
-  var MODES = { aleatoire: "Aléatoire", intelligente: "Intelligente", ciblee: "Révision ciblée", categorie: "Par catégorie", ratees: "Questions ratées" };
+  var MODES = { aleatoire: "Aléatoire", intelligente: "Intelligente", ciblee: "Révision ciblée", categorie: "Par catégorie", ratees: "Questions ratées", essentiels: "Essentiels" };
   var STATUTS = { officiel: "Officiel", probable: "Probable", piege: "Piège", methode: "Méthode" };
 
   var longueur = 5;
@@ -60,6 +62,7 @@
   var filtreStatut = "tous";
   var filtreNiveau = "tous";
   var recherche = "";
+  var questionnaire = "complet";
   var editId = null;
   var modaleId = null;
 
@@ -373,6 +376,17 @@
   function parId(id) {
     for (var i = 0; i < BANQUE.length; i++) if (BANQUE[i].id === id) return BANQUE[i];
     return null;
+  }
+
+  function listeEssentielle() {
+    if (!BANQUE_ESSENTIELLE) {
+      BANQUE_ESSENTIELLE = (QUESTIONNAIRE_ESSENTIEL.ids || []).map(function (id) { return parId(id); }).filter(Boolean);
+    }
+    return BANQUE_ESSENTIELLE;
+  }
+
+  function banqueActive() {
+    return questionnaire === "essentiel" ? listeEssentielle() : BANQUE;
   }
 
   function melanger(liste) {
@@ -1250,7 +1264,9 @@
   function rendreBanque() {
     var zone = $("#ecran-banque");
     if (!zone) return;
-    var nbCorbeille = BANQUE.filter(function (q) {
+    var base = banqueActive();
+    var estEssentiel = questionnaire === "essentiel";
+    var nbCorbeille = base.filter(function (q) {
       var f = etat.questions[q.id];
       return f && f.corbeille;
     }).length;
@@ -1273,10 +1289,23 @@
       '<option value="classee"' + (filtreNiveau === "classee" ? " selected" : "") + ">Classées</option>" +
       '<option value="corbeille"' + (filtreNiveau === "corbeille" ? " selected" : "") + ">Corbeille" + (nbCorbeille ? " (" + nbCorbeille + ")" : "") + "</option>";
 
+    var choixQuestionnaires = '<div class="questionnaires" role="tablist" aria-label="Choix du questionnaire">' +
+      '<button type="button" class="questionnaire' + (!estEssentiel ? " actif" : "") + '" data-questionnaire="complet" role="tab" aria-selected="' + (!estEssentiel) + '">' +
+        '<strong>Questionnaire complet</strong><small>' + BANQUE.length + " questions · tout le programme</small></button>" +
+      '<button type="button" class="questionnaire' + (estEssentiel ? " actif" : "") + '" data-questionnaire="essentiel" role="tab" aria-selected="' + estEssentiel + '">' +
+        "<strong>Questionnaire essentiel</strong><small>" + listeEssentielle().length + " questions · le socle</small></button>" +
+    "</div>";
+    var sousTitreBanque = estEssentiel
+      ? QUESTIONNAIRE_ESSENTIEL.sousTitre + " Les questions mises à la poubelle sortent de ce questionnaire et restent récupérables."
+      : "Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.";
+    var actionSeance = estEssentiel ? '<div class="questionnaire__actions"><button type="button" class="btn btn--primaire" data-action="seance-essentiels">Lancer une séance sur les essentiels</button></div>' : "";
+
     zone.innerHTML = '<div class="page">' +
-      '<span class="etiquette">Banque de questions</span>' +
-      '<h1 class="titre-page">Les ' + BANQUE.length + " questions.</h1>" +
-      '<p class="sous-titre">Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.</p>' +
+      '<span class="etiquette">' + (estEssentiel ? "Questionnaire essentiel" : "Questionnaire complet") + '</span>' +
+      '<h1 class="titre-page">' + (estEssentiel ? "Les essentiels." : "Les " + BANQUE.length + " questions.") + '</h1>' +
+      '<p class="sous-titre">' + sousTitreBanque + '</p>' +
+      choixQuestionnaires +
+      actionSeance +
       '<div class="legende-marqueurs" aria-label="Légende des types de questions">' +
         '<span><span class="marqueur marqueur--3">■</span>Connaissance</span>' +
         '<span><span class="marqueur marqueur--1">▲</span>Motivation</span>' +
@@ -1314,9 +1343,10 @@
     var liste = $("#liste-banque");
     var compte = $("#compte-banque");
     if (!liste || !compte) return;
+    var base = banqueActive();
 
     var r = normaliser(recherche);
-    var resultats = BANQUE.filter(function (q) {
+    var resultats = base.filter(function (q) {
       if (filtrePartie && q.cat !== filtrePartie) return false;
       if (filtreStatut !== "tous" && q.statut !== filtreStatut) return false;
       var f = etat.questions[q.id];
@@ -1339,15 +1369,15 @@
       return texte.indexOf(r) !== -1;
     });
 
-    var classees = BANQUE.filter(function (q) {
+    var classees = base.filter(function (q) {
       var f = etat.questions[q.id];
       return f && f.classee && !f.corbeille;
     }).length;
-    var corbeillees = BANQUE.filter(function (q) {
+    var corbeillees = base.filter(function (q) {
       var f = etat.questions[q.id];
       return f && f.corbeille;
     }).length;
-    compte.textContent = pluriel(resultats.length, "question") + " sur " + BANQUE.length +
+    compte.textContent = pluriel(resultats.length, "question") + " sur " + base.length +
       (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "") +
       (corbeillees ? " · " + corbeillees + " dans la corbeille" : "");
 
@@ -2297,6 +2327,17 @@
       return;
     }
 
+    var choixQuestionnaire = e.target.closest("[data-questionnaire]");
+    if (choixQuestionnaire) {
+      questionnaire = choixQuestionnaire.getAttribute("data-questionnaire");
+      recherche = "";
+      filtrePartie = 0;
+      filtreStatut = "tous";
+      filtreNiveau = "tous";
+      rendreBanque();
+      return;
+    }
+
     var docAction = e.target.closest("[data-doc-action]");
     if (docAction) {
       var da = docAction.getAttribute("data-doc-action");
@@ -2332,6 +2373,8 @@
     } else if (action === "ciblee") {
       var niveauCible = cible.getAttribute("data-niveau");
       lancerSeance("ciblee", ciblee(niveauCible, n));
+    } else if (action === "seance-essentiels") {
+      lancerSeance("essentiels", listeEssentielle());
     } else if (action === "categorie") {
       lancerSeance("categorie", parCategorie(Number(cible.getAttribute("data-cat")), n));
     } else if (action === "reprendre") {
