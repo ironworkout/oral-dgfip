@@ -1,53 +1,45 @@
 /* ============================================================
-   Discours de présentation — version 2 minutes
-   Trame personnelle utilisée pour l'oral, resserrée pour
-   l'entretien d'agent administratif principal.
+   Discours de présentation — pitch de l'oral d'agent
+   Parcours, expériences, formation et motivation, pour
+   l'entretien d'agent administratif.
    ============================================================ */
 
 window.DISCOURS_2MIN = {
   duree: 120,
   titre: "PRÉSENTATION",
-  legende: "La trame qui a bien marché, resserrée pour l'entretien agent · version SG DGFiP",
+  legende: "Pitch de l'oral d'agent · parcours, expériences et motivation",
 
   ouverture:
-    "Je souhaite aujourd'hui poursuivre mon parcours à la DGFiP, après avoir eu l'occasion de découvrir deux envies : le domaine fiscal et le service aux usagers.",
+    "Je souhaite aujourd'hui poursuivre mon parcours à la DGFiP, dont j'ai eu l'occasion de découvrir plusieurs facettes au fil de mes expériences.",
 
   premiereExperience:
-    "J'ai commencé par une première expérience à la DGFiP en 2015, comme vacataire, au contact direct des usagers. J'y ai appris à écouter, à expliquer une règle et à vérifier une pièce avec la même exigence pour chacun.",
+    "J'ai commencé par une première expérience à la DGFiP en 2025, comme vacataire au SDIF de Valenciennes. Je travaillais notamment sur le classement des archives et les locaux d'habitation.",
 
   alternance:
-    "J'ai ensuite réalisé mon alternance à la DISI Nord de la DGFiP, au sein du SIL. Je travaillais notamment sur le passage RIEV2 et le déploiement de TOTP : recette, support, formation des collègues et accompagnement des échanges téléphoniques. Ces missions m'ont appris la méthode, le travail en équipe et l'adaptation aux imprévus.",
+    "J'ai ensuite réalisé mon alternance à la DISI Nord, au sein du SIL. J'ai notamment participé au projet RIE V2 et au déploiement de la ToIP, avec des opérations de recette, du support et de l'accompagnement des collègues.",
 
-  apprentissages: [
-    "Méthodologie",
-    "Travail en équipe",
-    "Adaptation"
-  ],
+  apprentissages: [],
 
   formation:
-    "Concernant ma formation : un BTS SIO, puis un titre AIS. J'y ai appris des connaissances techniques, mais aussi à apprendre et à ne jamais considérer un sujet comme acquis.",
+    "Concernant ma formation, j'ai suivi un BTS SIO, puis un titre professionnel AIS. J'y ai acquis des connaissances techniques, mais aussi une capacité à apprendre et à m'adapter à de nouveaux sujets.",
 
   aujourdhui:
-    "Aujourd'hui, au secrétariat général, je découvre les fonctions d'appui de la DGFiP : budget, ressources humaines, communication, gestion documentaire. Je mesure l'importance des délais et de la confidentialité.",
+    "Aujourd'hui, je travaille au secrétariat général du SDIF. Je prends connaissance des sollicitations reçues par e-contact, courriel ou courrier, afin de les orienter vers les services compétents en fonction de leur objet.",
 
   projet:
-    "Je souhaite mettre cette expérience au service du poste d'agent administratif principal : accueillir, instruire des dossiers, suivre des échéances et travailler avec les autres.",
+    "Cela me permet de mieux connaître l'organisation du SDIF et la diversité de ses missions.",
 
   conclusion:
-    "Je suis prêt à m'investir avec rigueur et discrétion.",
+    "Je souhaite aujourd'hui m'appuyer sur ces expériences pour poursuivre mon parcours en tant qu'agent administratif au sein de la DGFiP.",
 
   texte:
-    "Bonjour. Je souhaite aujourd'hui poursuivre mon parcours à la DGFiP, après avoir eu l'occasion de découvrir deux envies : le domaine fiscal et le service aux usagers.\n\n" +
-    "J'ai commencé par une première expérience à la DGFiP en 2015, comme vacataire, au contact direct des usagers. J'y ai appris à écouter, à expliquer une règle et à vérifier une pièce avec la même exigence pour chacun.\n\n" +
-    "J'ai ensuite réalisé mon alternance à la DISI Nord de la DGFiP, au sein du SIL. Je travaillais notamment sur le passage RIEV2 et le déploiement de TOTP : recette, support, formation des collègues et accompagnement des échanges téléphoniques. Ces missions m'ont appris la méthode, le travail en équipe et l'adaptation aux imprévus.\n\n" +
-    "Concernant ma formation : un BTS SIO, puis un titre AIS. J'y ai appris des connaissances techniques, mais aussi à apprendre et à ne jamais considérer un sujet comme acquis.\n\n" +
-    "Aujourd'hui, au secrétariat général, je découvre les fonctions d'appui de la DGFiP : budget, ressources humaines, communication, gestion documentaire. Je mesure l'importance des délais et de la confidentialité.\n\n" +
-    "Je souhaite mettre cette expérience au service du poste d'agent administratif principal : accueillir, instruire des dossiers, suivre des échéances et travailler avec les autres.\n\n" +
-    "Je suis prêt à m'investir avec rigueur et discrétion.",
+    "Bonjour. Je souhaite aujourd'hui poursuivre mon parcours à la DGFiP, dont j'ai eu l'occasion de découvrir plusieurs facettes au fil de mes expériences.\n\n" +
+    "J'ai commencé par une première expérience à la DGFiP en 2025, comme vacataire au SDIF de Valenciennes. Je travaillais notamment sur le classement des archives et les locaux d'habitation.\n\n" +
+    "J'ai ensuite réalisé mon alternance à la DISI Nord, au sein du SIL. J'ai notamment participé au projet RIE V2 et au déploiement de la ToIP, avec des opérations de recette, du support et de l'accompagnement des collègues.\n\n" +
+    "Concernant ma formation, j'ai suivi un BTS SIO, puis un titre professionnel AIS. J'y ai acquis des connaissances techniques, mais aussi une capacité à apprendre et à m'adapter à de nouveaux sujets.\n\n" +
+    "Aujourd'hui, je travaille au secrétariat général du SDIF. Je prends connaissance des sollicitations reçues par e-contact, courriel ou courrier, afin de les orienter vers les services compétents en fonction de leur objet.\n\n" +
+    "Cela me permet de mieux connaître l'organisation du SDIF et la diversité de ses missions.\n\n" +
+    "Je souhaite aujourd'hui m'appuyer sur ces expériences pour poursuivre mon parcours en tant qu'agent administratif au sein de la DGFiP.",
 
-  points: [
-    "Connaissance de la DGFiP",
-    "Outils et méthodes",
-    "Capacité d'apprendre"
-  ]
+  points: []
 };

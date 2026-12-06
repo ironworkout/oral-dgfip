@@ -1805,34 +1805,37 @@
     var mots = compterMots(texteCompletDiscours());
     var estimation = Math.round((mots / 140) * 60);
     var ouverture = texteDiscours("ouverture", d.ouverture, [
-      ["deux envies", '<span class="feuille__surligne">deux envies</span>'],
-      ["domaine fiscal", '<span class="feuille__souligne feuille__souligne--orange">domaine fiscal</span>'],
-      ["service aux usagers", '<span class="feuille__souligne feuille__souligne--violet">service aux usagers</span>']
+      ["plusieurs facettes", '<span class="feuille__surligne">plusieurs facettes</span>'],
+      ["parcours", '<span class="feuille__souligne feuille__souligne--orange">parcours</span>']
     ]);
     var premiere = texteDiscours("premiereExperience", d.premiereExperience, [
-      ["au contact direct des usagers", '<span class="feuille__surligne">au contact direct des usagers</span>']
+      ["SDIF de Valenciennes", '<span class="feuille__surligne">SDIF de Valenciennes</span>'],
+      ["classement des archives", '<span class="feuille__souligne feuille__souligne--orange">classement des archives</span>']
     ]);
     var alternance = texteDiscours("alternance", d.alternance, [
-      ["recette", '<span class="feuille__surligne">recette</span>'],
-      ["support, formation", '<span class="feuille__souligne feuille__souligne--rose">support, formation</span>']
+      ["RIE V2", '<span class="feuille__surligne">RIE V2</span>'],
+      ["ToIP", '<span class="feuille__souligne feuille__souligne--rose">ToIP</span>']
     ]);
     var formation = texteDiscours("formation", d.formation, [
       ["BTS SIO", '<span class="feuille__surligne">BTS SIO</span>'],
-      ["titre AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre AIS</span>']
+      ["titre professionnel AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre professionnel AIS</span>']
     ]);
     var aujourdhui = texteDiscours("aujourdhui", d.aujourdhui, [
-      ["budget, ressources humaines, communication, gestion documentaire", '<span class="feuille__surligne">budget, ressources humaines, communication, gestion documentaire</span>']
+      ["e-contact, courriel ou courrier", '<span class="feuille__surligne">e-contact, courriel ou courrier</span>'],
+      ["services compétents", '<span class="feuille__souligne feuille__souligne--violet">services compétents</span>']
     ]);
-    var projet = texteDiscours("projet", d.projet, [
-      ["agent administratif principal", '<span class="feuille__surligne">agent administratif principal</span>']
+    var projet = texteDiscours("projet", d.projet, []);
+    var conclusion = texteDiscours("conclusion", d.conclusion, [
+      ["agent administratif", '<span class="feuille__surligne">agent administratif</span>']
     ]);
-    var conclusion = texteDiscours("conclusion", d.conclusion, []);
     var notes = discoursEtat().notes || "";
 
-    var liste = listeDiscours("apprentissages", d.apprentissages).map(function (x, i) {
+    var apprentissages = listeDiscours("apprentissages", d.apprentissages);
+    var pointsCles = listeDiscours("points", d.points);
+    var liste = apprentissages.map(function (x, i) {
       return '<li data-discours-apprentissage="' + i + '"' + attrEditionDiscours() + '>' + echapper(x) + "</li>";
     }).join("");
-    var points = listeDiscours("points", d.points).map(function (x, i) {
+    var points = pointsCles.map(function (x, i) {
       return '<span class="feuille__point"><b aria-hidden="true">▲</b> <span data-discours-point="' + i + '"' + attrEditionDiscours() + '>' + echapper(x) + "</span></span>";
     }).join("");
 
@@ -1855,27 +1858,26 @@
         '<span class="feuille__scotch feuille__scotch--d" aria-hidden="true"></span>' +
         '<h1 class="feuille__titre">' + echapper(d.titre) + "</h1>" +
         '<p class="feuille__legende">' + echapper(d.legende) + "</p>" +
-        '<p class="feuille__aide">✎ Remplace les … par ton prénom.</p>' +
 
         '<div class="feuille__bloc feuille__bloc--rose">' +
-          '<span class="feuille__annotation feuille__annotation--rose">2 envies !</span>' +
+          '<span class="feuille__annotation feuille__annotation--rose">Mon parcours</span>' +
           '<p class="feuille__texte" data-discours-champ="ouverture"' + attrEditionDiscours() + ">" + ouverture + "</p>" +
         "</div>" +
 
         '<div class="feuille__bloc feuille__bloc--orange">' +
-          '<span class="feuille__annotation feuille__annotation--orange">1re expérience</span>' +
+          '<span class="feuille__annotation feuille__annotation--orange">1re expérience · 2025</span>' +
           '<p class="feuille__texte" data-discours-champ="premiereExperience"' + attrEditionDiscours() + ">" + premiere + "</p>" +
         "</div>" +
 
         '<div class="feuille__bloc feuille__bloc--violet">' +
-          '<span class="feuille__annotation feuille__annotation--violet">recette · support · formation</span>' +
+          '<span class="feuille__annotation feuille__annotation--violet">RIE V2 · ToIP</span>' +
           '<p class="feuille__texte" data-discours-champ="alternance"' + attrEditionDiscours() + ">" + alternance + "</p>" +
         "</div>" +
 
-        '<div class="feuille__bloc feuille__bloc--vert">' +
+        (apprentissages.length ? '<div class="feuille__bloc feuille__bloc--vert">' +
           '<p class="feuille__sous-titre">Missions m\'ont appris à :</p>' +
           '<ul class="feuille__liste">' + liste + "</ul>" +
-        "</div>" +
+        "</div>" : "") +
 
         '<div class="feuille__bloc feuille__bloc--bleu">' +
           '<p class="feuille__sous-titre">Ma formation :</p>' +
@@ -1883,10 +1885,10 @@
         "</div>" +
 
         '<div class="feuille__aujourdhui">' +
-          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>au SG DGFiP</span></div>' +
+          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>au SG du SDIF</span></div>' +
           '<p class="feuille__texte" data-discours-champ="aujourdhui"' + attrEditionDiscours() + ">" + aujourdhui + "</p>" +
           '<p class="feuille__texte" data-discours-champ="projet"' + attrEditionDiscours() + ">" + projet + "</p>" +
-          '<div class="feuille__points">' + points + "</div>" +
+          (points ? '<div class="feuille__points">' + points + "</div>" : "") +
           '<p class="feuille__signature" data-discours-champ="conclusion"' + attrEditionDiscours() + ">" + conclusion + "</p>" +
         "</div>" +
       "</article>" +

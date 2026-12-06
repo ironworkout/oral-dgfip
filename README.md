@@ -75,7 +75,7 @@ L'objectif quotidien part de 5 questions et s'adapte à la date de l'oral : il c
 
 ## Discours de 2 minutes
 
-L'onglet **Discours** ouvre une feuille séparée qui reprend la trame manuscrite : parcours, expériences, formation, fonctions d'appui du secrétariat général et projection sur le poste. Le bouton **Modifier** rend les cadres éditables ; les corrections et les annotations sont sauvegardées dans le navigateur et dans la sauvegarde. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
+L'onglet **Discours** ouvre une feuille séparée qui reprend la trame manuscrite : parcours, première expérience au SDIF, alternance à la DISI Nord, formation, missions au secrétariat général du SDIF et motivation. Le bouton **Modifier** rend les cadres éditables ; les corrections et les annotations sont sauvegardées dans le navigateur et dans la sauvegarde. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
 
 ## Documents
 
