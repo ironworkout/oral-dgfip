@@ -231,9 +231,24 @@
 
   /* ---------------- bilan ---------------- */
 
+  /* Une note déclarée ne vaut que si elle est récente : plus une question
+     dépasse sa date de révision, moins elle pèse dans le score à jour. */
+  function coefficientAJour(f, jour) {
+    if (!f || !f.niveau || !f.prochaineRevision) return 1;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.prochaineRevision)) return 1;
+    var retard = ecartJours(f.prochaineRevision, jour);
+    if (!isFinite(retard) || retard < 7) return 1;
+    if (retard < 14) return 0.8;
+    if (retard < 30) return 0.6;
+    if (retard < 60) return 0.4;
+    return 0.2;
+  }
+
   function mesurerQuestions(liste) {
     var compte = { encours: 0, presque: 0, pret: 0 };
     var somme = 0;
+    var sommeAJour = 0;
+    var enRetard = 0;
     var travaillees = 0;
     var aRevoir = 0;
     var jour = aujourdhui();
@@ -244,8 +259,12 @@
     actives.forEach(function (q) {
       var f = etat.questions[q.id];
       if (!f || !f.niveau || !NIVEAU[f.niveau]) return;
+      var poids = NIVEAU[f.niveau].poids;
+      var coefficient = coefficientAJour(f, jour);
       compte[f.niveau]++;
-      somme += NIVEAU[f.niveau].poids;
+      somme += poids;
+      sommeAJour += poids * coefficient;
+      if (coefficient < 1) enRetard++;
       travaillees++;
       if (f.prochaineRevision && f.prochaineRevision <= jour) aRevoir++;
     });
@@ -254,7 +273,9 @@
       compte: compte,
       travaillees: travaillees,
       aRevoir: aRevoir,
-      pct: actives.length ? Math.round((somme / actives.length) * 100) : 0
+      enRetard: enRetard,
+      pct: actives.length ? Math.round((somme / actives.length) * 100) : 0,
+      pctAJour: actives.length ? Math.round((sommeAJour / actives.length) * 100) : 0
     };
   }
 
@@ -262,7 +283,7 @@
 
   function bilanCategorie(cat) {
     var b = mesurerQuestions(BANQUE.filter(function (q) { return q.cat === cat; }));
-    return { total: b.total, pct: b.pct, travaillees: b.travaillees };
+    return { total: b.total, pct: b.pct, pctAJour: b.pctAJour, travaillees: b.travaillees };
   }
 
   function serieJours() {
@@ -998,7 +1019,7 @@
     var path = Object.keys(CATEGORIES).map(function (cat) {
       var c = bilanCategorie(Number(cat));
       return `<button type="button" class="duo-node" data-action="categorie" data-cat="${cat}" data-n="5" style="--c:${couleurs[cat]}" aria-label="${echapper(CATEGORIES[cat].nom)} : ${c.travaillees} questions sur ${c.total}">
-        <span class="duo-node__circle" style="--pct:${c.pct}"><span>${emojis[cat]}</span></span>
+        <span class="duo-node__circle" style="--pct:${c.pctAJour}"><span>${emojis[cat]}</span></span>
         <span class="duo-node__label">${CATEGORIES[cat].court}</span>
         <span class="duo-node__sub">${c.travaillees}/${c.total}</span>
       </button>`;
@@ -1011,8 +1032,11 @@
           <h1 class="duo-titre">Salut,<br>prêt pour l'oral ?</h1>
           <p class="duo-sub">${b.total} questions, ${Object.keys(CATEGORIES).length} catégories, pour arriver à l'aise le jour J.</p>
         </div>
-        <div class="duo-ring" style="--pct:${b.pct}" role="img" aria-label="Progression : ${b.pct} pour cent">
-          <div class="duo-ring__in"><strong>${b.pct}%</strong><span>maîtrisé</span></div>
+        <div class="duo-score">
+          <div class="duo-ring" style="--pct:${b.pctAJour}" role="img" aria-label="Maîtrise à jour : ${b.pctAJour} pour cent. Score déclaré : ${b.pct} pour cent." title="Une question non revue depuis longtemps pèse moins dans ce score.">
+            <div class="duo-ring__in"><strong>${b.pctAJour}%</strong><span>à jour</span></div>
+          </div>
+          <span class="duo-score__brut" title="Ta note déclarée, sans tenir compte des révisions en retard.">${b.pct} % déclaré</span>
         </div>
       </div>
 
@@ -2532,8 +2556,9 @@
     if (el) el.textContent = serieJours();
     var niv = document.getElementById("niveau-entete");
     if (niv) {
-      var pct = bilanGlobal().pct;
-      niv.textContent = pct >= 80 ? "Prêt" : pct >= 50 ? "Confirmé" : pct >= 20 ? "Apprenti" : "Débutant";
+      var b = bilanGlobal();
+      niv.textContent = b.pctAJour >= 80 ? "Prêt" : b.pctAJour >= 50 ? "Confirmé" : b.pctAJour >= 20 ? "Apprenti" : "Débutant";
+      niv.title = "Maîtrise à jour : " + b.pctAJour + " % · score déclaré : " + b.pct + " %";
     }
   }
 

@@ -67,6 +67,8 @@ La planification reprend celle du site de référence : facilité propre à chaq
 
 L'objectif quotidien part de 5 questions et s'adapte à la date de l'oral : il couvre chaque jour la part de questions non maîtrisées et de révisions dues pour que tout soit traité avant le jour J. La séance intelligente priorise les questions dues (retard, niveau, fragilité), ouvre plus ou moins de nouveautés selon le taux de réussite récent et limite à deux questions par catégorie. Les révisions ciblées sortent les questions les plus en retard en premier.
 
+Le pourcentage de maîtrise affiché sur l'accueil est un **score à jour** : la note déclarée de chaque question est pondérée par son retard de révision (100 % à jour, puis 80, 60, 40 et 20 % au-delà d'une semaine, deux semaines, un mois et deux mois de retard). Le score brut déclaré reste affiché sous l'anneau, et le badge de niveau de l'en-tête suit le score à jour.
+
 ## Progression et sauvegarde
 
 - Progression locale : `localStorage`, clé `oral-dgfip-v1`.

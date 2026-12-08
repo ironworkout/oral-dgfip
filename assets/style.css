@@ -317,6 +317,22 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
   color: var(--encre-3);
 }
 
+.duo-score {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.duo-score__brut {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  color: var(--encre-3);
+  white-space: nowrap;
+}
+
 .duo-daily {
   display: flex;
   align-items: center;
@@ -2227,6 +2243,7 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
 
   .duo-titre { font-size: 27px; }
   .duo-ring { width: 80px; height: 80px; }
+  .duo-score__brut { font-size: 8.5px; }
   .duo-ring__in { width: 66px; height: 66px; }
   .duo-ring__in strong { font-size: 19px; }
   .duo-daily strong { font-size: 16px; }
