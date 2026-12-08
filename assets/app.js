@@ -991,6 +991,8 @@
     var zone = $("#ecran-accueil");
     if (!zone) return;
     var b = bilanGlobal();
+    var titreScore = "Une question non revue depuis longtemps pèse moins dans ce score." +
+      (b.enRetard ? " " + b.enRetard + (b.enRetard > 1 ? " questions ne sont plus à jour." : " question n'est plus à jour.") : "");
     var s = etat.seance;
     var jours = joursRestants();
     var faitAujourdhui = (etat.parJour && etat.parJour[aujourdhui()]) || 0;
@@ -1033,7 +1035,7 @@
           <p class="duo-sub">${b.total} questions, ${Object.keys(CATEGORIES).length} catégories, pour arriver à l'aise le jour J.</p>
         </div>
         <div class="duo-score">
-          <div class="duo-ring" style="--pct:${b.pctAJour}" role="img" aria-label="Maîtrise à jour : ${b.pctAJour} pour cent. Score déclaré : ${b.pct} pour cent." title="Une question non revue depuis longtemps pèse moins dans ce score.">
+          <div class="duo-ring" style="--pct:${b.pctAJour}" role="img" aria-label="Maîtrise à jour : ${b.pctAJour} pour cent. Score déclaré : ${b.pct} pour cent." title="${titreScore}">
             <div class="duo-ring__in"><strong>${b.pctAJour}%</strong><span>à jour</span></div>
           </div>
           <span class="duo-score__brut" title="Ta note déclarée, sans tenir compte des révisions en retard.">${b.pct} % déclaré</span>
