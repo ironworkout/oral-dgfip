@@ -723,22 +723,34 @@
     return null;
   }
 
-  /* Découpe le texte collé : une ligne vide sépare deux paragraphes. Les lignes
-     qui ne portent qu'un intitulé (Introduction, 2., Conclusion) sont retirées. */
+  /* Découpe le texte collé : une ligne vide sépare deux paragraphes, et
+     chaque tiret Markdown (-, *, •, 1.) devient une idée distincte. Les
+     titres Markdown et les intitulés seuls (Introduction, 2., Conclusion)
+     sont retirés. */
   function decouperParagraphes(texte) {
-    return String(texte)
+    var idees = [];
+    String(texte)
       .replace(/\r\n?/g, "\n")
       .split(/\n\s*\n/)
-      .map(function (bloc) {
-        return bloc
-          .split("\n")
-          .filter(function (ligne) {
-            return !/^\s*(\*\*)?(introduction|conclusion|\d{1,2}\s*[.)]?)(\*\*)?\s*:?\s*$/i.test(ligne);
-          })
-          .join(" ")
-          .replace(/\s+/g, " ")
-          .trim();
-      })
+      .forEach(function (bloc) {
+        var courante = "";
+        bloc.split("\n").forEach(function (ligne) {
+          var l = ligne.trim();
+          if (!l) return;
+          if (/^#+\s*/.test(l)) return;
+          if (/^\s*(\*\*)?(introduction|conclusion|\d{1,2}\s*[.)]?)(\*\*)?\s*:?\s*$/i.test(l)) return;
+          var puce = l.match(/^(?:[-*•–—]|\d{1,2}[.)])\s+(.*)$/);
+          if (puce) {
+            if (courante) idees.push(courante);
+            courante = puce[1].trim();
+          } else {
+            courante = courante ? courante + " " + l : l;
+          }
+        });
+        if (courante) idees.push(courante);
+      });
+    return idees
+      .map(function (b) { return b.replace(/\s+/g, " ").trim(); })
       .filter(function (b) { return b.length > 0; });
   }
 
@@ -2153,18 +2165,21 @@
   }
 
   /* Prépare un texte prêt à coller dans une IA : contexte, question, réponse
-     actuelle et notions attendues, puis la demande de reformulation. */
+     actuelle et notions attendues. L'IA renvoie une seule proposition en
+     Markdown, prête à copier dans l'éditeur de réponse. */
   function textePourIA(q) {
     var corps = blocsReponse(q).map(function (b) { return "- " + b.texte; }).join("\n");
     return "Contexte : je prépare l'oral d'admission d'agent administratif principal des Finances publiques (DGFiP). " +
-      "C'est un entretien avec un jury : présentation, motivations, connaissances de la DGFiP et mises en situation. " +
-      "Je veux des réponses simples, directes et concrètes, en français courant, sans jargon inutile.\n\n" +
+      "L'épreuve est un entretien avec un jury : présentation, motivations, connaissances de la DGFiP et mises en situation.\n\n" +
       "Catégorie : " + CATEGORIES[q.cat].nom + " · " + q.theme + "\n\n" +
       "Question : " + q.question + "\n\n" +
-      "Réponse type à retravailler :\n\n" + corps + "\n\n" +
+      "Réponse type actuelle :\n\n" + corps + "\n\n" +
       (q.motsCles && q.motsCles.length ? "Notions attendues : " + q.motsCles.join(" · ") + "\n\n" : "") +
-      "Peux-tu m'en proposer une version plus simple et une version plus complète, en gardant les mêmes idées et à peu près la même longueur ? " +
-      "Termine par les points que le jury attend le plus.";
+      "Donne-moi une seule proposition de réponse, en Markdown, prête à copier-coller telle quelle. " +
+      "Format : une liste de 4 tirets au maximum, une idée simple par tiret, de la plus importante à la moins importante. " +
+      "Style : français courant, phrases courtes et directes, comme à l'oral devant le jury, sans jargon inutile. " +
+      "Garde les mêmes idées et à peu près la même longueur.\n\n" +
+      "Réponds uniquement par la liste Markdown : pas de titre, pas d'explication, pas de variante.";
   }
 
   function copieSecours(texte, retour) {
@@ -2187,7 +2202,7 @@
     if (!q) return;
     var texte = textePourIA(q);
     var fini = function (ok) {
-      if (ok) toast("Question et réponse copiées. Colle-les dans ton IA, puis demande une version plus simple ou plus complète.");
+      if (ok) toast("Question et réponse copiées. Colle-les dans ton IA : elle renvoie une proposition en Markdown, prête à copier.");
       else toast("Copie automatique impossible : sélectionne le texte et copie-le à la main.");
     };
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
