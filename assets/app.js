@@ -742,19 +742,10 @@
       .filter(function (b) { return b.length > 0; });
   }
 
+  /* Chaque paragraphe est une idée simple, affichée comme un tiret. */
   function blocsReponse(q) {
-    var textes = reponsePerso(q) || q.reponse || [];
-    var numeros = 0;
-    return textes.map(function (p, i) {
-      var role;
-      if (i === 0) role = "intro";
-      else if (i === textes.length - 1) role = "conclusion";
-      else role = "dev";
-      var libelle;
-      if (role === "intro") libelle = "Ouverture";
-      else if (role === "conclusion") libelle = "Clôture";
-      else { numeros++; libelle = "Développement " + numeros; }
-      return { role: role, libelle: libelle, texte: p };
+    return (reponsePerso(q) || q.reponse || []).map(function (p) {
+      return { texte: p };
     });
   }
 
@@ -800,12 +791,9 @@
     "</div>";
 
     html += '<div class="reponse__contenu" data-reponse="' + q.id + '">';
-    html += blocs.map(function (b, i) {
-      return '<div class="bloc-texte bloc-texte--' + b.role + '">' +
-        '<span class="bloc-texte__label">' + b.libelle + "</span>" +
-        '<p data-bloc="' + i + '">' + texteRiche(b.texte).replace(/\n+/g, "<br>") + "</p>" +
-      "</div>";
-    }).join("");
+    html += '<ul class="reponse__points">' + blocs.map(function (b, i) {
+      return '<li><p data-bloc="' + i + '">' + texteRiche(b.texte).replace(/\n+/g, "<br>") + "</p></li>";
+    }).join("") + "</ul>";
     html += "</div>";
 
     return html;
@@ -2167,7 +2155,7 @@
   /* Prépare un texte prêt à coller dans une IA : contexte, question, réponse
      actuelle et notions attendues, puis la demande de reformulation. */
   function textePourIA(q) {
-    var corps = blocsReponse(q).map(function (b) { return b.libelle + " — " + b.texte; }).join("\n\n");
+    var corps = blocsReponse(q).map(function (b) { return "- " + b.texte; }).join("\n");
     return "Contexte : je prépare l'oral d'admission d'agent administratif principal des Finances publiques (DGFiP). " +
       "C'est un entretien avec un jury : présentation, motivations, connaissances de la DGFiP et mises en situation. " +
       "Je veux des réponses simples, directes et concrètes, en français courant, sans jargon inutile.\n\n" +
@@ -2175,7 +2163,7 @@
       "Question : " + q.question + "\n\n" +
       "Réponse type à retravailler :\n\n" + corps + "\n\n" +
       (q.motsCles && q.motsCles.length ? "Notions attendues : " + q.motsCles.join(" · ") + "\n\n" : "") +
-      "Peux-tu m'en proposer une version plus simple et une version plus complète, en gardant le même plan et à peu près la même longueur ? " +
+      "Peux-tu m'en proposer une version plus simple et une version plus complète, en gardant les mêmes idées et à peu près la même longueur ? " +
       "Termine par les points que le jury attend le plus.";
   }
 
