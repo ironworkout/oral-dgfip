@@ -77,7 +77,7 @@ Le pourcentage de maîtrise affiché sur l'accueil est un **score à jour** : la
 
 ## Discours de 2 minutes
 
-L'onglet **Discours** ouvre une feuille séparée qui reprend la trame manuscrite : accroche (« Bonjour »), alternance à la DISI Nord (déploiement du RIE V2), formation, poste de contractuel au secrétariat général du SDIF depuis le 2 novembre (engagements de travaux, accessibilité PMR, éclairage public, travail en équipe) et motivation. Le bouton **Modifier** rend les cadres éditables ; les corrections et les annotations sont sauvegardées dans le navigateur et dans la sauvegarde. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
+L'onglet **Discours** ouvre une feuille séparée qui reprend la trame manuscrite : parcours, première expérience au SDIF, alternance à la DISI Nord, formation, missions au secrétariat général du SDIF et motivation. Le bouton **Modifier** rend les cadres éditables ; les corrections et les annotations sont sauvegardées dans le navigateur et dans la sauvegarde. Le chrono intégré permet de tenir les deux minutes ; le texte suivi est disponible en bas de page.
 
 ## Documents
 

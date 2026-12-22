@@ -723,34 +723,22 @@
     return null;
   }
 
-  /* Découpe le texte collé : une ligne vide sépare deux paragraphes, et
-     chaque tiret Markdown (-, *, •, 1.) devient une idée distincte. Les
-     titres Markdown et les intitulés seuls (Introduction, 2., Conclusion)
-     sont retirés. */
+  /* Découpe le texte collé : une ligne vide sépare deux paragraphes. Les lignes
+     qui ne portent qu'un intitulé (Introduction, 2., Conclusion) sont retirées. */
   function decouperParagraphes(texte) {
-    var idees = [];
-    String(texte)
+    return String(texte)
       .replace(/\r\n?/g, "\n")
       .split(/\n\s*\n/)
-      .forEach(function (bloc) {
-        var courante = "";
-        bloc.split("\n").forEach(function (ligne) {
-          var l = ligne.trim();
-          if (!l) return;
-          if (/^#+\s*/.test(l)) return;
-          if (/^\s*(\*\*)?(introduction|conclusion|\d{1,2}\s*[.)]?)(\*\*)?\s*:?\s*$/i.test(l)) return;
-          var puce = l.match(/^(?:[-*•–—]|\d{1,2}[.)])\s+(.*)$/);
-          if (puce) {
-            if (courante) idees.push(courante);
-            courante = puce[1].trim();
-          } else {
-            courante = courante ? courante + " " + l : l;
-          }
-        });
-        if (courante) idees.push(courante);
-      });
-    return idees
-      .map(function (b) { return b.replace(/\s+/g, " ").trim(); })
+      .map(function (bloc) {
+        return bloc
+          .split("\n")
+          .filter(function (ligne) {
+            return !/^\s*(\*\*)?(introduction|conclusion|\d{1,2}\s*[.)]?)(\*\*)?\s*:?\s*$/i.test(ligne);
+          })
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim();
+      })
       .filter(function (b) { return b.length > 0; });
   }
 
@@ -1756,8 +1744,8 @@
 
   var DISCOURS_PHASES = [
     { nom: "Accroche", duree: 15 },
-    { nom: "Parcours", duree: 55 },
-    { nom: "Aujourd'hui", duree: 35 },
+    { nom: "Parcours", duree: 65 },
+    { nom: "Aujourd'hui", duree: 25 },
     { nom: "Projection", duree: 15 }
   ];
 
@@ -1792,7 +1780,7 @@
     return Array.isArray(valeur) ? valeur : (defaut || []);
   }
 
-  var CHAMPS_DISCOURS = ["ouverture", "alternance", "formation", "aujourdhui", "projet", "conclusion"];
+  var CHAMPS_DISCOURS = ["ouverture", "premiereExperience", "alternance", "formation", "aujourdhui", "projet", "conclusion"];
 
   function texteCompletDiscours() {
     var d = window.DISCOURS_2MIN || {};
@@ -1800,7 +1788,10 @@
     var lignes = CHAMPS_DISCOURS.map(function (cle) {
       return Object.prototype.hasOwnProperty.call(textes, cle) ? textes[cle] : (d[cle] || "");
     });
-    return lignes.filter(function (l) { return l && l.trim(); }).join("\n\n");
+    if (!Object.prototype.hasOwnProperty.call(textes, "ouverture") && lignes[0]) {
+      lignes[0] = "Bonjour. " + lignes[0];
+    }
+    return lignes.join("\n\n");
   }
 
   function attrEditionDiscours() {
@@ -1831,22 +1822,23 @@
       ["plusieurs facettes", '<span class="feuille__surligne">plusieurs facettes</span>'],
       ["parcours", '<span class="feuille__souligne feuille__souligne--orange">parcours</span>']
     ]);
+    var premiere = texteDiscours("premiereExperience", d.premiereExperience, [
+      ["SDIF de Valenciennes", '<span class="feuille__surligne">SDIF de Valenciennes</span>'],
+      ["classement des archives", '<span class="feuille__souligne feuille__souligne--orange">classement des archives</span>']
+    ]);
     var alternance = texteDiscours("alternance", d.alternance, [
-      ["déploiement du RIE V2", '<span class="feuille__surligne">déploiement du RIE V2</span>'],
-      ["alternance", '<span class="feuille__souligne feuille__souligne--orange">alternance</span>']
+      ["RIE V2", '<span class="feuille__surligne">RIE V2</span>'],
+      ["ToIP", '<span class="feuille__souligne feuille__souligne--rose">ToIP</span>']
     ]);
     var formation = texteDiscours("formation", d.formation, [
       ["BTS SIO", '<span class="feuille__surligne">BTS SIO</span>'],
       ["titre professionnel AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre professionnel AIS</span>']
     ]);
     var aujourdhui = texteDiscours("aujourdhui", d.aujourdhui, [
-      ["2 novembre", '<span class="feuille__surligne">2 novembre</span>'],
-      ["services compétents", '<span class="feuille__souligne feuille__souligne--violet">services compétents</span>'],
-      ["engagements de travaux, de l'accessibilité PMR et de l'éclairage public", '<span class="feuille__surligne">engagements de travaux, de l\'accessibilité PMR et de l\'éclairage public</span>']
+      ["e-contact, courriel ou courrier", '<span class="feuille__surligne">e-contact, courriel ou courrier</span>'],
+      ["services compétents", '<span class="feuille__souligne feuille__souligne--violet">services compétents</span>']
     ]);
-    var projet = texteDiscours("projet", d.projet, [
-      ["travail en équipe", '<span class="feuille__surligne">travail en équipe</span>']
-    ]);
+    var projet = texteDiscours("projet", d.projet, []);
     var conclusion = texteDiscours("conclusion", d.conclusion, [
       ["agent administratif", '<span class="feuille__surligne">agent administratif</span>']
     ]);
@@ -1886,8 +1878,13 @@
           '<p class="feuille__texte" data-discours-champ="ouverture"' + attrEditionDiscours() + ">" + ouverture + "</p>" +
         "</div>" +
 
+        '<div class="feuille__bloc feuille__bloc--orange">' +
+          '<span class="feuille__annotation feuille__annotation--orange">1re expérience · 2025</span>' +
+          '<p class="feuille__texte" data-discours-champ="premiereExperience"' + attrEditionDiscours() + ">" + premiere + "</p>" +
+        "</div>" +
+
         '<div class="feuille__bloc feuille__bloc--violet">' +
-          '<span class="feuille__annotation feuille__annotation--violet">Alternance · DISI Nord · RIE V2</span>' +
+          '<span class="feuille__annotation feuille__annotation--violet">RIE V2 · ToIP</span>' +
           '<p class="feuille__texte" data-discours-champ="alternance"' + attrEditionDiscours() + ">" + alternance + "</p>" +
         "</div>" +
 
@@ -1902,7 +1899,7 @@
         "</div>" +
 
         '<div class="feuille__aujourdhui">' +
-          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>contractuel au SG du SDIF depuis le 2 novembre</span></div>' +
+          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>au SG du SDIF</span></div>' +
           '<p class="feuille__texte" data-discours-champ="aujourdhui"' + attrEditionDiscours() + ">" + aujourdhui + "</p>" +
           '<p class="feuille__texte" data-discours-champ="projet"' + attrEditionDiscours() + ">" + projet + "</p>" +
           (points ? '<div class="feuille__points">' + points + "</div>" : "") +
@@ -2156,21 +2153,18 @@
   }
 
   /* Prépare un texte prêt à coller dans une IA : contexte, question, réponse
-     actuelle et notions attendues. L'IA renvoie une seule proposition en
-     Markdown, prête à copier dans l'éditeur de réponse. */
+     actuelle et notions attendues, puis la demande de reformulation. */
   function textePourIA(q) {
     var corps = blocsReponse(q).map(function (b) { return "- " + b.texte; }).join("\n");
     return "Contexte : je prépare l'oral d'admission d'agent administratif principal des Finances publiques (DGFiP). " +
-      "L'épreuve est un entretien avec un jury : présentation, motivations, connaissances de la DGFiP et mises en situation.\n\n" +
+      "C'est un entretien avec un jury : présentation, motivations, connaissances de la DGFiP et mises en situation. " +
+      "Je veux des réponses simples, directes et concrètes, en français courant, sans jargon inutile.\n\n" +
       "Catégorie : " + CATEGORIES[q.cat].nom + " · " + q.theme + "\n\n" +
       "Question : " + q.question + "\n\n" +
-      "Réponse type actuelle :\n\n" + corps + "\n\n" +
+      "Réponse type à retravailler :\n\n" + corps + "\n\n" +
       (q.motsCles && q.motsCles.length ? "Notions attendues : " + q.motsCles.join(" · ") + "\n\n" : "") +
-      "Donne-moi une seule proposition de réponse, en Markdown, prête à copier-coller telle quelle. " +
-      "Format : une liste de 4 tirets au maximum, une idée simple par tiret, de la plus importante à la moins importante. " +
-      "Style : français courant, phrases courtes et directes, comme à l'oral devant le jury, sans jargon inutile. " +
-      "Garde les mêmes idées et à peu près la même longueur.\n\n" +
-      "Réponds uniquement par la liste Markdown : pas de titre, pas d'explication, pas de variante.";
+      "Peux-tu m'en proposer une version plus simple et une version plus complète, en gardant les mêmes idées et à peu près la même longueur ? " +
+      "Termine par les points que le jury attend le plus.";
   }
 
   function copieSecours(texte, retour) {
@@ -2193,7 +2187,7 @@
     if (!q) return;
     var texte = textePourIA(q);
     var fini = function (ok) {
-      if (ok) toast("Question et réponse copiées. Colle-les dans ton IA : elle renvoie une proposition en Markdown, prête à copier.");
+      if (ok) toast("Question et réponse copiées. Colle-les dans ton IA, puis demande une version plus simple ou plus complète.");
       else toast("Copie automatique impossible : sélectionne le texte et copie-le à la main.");
     };
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
