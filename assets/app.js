@@ -1756,8 +1756,8 @@
 
   var DISCOURS_PHASES = [
     { nom: "Accroche", duree: 15 },
-    { nom: "Parcours", duree: 65 },
-    { nom: "Aujourd'hui", duree: 25 },
+    { nom: "Parcours", duree: 55 },
+    { nom: "Aujourd'hui", duree: 35 },
     { nom: "Projection", duree: 15 }
   ];
 
@@ -1792,7 +1792,7 @@
     return Array.isArray(valeur) ? valeur : (defaut || []);
   }
 
-  var CHAMPS_DISCOURS = ["ouverture", "premiereExperience", "alternance", "formation", "aujourdhui", "projet", "conclusion"];
+  var CHAMPS_DISCOURS = ["ouverture", "alternance", "formation", "aujourdhui", "projet", "conclusion"];
 
   function texteCompletDiscours() {
     var d = window.DISCOURS_2MIN || {};
@@ -1800,10 +1800,7 @@
     var lignes = CHAMPS_DISCOURS.map(function (cle) {
       return Object.prototype.hasOwnProperty.call(textes, cle) ? textes[cle] : (d[cle] || "");
     });
-    if (!Object.prototype.hasOwnProperty.call(textes, "ouverture") && lignes[0]) {
-      lignes[0] = "Bonjour. " + lignes[0];
-    }
-    return lignes.join("\n\n");
+    return lignes.filter(function (l) { return l && l.trim(); }).join("\n\n");
   }
 
   function attrEditionDiscours() {
@@ -1834,23 +1831,22 @@
       ["plusieurs facettes", '<span class="feuille__surligne">plusieurs facettes</span>'],
       ["parcours", '<span class="feuille__souligne feuille__souligne--orange">parcours</span>']
     ]);
-    var premiere = texteDiscours("premiereExperience", d.premiereExperience, [
-      ["SDIF de Valenciennes", '<span class="feuille__surligne">SDIF de Valenciennes</span>'],
-      ["classement des archives", '<span class="feuille__souligne feuille__souligne--orange">classement des archives</span>']
-    ]);
     var alternance = texteDiscours("alternance", d.alternance, [
-      ["RIE V2", '<span class="feuille__surligne">RIE V2</span>'],
-      ["ToIP", '<span class="feuille__souligne feuille__souligne--rose">ToIP</span>']
+      ["déploiement du RIE V2", '<span class="feuille__surligne">déploiement du RIE V2</span>'],
+      ["alternance", '<span class="feuille__souligne feuille__souligne--orange">alternance</span>']
     ]);
     var formation = texteDiscours("formation", d.formation, [
       ["BTS SIO", '<span class="feuille__surligne">BTS SIO</span>'],
       ["titre professionnel AIS", '<span class="feuille__souligne feuille__souligne--bleu">titre professionnel AIS</span>']
     ]);
     var aujourdhui = texteDiscours("aujourdhui", d.aujourdhui, [
-      ["e-contact, courriel ou courrier", '<span class="feuille__surligne">e-contact, courriel ou courrier</span>'],
-      ["services compétents", '<span class="feuille__souligne feuille__souligne--violet">services compétents</span>']
+      ["2 novembre", '<span class="feuille__surligne">2 novembre</span>'],
+      ["services compétents", '<span class="feuille__souligne feuille__souligne--violet">services compétents</span>'],
+      ["engagements de travaux, de l'accessibilité PMR et de l'éclairage public", '<span class="feuille__surligne">engagements de travaux, de l\'accessibilité PMR et de l\'éclairage public</span>']
     ]);
-    var projet = texteDiscours("projet", d.projet, []);
+    var projet = texteDiscours("projet", d.projet, [
+      ["travail en équipe", '<span class="feuille__surligne">travail en équipe</span>']
+    ]);
     var conclusion = texteDiscours("conclusion", d.conclusion, [
       ["agent administratif", '<span class="feuille__surligne">agent administratif</span>']
     ]);
@@ -1890,13 +1886,8 @@
           '<p class="feuille__texte" data-discours-champ="ouverture"' + attrEditionDiscours() + ">" + ouverture + "</p>" +
         "</div>" +
 
-        '<div class="feuille__bloc feuille__bloc--orange">' +
-          '<span class="feuille__annotation feuille__annotation--orange">1re expérience · 2025</span>' +
-          '<p class="feuille__texte" data-discours-champ="premiereExperience"' + attrEditionDiscours() + ">" + premiere + "</p>" +
-        "</div>" +
-
         '<div class="feuille__bloc feuille__bloc--violet">' +
-          '<span class="feuille__annotation feuille__annotation--violet">RIE V2 · ToIP</span>' +
+          '<span class="feuille__annotation feuille__annotation--violet">Alternance · DISI Nord · RIE V2</span>' +
           '<p class="feuille__texte" data-discours-champ="alternance"' + attrEditionDiscours() + ">" + alternance + "</p>" +
         "</div>" +
 
@@ -1911,7 +1902,7 @@
         "</div>" +
 
         '<div class="feuille__aujourdhui">' +
-          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>au SG du SDIF</span></div>' +
+          '<div class="feuille__aujourdhui-tete"><span class="feuille__fleche" aria-hidden="true">↘</span><strong>AUJOURD\'HUI</strong><span>contractuel au SG du SDIF depuis le 2 novembre</span></div>' +
           '<p class="feuille__texte" data-discours-champ="aujourdhui"' + attrEditionDiscours() + ">" + aujourdhui + "</p>" +
           '<p class="feuille__texte" data-discours-champ="projet"' + attrEditionDiscours() + ">" + projet + "</p>" +
           (points ? '<div class="feuille__points">' + points + "</div>" : "") +
