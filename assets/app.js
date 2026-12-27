@@ -19,14 +19,14 @@
   var CONCOURS_DEFAUT = "2027-01-04";
 
   var CATEGORIES = {
-    1: { nom: "Parcours & présentation", court: "Parcours" },
-    2: { nom: "Motivations", court: "Motivations" },
-    3: { nom: "DGFiP & DGDDI", court: "DGFiP" },
-    4: { nom: "Savoir-être & déontologie", court: "Savoir-être" },
-    5: { nom: "Mises en situation", court: "Situations" },
-    6: { nom: "Questions pièges", court: "Pièges" },
-    7: { nom: "Culture & actualité", court: "Actualité" },
-    8: { nom: "Technique interne DGFiP", court: "Technique" }
+    1: { nom: "Parcours & présentation", court: "Parcours", importance: "redhibitoire" },
+    2: { nom: "Motivations", court: "Motivations", importance: "redhibitoire" },
+    3: { nom: "DGFiP & DGDDI", court: "DGFiP", importance: "importante" },
+    4: { nom: "Savoir-être & déontologie", court: "Savoir-être", importance: "redhibitoire" },
+    5: { nom: "Mises en situation", court: "Situations", importance: "importante" },
+    6: { nom: "Questions pièges", court: "Pièges", importance: "importante" },
+    7: { nom: "Culture & actualité", court: "Actualité", importance: "secondaire" },
+    8: { nom: "Technique interne DGFiP", court: "Technique", importance: "importante" }
   };
 
   var MARQUEURS = {
@@ -53,13 +53,40 @@
   };
 
   var INTERVALLES_PRET = [7, 14, 30, 60, 120];
-  var MODES = { aleatoire: "Aléatoire", intelligente: "Intelligente", ciblee: "Révision ciblée", categorie: "Par catégorie", ratees: "Questions ratées", essentiels: "Essentiels" };
+  var MODES = { aleatoire: "Aléatoire", intelligente: "Intelligente", ciblee: "Révision ciblée", categorie: "Par catégorie", ratees: "Questions ratées", essentiels: "Essentiels", redhibitoires: "Rédhibitoires" };
   var STATUTS = { officiel: "Officiel", probable: "Probable", piege: "Piège", methode: "Méthode" };
+
+  /* Importance d'une question pour l'oral : une rédhibitoire est une question
+     éliminatoire (valeurs, déontologie, motivation, métier), une importante
+     est une question attendue, une secondaire est une question de complément. */
+  var IMPORTANCES = {
+    redhibitoire: { label: "Rédhibitoire", aide: "Question éliminatoire : une réponse fausse ou absente coûte cher le jour J.", rang: 0 },
+    importante: { label: "Importante", aide: "Question attendue : il faut savoir l'expliquer avec des exemples.", rang: 1 },
+    secondaire: { label: "Moins importante", aide: "Question de complément, utile pour la culture générale.", rang: 2 }
+  };
+  var RANGS_IMPORTANCE = ["redhibitoire", "importante", "secondaire"];
+
+  /* L'importance d'une question est déclarée dans data/ ; à défaut, elle
+     reprend celle de sa catégorie. */
+  function importanceQuestion(q) {
+    if (q && IMPORTANCES[q.importance]) return q.importance;
+    return (q && CATEGORIES[q.cat] && CATEGORIES[q.cat].importance) || "importante";
+  }
+
+  function libelleImportance(q) {
+    return IMPORTANCES[importanceQuestion(q)].label;
+  }
+
+  function puceImportance(q) {
+    var imp = importanceQuestion(q);
+    return '<span class="puce puce--' + imp + '" title="' + echapper(IMPORTANCES[imp].aide) + '">' + IMPORTANCES[imp].label + "</span>";
+  }
 
   var longueur = 5;
   var revele = false;
   var filtrePartie = 0;
   var filtreStatut = "tous";
+  var filtreImportance = "toutes";
   var filtreNiveau = "tous";
   var recherche = "";
   var questionnaire = "complet";
@@ -487,6 +514,24 @@
     return melanger(questionsDisponibles()).slice(0, n);
   }
 
+  /* Séance « Rédhibitoires » : uniquement les questions éliminatoires, en
+     commençant par celles qui ne sont pas encore prêtes. */
+  function redhibitoires(n) {
+    var liste = questionsDisponibles().filter(function (q) {
+      return importanceQuestion(q) === "redhibitoire";
+    });
+    function rang(q) {
+      var f = etat.questions[q.id] || {};
+      if (f.niveau === "encours") return 0;
+      if (f.niveau === "presque") return 1;
+      if (!f.niveau) return 2;
+      return 3;
+    }
+    return melanger(liste).sort(function (a, b) {
+      return rang(a) - rang(b) || IMPORTANCES[importanceQuestion(a)].rang - IMPORTANCES[importanceQuestion(b)].rang;
+    }).slice(0, n);
+  }
+
   /* Séance intelligente : priorité aux questions dues, découverte progressive,
      deux questions maximum par catégorie et jamais deux fragiles de suite. */
   function intelligente(n) {
@@ -503,7 +548,8 @@
     dues.forEach(function (x) {
       var retard = Math.max(0, ecartJours(x.f.prochaineRevision, j));
       x.score = (base[x.f.niveau] || 0) + Math.min(retard, 14) * 7
-        + (x.f.niveau === "encours" ? 15 : 0) + (x.f.fragile ? 30 : 0) + Math.random() * 8;
+        + (x.f.niveau === "encours" ? 15 : 0) + (x.f.fragile ? 30 : 0)
+        + (importanceQuestion(x.q) === "redhibitoire" ? 35 : 0) + Math.random() * 8;
     });
     dues.sort(function (a, b) { return b.score - a.score; });
 
@@ -520,7 +566,9 @@
       return (a.f.prochaineRevision || "9999").localeCompare(b.f.prochaineRevision || "9999");
     });
 
-    var pool = dues.concat(plusTard, melanger(nouvelles));
+    var pool = dues.concat(plusTard, melanger(nouvelles).sort(function (a, b) {
+      return IMPORTANCES[importanceQuestion(a.q)].rang - IMPORTANCES[importanceQuestion(b.q)].rang;
+    }));
     var choix = [];
     var deja = {};
     var parPartie = {};
@@ -990,6 +1038,7 @@
     var objectifNote = noteObjectif(objectif, charge, jours, b.total);
     var dateTxt = jours === null ? "" : (jours > 0 ? "J−" + jours + " avant l'oral" : (jours === 0 ? "C'est le jour J" : "Oral passé"));
     var pctObjectif = Math.min(100, Math.round((faitAujourdhui / objectif) * 100));
+    var nbRedhib = BANQUE.filter(function (q) { return importanceQuestion(q) === "redhibitoire"; }).length;
 
     var reprise = "";
     if (s && !s.finie && s.index < s.ids.length) {
@@ -1008,10 +1057,12 @@
     var emojis = { 1: "🧭", 2: "❤️", 3: "🏛️", 4: "🤝", 5: "💬", 6: "🎯", 7: "📰", 8: "🧾" };
     var path = Object.keys(CATEGORIES).map(function (cat) {
       var c = bilanCategorie(Number(cat));
-      return `<button type="button" class="duo-node" data-action="categorie" data-cat="${cat}" data-n="5" style="--c:${couleurs[cat]}" aria-label="${echapper(CATEGORIES[cat].nom)} : ${c.travaillees} questions sur ${c.total}">
+      var impCat = CATEGORIES[cat].importance || "importante";
+      return `<button type="button" class="duo-node" data-action="categorie" data-cat="${cat}" data-n="5" style="--c:${couleurs[cat]}" aria-label="${echapper(CATEGORIES[cat].nom)} : ${c.travaillees} questions sur ${c.total}, importance ${IMPORTANCES[impCat].label}">
         <span class="duo-node__circle" style="--pct:${c.pctAJour}"><span>${emojis[cat]}</span></span>
         <span class="duo-node__label">${CATEGORIES[cat].court}</span>
         <span class="duo-node__sub">${c.travaillees}/${c.total}</span>
+        <span class="duo-node__imp duo-node__imp--${impCat}">${IMPORTANCES[impCat].label}</span>
       </button>`;
     }).join("");
 
@@ -1020,7 +1071,7 @@
         <div>
           <p class="duo-kicker">Agent administratif principal · DGFiP</p>
           <h1 class="duo-titre">Salut,<br>prêt pour l'oral ?</h1>
-          <p class="duo-sub">${b.total} questions, ${Object.keys(CATEGORIES).length} catégories, pour arriver à l'aise le jour J.</p>
+          <p class="duo-sub">${b.total} questions, ${Object.keys(CATEGORIES).length} catégories, dont ${nbRedhib} rédhibitoires, pour arriver à l'aise le jour J.</p>
         </div>
         <div class="duo-score">
           <div class="duo-ring" style="--pct:${b.pctAJour}" role="img" aria-label="Maîtrise à jour : ${b.pctAJour} pour cent. Score déclaré : ${b.pct} pour cent." title="${titreScore}">
@@ -1052,6 +1103,7 @@
       </button>
 
       <div class="duo-quick">
+        <button type="button" data-action="redhibitoires" data-n="${longueur}">🎯 Rédhibitoires</button>
         <button type="button" data-action="aleatoire" data-n="${longueur}">🎲 Aléatoire</button>
         <button type="button" data-action="ciblee" data-niveau="encours" data-n="${longueur}" ${b.compte.encours ? "" : "disabled"}>🌱 Mes erreurs</button>
         <button type="button" data-action="ciblee" data-niveau="presque" data-n="${longueur}" ${b.compte.presque ? "" : "disabled"}>🌤 Presque</button>
@@ -1150,6 +1202,7 @@
       '<div class="seance__corps' + (montre ? "" : " seance__corps--centre") + '">' +
       '<div class="carte carte--question">' +
         '<div class="question__meta">' +
+          puceImportance(q) +
           '<span class="puce puce--cat">' + CATEGORIES[q.cat].court + "</span>" +
           '<span class="puce">' + echapper(q.theme) + "</span>" +
           (q.statut !== "probable" ? '<span class="puce puce--' + q.statut + '">' + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
@@ -1330,12 +1383,17 @@
 
     var optionsCat = '<option value="0">Toutes les catégories</option>' +
       Object.keys(CATEGORIES).map(function (c) {
-        return '<option value="' + c + '"' + (Number(c) === filtrePartie ? " selected" : "") + ">" + CATEGORIES[c].nom + "</option>";
+        return '<option value="' + c + '"' + (Number(c) === filtrePartie ? " selected" : "") + ">" + CATEGORIES[c].nom + " · " + IMPORTANCES[CATEGORIES[c].importance || "importante"].label + "</option>";
       }).join("");
 
     var optionsStatut = '<option value="tous">Tous les statuts</option>' +
       Object.keys(STATUTS).map(function (s) {
         return '<option value="' + s + '"' + (s === filtreStatut ? " selected" : "") + ">" + STATUTS[s] + "</option>";
+      }).join("");
+
+    var optionsImportance = '<option value="toutes">Toutes les importances</option>' +
+      RANGS_IMPORTANCE.map(function (i) {
+        return '<option value="' + i + '"' + (i === filtreImportance ? " selected" : "") + ">" + IMPORTANCES[i].label + "</option>";
       }).join("");
 
     var optionsNiveau = '<option value="tous">Tous les niveaux</option>' +
@@ -1354,8 +1412,19 @@
     "</div>";
     var sousTitreBanque = estEssentiel
       ? QUESTIONNAIRE_ESSENTIEL.sousTitre + " Les questions mises à la poubelle sortent de ce questionnaire et restent récupérables."
-      : "Cherche un thème, un mot-clé ou une formulation. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.";
+      : "Cherche un thème, un mot-clé ou une formulation. Les questions sont classées par importance : les rédhibitoires d'abord. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.";
     var actionSeance = estEssentiel ? '<div class="questionnaire__actions"><button type="button" class="btn btn--primaire" data-action="seance-essentiels">Lancer une séance sur les essentiels</button></div>' : "";
+    var compteImportances = { redhibitoire: 0, importante: 0, secondaire: 0 };
+    base.forEach(function (q) { compteImportances[importanceQuestion(q)]++; });
+    var legendeImportances = '<div class="legende-importances" aria-label="Importance des questions">' +
+      RANGS_IMPORTANCE.map(function (i) {
+        return '<span class="legende-importance" title="' + echapper(IMPORTANCES[i].aide) + '">' +
+          '<span class="puce puce--' + i + '">' + IMPORTANCES[i].label + '</span>' +
+          '<span class="legende-importance__n">' + compteImportances[i] + '</span>' +
+        '</span>';
+      }).join("") +
+    "</div>" +
+    '<p class="legende-importances__aide">Rédhibitoire : question éliminatoire, à maîtriser en premier. Importante : question attendue. Moins importante : question de complément.</p>';
 
     zone.innerHTML = '<div class="page">' +
       '<span class="etiquette">' + (estEssentiel ? "Questionnaire essentiel" : "Questionnaire complet") + '</span>' +
@@ -1369,12 +1438,15 @@
         '<span><span class="marqueur marqueur--4">●</span>Situation</span>' +
         '<span><span class="marqueur marqueur--6">—</span>Piège / actualité</span>' +
       "</div>" +
+      legendeImportances +
       '<div style="margin-top:20px">' +
         '<label class="sr-only" for="recherche">Rechercher une question</label>' +
         '<input class="recherche" id="recherche" type="search" placeholder="Rechercher un thème, un mot-clé…" value="' + echapper(recherche) + '">' +
         '<div class="filtres">' +
           '<label class="sr-only" for="filtre-cat">Catégorie</label>' +
           '<select class="champ" id="filtre-cat">' + optionsCat + "</select>" +
+          '<label class="sr-only" for="filtre-importance">Importance</label>' +
+          '<select class="champ" id="filtre-importance">' + optionsImportance + "</select>" +
           '<label class="sr-only" for="filtre-statut">Statut</label>' +
           '<select class="champ" id="filtre-statut">' + optionsStatut + "</select>" +
           '<label class="sr-only" for="filtre-niveau">Niveau</label>' +
@@ -1390,6 +1462,7 @@
     var champ = $("#recherche");
     champ.addEventListener("input", function () { recherche = champ.value; filtrerBanque(); });
     $("#filtre-cat").addEventListener("change", function (e) { filtrePartie = Number(e.target.value); filtrerBanque(); });
+    $("#filtre-importance").addEventListener("change", function (e) { filtreImportance = e.target.value; filtrerBanque(); });
     $("#filtre-statut").addEventListener("change", function (e) { filtreStatut = e.target.value; filtrerBanque(); });
     $("#filtre-niveau").addEventListener("change", function (e) { filtreNiveau = e.target.value; filtrerBanque(); });
 
@@ -1406,6 +1479,7 @@
     var resultats = base.filter(function (q) {
       if (filtrePartie && q.cat !== filtrePartie) return false;
       if (filtreStatut !== "tous" && q.statut !== filtreStatut) return false;
+      if (filtreImportance !== "toutes" && importanceQuestion(q) !== filtreImportance) return false;
       var f = etat.questions[q.id];
       if (filtreNiveau === "corbeille") {
         if (!(f && f.corbeille)) return false;
@@ -1426,6 +1500,13 @@
       return texte.indexOf(r) !== -1;
     });
 
+    /* Classement par importance : les rédhibitoires d'abord, puis les
+       importantes, puis les moins importantes ; à importance égale, par catégorie. */
+    resultats.sort(function (a, b) {
+      return IMPORTANCES[importanceQuestion(a)].rang - IMPORTANCES[importanceQuestion(b)].rang ||
+        a.cat - b.cat;
+    });
+
     var classees = base.filter(function (q) {
       var f = etat.questions[q.id];
       return f && f.classee && !f.corbeille;
@@ -1434,7 +1515,9 @@
       var f = etat.questions[q.id];
       return f && f.corbeille;
     }).length;
+    var nbRedhibResultats = resultats.filter(function (q) { return importanceQuestion(q) === "redhibitoire"; }).length;
     compte.textContent = pluriel(resultats.length, "question") + " sur " + base.length +
+      (nbRedhibResultats ? " · " + nbRedhibResultats + " rédhibitoire" + (nbRedhibResultats > 1 ? "s" : "") : "") +
       (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "") +
       (corbeillees ? " · " + corbeillees + " dans la corbeille" : "");
 
@@ -1456,7 +1539,8 @@
         '<button type="button" class="ligne-question__ouvrir" data-question="' + q.id + '">' +
           '<span class="ligne-question__corps">' +
             '<span class="ligne-question__q">' + marqueurQuestion(q) + echapper(q.question) + "</span>" +
-            '<span class="ligne-question__m"><span class="ligne-question__cat">' + CATEGORIES[q.cat].court + "</span><span>" + echapper(q.theme) + "</span>" +
+            '<span class="ligne-question__m">' + puceImportance(q) +
+              '<span class="ligne-question__cat">' + CATEGORIES[q.cat].court + "</span><span>" + echapper(q.theme) + "</span>" +
               (q.statut !== "probable" ? "<span>·</span><span>" + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
               "<span>" + revue + "</span></span>" +
           "</span>" +
@@ -1976,7 +2060,7 @@
     modaleId = id;
     editId = null;
     var d = $("#modale");
-    $("#modale-etiquette").textContent = CATEGORIES[q.cat].nom + " · " + q.theme;
+    $("#modale-etiquette").textContent = CATEGORIES[q.cat].nom + " · " + q.theme + " · " + libelleImportance(q);
     $("#modale-question").innerHTML = marqueurQuestion(q) + echapper(q.question);
     rafraichirModale();
     if (!d.hasAttribute("open")) d.showModal();
@@ -2669,6 +2753,7 @@
       recherche = "";
       filtrePartie = 0;
       filtreStatut = "tous";
+      filtreImportance = "toutes";
       filtreNiveau = "tous";
       rendreBanque();
       return;
@@ -2704,6 +2789,8 @@
       rendreAccueil();
     } else if (action === "aleatoire") {
       lancerSeance("aleatoire", aleatoire(n));
+    } else if (action === "redhibitoires") {
+      lancerSeance("redhibitoires", redhibitoires(n));
     } else if (action === "intelligente") {
       lancerSeance("intelligente", intelligente(n));
     } else if (action === "ciblee") {
@@ -2787,7 +2874,7 @@
     } else if (action === "effacer-surlignage") {
       effacerSurlignageSelection(id || modaleId);
     } else if (action === "reset-filtres") {
-      recherche = ""; filtrePartie = 0; filtreStatut = "tous"; filtreNiveau = "tous";
+      recherche = ""; filtrePartie = 0; filtreStatut = "tous"; filtreImportance = "toutes"; filtreNiveau = "tous";
       rendreBanque();
     } else if (action === "pitch-start") {
       basculerPitchChrono();

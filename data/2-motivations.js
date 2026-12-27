@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 2 : Motivations (13 questions)
+  BANQUE — catégorie 2 : Motivations (16 questions)
 */
 window.BANQUE = (window.BANQUE || []).concat([
 
@@ -8,6 +8,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Le choix de la DGFiP",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Pourquoi la DGFiP ?",
     duree: 90,
     enjeu: "Question d'ouverture quasi certaine. Le jury attend une raison personnelle reliée à ce que fait réellement la direction, pas un slogan sur les impôts.",
@@ -38,6 +39,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Le service de rattachement",
     statut: "probable",
+    importance: "importante",
     question: "Quel service de la DGFiP vous attire le plus : SIP, SIE, SGC ou SDIF ? Pourquoi ?",
     duree: 75,
     enjeu: "Le jury vérifie une motivation concrète et la connaissance des services de proximité, pas seulement le nom de la direction.",
@@ -67,6 +69,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Public ou privé",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Pourquoi la fonction publique plutôt que le privé ?",
     duree: 75,
     enjeu: "Le jury cherche une motivation stable. Critiquer le privé ou idéaliser le public sont deux mauvais signaux.",
@@ -96,6 +99,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Le niveau du concours",
     statut: "probable",
+    importance: "importante",
     question: "Pourquoi la catégorie C et pas le concours de contrôleur ?",
     duree: 75,
     enjeu: "Le jury teste la cohérence entre votre niveau, votre projet et le poste. La réponse doit être humble et positive, jamais défensive.",
@@ -125,6 +129,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Le métier réel",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Que fait concrètement un agent administratif aux Finances publiques ?",
     duree: 90,
     enjeu: "C'est la question qui distingue une candidature renseignée d'une candidature vague. Il faut décrire des tâches, pas des intentions.",
@@ -154,6 +159,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Le service public",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Qu'est-ce que le service public pour vous ?",
     duree: 75,
     enjeu: "Le jury évalue votre conception du service public : elle doit être concrète, pas une citation de manuel.",
@@ -183,6 +189,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "La mobilité",
     statut: "probable",
+    importance: "importante",
     question: "Êtes-vous prêt à être affecté loin de chez vous ?",
     duree: 75,
     enjeu: "Le jury vérifie que vous connaissez la règle d'affectation et que vous ne découvrez pas la contrainte au dernier moment.",
@@ -212,6 +219,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "La rémunération",
     statut: "probable",
+    importance: "importante",
     question: "La rémunération vous conviendra-t-elle ?",
     duree: 60,
     enjeu: "Question déstabilisante : le jury regarde si vous connaissez la grille et si vous placez l'argent au bon niveau dans votre motivation.",
@@ -241,6 +249,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "L'échec au concours",
     statut: "probable",
+    importance: "importante",
     question: "Et si vous n'êtes pas admis ?",
     duree: 60,
     enjeu: "Le jury teste votre résilience et la solidité de votre projet. Une réponse « je retente » sans plan est faible.",
@@ -270,6 +279,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "L'évolution",
     statut: "probable",
+    importance: "importante",
     question: "Où vous voyez-vous dans cinq ans ?",
     duree: 75,
     enjeu: "Le jury vérifie que vous avez un horizon, sans faire du poste un simple tremplin.",
@@ -299,6 +309,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "La réalité du poste",
     statut: "probable",
+    importance: "importante",
     question: "Le travail est répétitif et le public parfois difficile : pourquoi cela vous conviendrait-il ?",
     duree: 75,
     enjeu: "Le jury veut savoir si vous avez une vision réaliste du métier, sans le romanticiser ni le fuir.",
@@ -329,6 +340,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "Le contact avec les usagers",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce qui vous attire dans le contact avec les usagers ?",
     duree: 60,
     enjeu: "Le jury cherche un attrait authentique pour l'accueil, avec une conscience de ses difficultés.",
@@ -358,6 +370,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 2,
     theme: "L'expérience interne",
     statut: "probable",
+    importance: "importante",
     question: "Vous connaissez déjà la DGFiP de l'intérieur : qu'est-ce que cela change ?",
     duree: 75,
     reponse: [
@@ -366,6 +379,96 @@ window.BANQUE = (window.BANQUE || []).concat([
       "**Exemple concret :** la préparation d'une campagne déclarative m'a appris à prioriser les dossiers, à vérifier une pièce avant de la transmettre et à expliquer une règle simplement. Ce sont exactement les réflexes attendus d'un agent administratif."
     ],
     motsCles: ["interne", "DGFiP", "expérience", "procédures", "campagne"]
+  },
+
+  {
+    id: "m-statut-fonctionnaire",
+    cat: 2,
+    theme: "Contractuel et fonctionnaire",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous êtes déjà contractuel à la DGFiP : que vous apporterait le statut de fonctionnaire que vous n'avez pas aujourd'hui ?",
+    duree: 75,
+    enjeu: "Question presque certaine pour un contractuel : le jury vérifie la connaissance du statut et la motivation à devenir titulaire.",
+    reponse: [
+      "Le statut me donnerait d'abord **un cadre stable et des garanties** : nomination dans un grade, avancement, formation statutaire à l'ENFiP, et une carrière dans la durée. Aujourd'hui, mon contrat me permet de découvrir le service ; le concours me permettrait de m'y engager sur le long terme.",
+      "Il impose aussi des obligations que j'accepte pleinement : **neutralité, réserve, secret professionnel, probité, mobilité possible**. Être fonctionnaire, c'est servir l'institution et les usagers au-delà de son intérêt personnel.",
+      "Ce que je cherche n'est pas la tranquillité : c'est **pouvoir construire un parcours et être évalué sur mon travail**. Je veux garder le métier que j'ai découvert au SDIF et y progresser par la formation et, plus tard, le concours interne."
+    ],
+    attentes: [
+      "La connaissance des garanties et des obligations du statut.",
+      "Une motivation fondée sur l'engagement, pas sur la sécurité seule."
+    ],
+    eviter: [
+      "« Je veux être fonctionnaire pour la sécurité de l'emploi ».",
+      "Critiquer son statut actuel de contractuel."
+    ],
+    relances: [
+      "Que vous apporte votre contrat aujourd'hui ?",
+      "Que pensez-vous du statut de fonctionnaire en général ?"
+    ],
+    motsCles: ["contractuel", "fonctionnaire", "statut", "stabilité", "engagement"],
+    source: "Statut général des fonctionnaires ; parcours personnel"
+  },
+
+  {
+    id: "m-competences-apportees",
+    cat: 2,
+    theme: "Ce que j'apporte",
+    statut: "probable",
+    importance: "importante",
+    question: "Quelles compétences acquises au SDIF apporteriez-vous au service demain ?",
+    duree: 75,
+    enjeu: "Le jury attend des preuves concrètes de votre utilité immédiate, pas des qualités générales.",
+    reponse: [
+      "Je connais déjà le **fonctionnement d'un accueil de service public** : qualifier une demande reçue par courrier, courriel ou e-contact, vérifier les pièces, orienter vers le bon pôle et tracer la réponse. Je sais qu'une information mal orientée fait perdre du temps à l'usager et au service.",
+      "Je peux aussi apporter **une aisance avec les outils informatiques** et une capacité à accompagner les collègues qui sont moins à l'aise : à la DISI, j'ai aidé des agents dont le site était en panne ou dont le matériel ne fonctionnait plus.",
+      "Enfin, j'apporte une **pratique du secret professionnel et de la discrétion** au quotidien. Je sais que dans un service de proximité, le sérieux de l'accueil et la fiabilité des informations sont la première image de la DGFiP."
+    ],
+    attentes: [
+      "Deux ou trois compétences précises, rattachées à des tâches réelles.",
+      "La conscience de ce qui s'apprend encore."
+    ],
+    eviter: [
+      "« Je suis motivé et polyvalent » sans exemple.",
+      "Se présenter comme déjà spécialiste du service."
+    ],
+    relances: [
+      "Sur quel poste vous voyez-vous à votre arrivée ?",
+      "Qu'aimeriez-vous apprendre en priorité ?"
+    ],
+    motsCles: ["SDIF", "accueil", "orientation", "outils", "discrétion"],
+    source: "Parcours personnel ; missions du SDIF"
+  },
+
+  {
+    id: "m-echec-contractuel",
+    cat: 2,
+    theme: "Si je n'ai pas le concours",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous êtes contractuel : que se passe-t-il pour vous si vous n'êtes pas admis au concours ?",
+    duree: 60,
+    enjeu: "Le jury teste votre résilience et votre connaissance de la situation réelle d'un contractuel : un contrat n'est pas transformé en poste de titulaire sans concours.",
+    reponse: [
+      "Je serais déçu, mais je regarderais la situation avec lucidité : mon contrat a une échéance et il ne peut pas être transformé en poste de titulaire sans concours. Je ne peux pas maintenir mon emploi actuel comme si le concours était une formalité.",
+      "Je demanderais à ma hiérarchie ce qui a manqué et je préparerais la session suivante en travaillant les points faibles : connaissance de la DGFiP, structure des réponses, gestion du temps. Je continuerais aussi à chercher un emploi dans la fonction publique ou le secteur public dans l'intervalle.",
+      "Ce qui ne changerait pas, c'est **mon projet** : le métier d'agent administratif me convient et je veux réussir le concours. Un échec à un oral est un classement, pas un jugement sur ce que je vaux."
+    ],
+    attentes: [
+      "La connaissance de la précarité d'un contrat non transformé sans concours.",
+      "Un plan d'action réaliste et déterminé."
+    ],
+    eviter: [
+      "« Je garderai mon poste de toute façon ».",
+      "Répondre « tant pis » sans projet."
+    ],
+    relances: [
+      "Que feriez-vous la semaine suivante ?",
+      "Quel est votre plan B ?"
+    ],
+    motsCles: ["contractuel", "échec", "plan", "concours", "résilience"],
+    source: "Statut ; parcours personnel"
   }
 
 ]);

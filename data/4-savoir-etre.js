@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 4 : Savoir-être et déontologie (14 questions)
+  BANQUE — catégorie 4 : Savoir-être et déontologie (18 questions)
 */
 window.BANQUE = (window.BANQUE || []).concat([
 
@@ -8,6 +8,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Le secret professionnel",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Qu'est-ce que le secret professionnel ?",
     duree: 75,
     enjeu: "Question de déontologie fondamentale : la réponse doit être exacte, pas seulement morale.",
@@ -37,6 +38,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Le secret fiscal en pratique",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Un ami vous demande des informations sur un contribuable qu'il connaît. Que faites-vous ?",
     duree: 60,
     enjeu: "Mise en situation de déontologie : le jury attend un refus clair, immédiat et non négociable.",
@@ -66,6 +68,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Le devoir de réserve",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Qu'est-ce que le devoir de réserve ?",
     duree: 75,
     enjeu: "Notion souvent confondue avec la neutralité : le jury vérifie que vous savez la définir et l'appliquer.",
@@ -95,6 +98,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "La neutralité",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Comment rester neutre face à un usager ?",
     duree: 75,
     enjeu: "Le jury évalue votre capacité à traiter tout le monde de la même façon, y compris quand l'usager est sympathique ou désagréable.",
@@ -124,6 +128,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "La laïcité",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Qu'est-ce que la laïcité dans un service public ?",
     duree: 75,
     enjeu: "Sujet sensible : le jury attend une définition juridique et une attitude professionnelle, pas un débat.",
@@ -153,6 +158,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "La probité",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Qu'est-ce que la probité et pourquoi est-elle essentielle aux Finances publiques ?",
     duree: 75,
     enjeu: "Question de déontologie financière : le jury veut voir que vous comprenez les risques propres à une administration qui manipule de l'argent et des données.",
@@ -182,6 +188,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Le travail en équipe",
     statut: "probable",
+    importance: "importante",
     question: "Comment travaillez-vous en équipe ?",
     duree: 60,
     enjeu: "Le jury cherche une attitude concrète, pas une déclaration d'amour au collectif.",
@@ -211,6 +218,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "La relation hiérarchique",
     statut: "probable",
+    importance: "importante",
     question: "Quelle est votre relation à la hiérarchie ?",
     duree: 60,
     enjeu: "Le jury vérifie que vous savez obéir sans être passif, et alerter sans être insubordonné.",
@@ -240,6 +248,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "L'initiative",
     statut: "probable",
+    importance: "importante",
     question: "Savez-vous prendre des initiatives ?",
     duree: 60,
     enjeu: "Le jury veut une initiative cadrée, pas un goût du risque.",
@@ -269,6 +278,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "La gestion du stress",
     statut: "probable",
+    importance: "importante",
     question: "Comment gérez-vous le stress ?",
     duree: 60,
     enjeu: "Le jury teste votre lucidité : le stress est normal, la question est ce que vous en faites.",
@@ -298,6 +308,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Les priorités",
     statut: "probable",
+    importance: "importante",
     question: "Comment gérez-vous plusieurs tâches en même temps ?",
     duree: 60,
     enjeu: "Le jury cherche une méthode de priorisation, pas une aptitude au multitâche.",
@@ -327,6 +338,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Les qualités de l'accueil",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Quelles qualités faut-il pour accueillir du public ?",
     duree: 60,
     enjeu: "Question simple en apparence : le jury attend des qualités incarnées, pas une liste abstraite.",
@@ -356,6 +368,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "Le conflit",
     statut: "probable",
+    importance: "importante",
     question: "Comment réagissez-vous à un conflit avec un collègue ?",
     duree: 60,
     enjeu: "Le jury évalue votre maturité relationnelle et votre capacité à ne pas polluer le service.",
@@ -385,6 +398,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 4,
     theme: "L'erreur",
     statut: "probable",
+    importance: "importante",
     question: "Comment réagissez-vous quand vous vous trompez ?",
     duree: 60,
     enjeu: "Le jury teste votre rapport à l'erreur dans une administration où une saisie peut avoir des conséquences financières.",
@@ -407,6 +421,126 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["erreur", "signalement", "correction", "traçabilité", "professionnalisme"],
     source: "Question classique d'entretien d'admission, catégorie C"
+  },
+
+  {
+    id: "s-valeurs-dgfip",
+    cat: 4,
+    theme: "Les valeurs de la DGFiP",
+    statut: "probable",
+    importance: "redhibitoire",
+    question: "Quelles sont les valeurs de la DGFiP ?",
+    duree: 75,
+    enjeu: "Question de socle : le jury attend les valeurs du service public et la déontologie propre aux Finances publiques, reliées à votre comportement.",
+    reponse: [
+      "La DGFiP se réfère d'abord aux **valeurs du service public** : sens de l'intérêt général, égalité de traitement, neutralité, laïcité, continuité et probité. Elle ajoute des exigences propres à sa mission régalienne : **probité, secret professionnel, exemplarité en matière fiscale** et interdiction absolue de consulter les applications pour des motifs étrangers aux missions.",
+      "Ces valeurs se traduisent par des mots simples : **honnêteté**, c'est-à-dire dire la règle telle qu'elle est et ne pas se servir ; **loyauté**, c'est-à-dire servir l'institution, respecter sa hiérarchie et ses collègues, et signaler une anomalie ; **altruisme**, c'est-à-dire aider l'usager dans sa démarche sans rien attendre en retour et sans juger sa situation.",
+      "Pour moi, ces valeurs ne restent pas des affiches : elles se voient à l'accueil, dans la discrétion d'un dossier, dans le refus d'un cadeau ou d'un passe-droit, et dans l'égalité de traitement de tous les usagers."
+    ],
+    attentes: [
+      "Citer des valeurs exactes : probité, neutralité, laïcité, secret professionnel, égalité, continuité.",
+      "Les relier à des situations concrètes du service."
+    ],
+    eviter: [
+      "Réciter une liste sans lien avec le métier.",
+      "Confondre valeurs de la DGFiP et valeurs de la République seulement."
+    ],
+    relances: [
+      "Qu'est-ce que la probité au quotidien ?",
+      "Quelle valeur vous semble la plus difficile à tenir ?"
+    ],
+    motsCles: ["valeurs", "probité", "neutralité", "laïcité", "secret professionnel", "honnêteté", "loyauté", "altruisme"],
+    source: "Rejoindre les Finances publiques, Valeurs et engagements sociaux, 2026 ; guide de déontologie DGFiP"
+  },
+
+  {
+    id: "s-expliquer-technique",
+    cat: 4,
+    theme: "Expliquer un problème technique",
+    statut: "probable",
+    importance: "importante",
+    question: "Comment expliquez-vous un problème technique à un collègue qui n'est pas informaticien ?",
+    duree: 60,
+    enjeu: "Le jury teste votre pédagogie et votre capacité à traduire un sujet technique en langage clair, comme face à un usager.",
+    reponse: [
+      "Je commence par écouter ce que la personne constate, sans jargon : depuis quand, sur quel poste, ce qui a changé juste avant. Souvent, la personne a déjà une hypothèse ou a fait une manipulation qui explique la panne.",
+      "J'explique ensuite avec **des mots simples et une seule action à la fois** : « essayez de redémarrer », « vérifiez ce câble ». Je confirme chaque étape avant de passer à la suivante, et je ne dis pas « c'est un problème d'IP » sans traduire par « le poste ne trouve plus le réseau ».",
+      "Si la panne dépasse mon périmètre, je préviens l'équipe technique et je dis clairement à la personne **ce qui va se passer et sous quel délai**. La pire réponse est de laisser quelqu'un sans information face à une machine qui ne marche pas."
+    ],
+    attentes: [
+      "Une méthode : écouter, simplifier, faire une chose à la fois.",
+      "L'annonce d'un délai et d'une prise en charge."
+    ],
+    eviter: [
+      "Employer des termes techniques sans les expliquer.",
+      "Faire croire que le problème est résolu sans vérifier."
+    ],
+    relances: [
+      "Et si la personne s'énerve ?",
+      "Comment gardez-vous une trace de l'intervention ?"
+    ],
+    motsCles: ["pédagogie", "vulgarisation", "dépannage", "collègue", "information"],
+    source: "Parcours personnel ; assistance utilisateur"
+  },
+
+  {
+    id: "s-discretion-sg",
+    cat: 4,
+    theme: "La discrétion au secrétariat général",
+    statut: "probable",
+    importance: "importante",
+    question: "Pourquoi la discrétion est-elle importante au secrétariat général, où passent tous les courriers ?",
+    duree: 60,
+    enjeu: "Le jury vérifie que vous avez compris qu'un poste de courrier donne accès à des informations personnelles.",
+    reponse: [
+      "Parce qu'au secrétariat général passent **les courriers, les e-contacts et les réclamations de tous les usagers** : situations fiscales, adresses, état civil, difficultés sociales. J'ai accès à des informations que je n'ai aucun droit de commenter en dehors du service.",
+      "Concrètement : je ne consulte un dossier que pour le traiter, je ne laisse pas un courrier ouvert sur un bureau, je ne raconte pas ce que j'ai lu et je ne plaisante pas sur la situation d'une personne. Le secret s'applique aussi **entre collègues** qui n'ont pas besoin de l'information.",
+      "La discrétion protège l'usager et la crédibilité du service : **un usager doit pouvoir écrire aux Finances publiques sans craindre que sa situation soit connue**. Si un document sensible est mal orienté ou égaré, je le signale tout de suite à ma hiérarchie."
+    ],
+    attentes: [
+      "Le lien entre accès aux données et secret professionnel.",
+      "Des gestes concrets de protection des documents."
+    ],
+    eviter: [
+      "Réduire la discrétion à une question de politesse.",
+      "Dire que le courrier « n'est pas confidentiel »."
+    ],
+    relances: [
+      "Et si un collègue vous demande de feuilleter un dossier ?",
+      "Comment stockez-vous les courriers ?"
+    ],
+    motsCles: ["discrétion", "secret professionnel", "courrier", "données", "usager"],
+    source: "Code pénal, art. 226-13 ; Livre des procédures fiscales, art. L.103"
+  },
+
+  {
+    id: "s-methode",
+    cat: 4,
+    theme: "La méthode au quotidien",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous dites être méthodique : comment restez-vous méthodique quand plusieurs demandes arrivent en même temps ?",
+    duree: 60,
+    enjeu: "Le jury demande une preuve : il attend une organisation concrète, pas une affirmation.",
+    reponse: [
+      "Je découpe chaque demande en **une trace écrite et un délai** : qui demande, quoi, pour quand, à qui c'est transmis. Un courrier ou un e-contact est enregistré et orienté le jour même, et je marque ce qui reste à faire.",
+      "Je classe ensuite selon l'urgence réelle et l'échéance : une demande avec un délai légal ou une audience passe avant une simple question d'information. Si deux urgences arrivent ensemble, **je demande l'arbitrage de ma hiérarchie** au lieu de choisir au hasard.",
+      "Je vérifie à la fin de la journée ce qui a été traité et ce qui reste, pour ne rien perdre au passage. C'est une méthode que j'ai apprise en informatique, où il faut tester et tracer chaque intervention."
+    ],
+    attentes: [
+      "Des outils simples : trace, délai, priorité.",
+      "Le recours à la hiérarchie en cas d'arbitrage."
+    ],
+    eviter: [
+      "« Je fais tout en même temps » ou « je gère au feeling ».",
+      "Promettre un délai qu'on ne peut pas tenir."
+    ],
+    relances: [
+      "Quelle tâche laisseriez-vous de côté ?",
+      "Que faites-vous si votre chef vous demande de changer l'ordre ?"
+    ],
+    motsCles: ["méthode", "organisation", "priorité", "trace", "hiérarchie"],
+    source: "Parcours personnel ; savoir-être de l'agent C"
   }
 
 ]);

@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 6 : Questions pièges et classiques (12 questions)
+  BANQUE — catégorie 6 : Questions pièges et classiques (15 questions)
 */
 window.BANQUE = (window.BANQUE || []).concat([
 
@@ -8,6 +8,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "Le niveau de l'impôt",
     statut: "piege",
+    importance: "importante",
     question: "L'impôt est-il trop élevé en France ?",
     duree: 60,
     enjeu: "Question politique déguisée : le jury teste votre capacité à ne pas prendre position au nom de l'administration.",
@@ -37,6 +38,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "Les effectifs",
     statut: "piege",
+    importance: "importante",
     question: "Que pensez-vous des suppressions de postes à la DGFiP ?",
     duree: 60,
     enjeu: "Sujet syndical et politique : le jury vérifie que vous savez en parler sans militantisme et sans nier la réalité.",
@@ -66,6 +68,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "Le niveau de diplôme",
     statut: "piege",
+    importance: "importante",
     question: "Vous êtes trop diplômé pour un poste de catégorie C, non ?",
     duree: 60,
     enjeu: "Le jury teste votre cohérence : la réponse doit expliquer le choix sans le justifier par l'échec.",
@@ -95,6 +98,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "L'ennui",
     statut: "piege",
+    importance: "importante",
     question: "Vous allez vous ennuyer dans un poste de catégorie C, non ?",
     duree: 60,
     enjeu: "Le jury vérifie votre représentation du travail réel et votre capacité à trouver de l'intérêt dans des tâches répétitives.",
@@ -124,6 +128,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "La sécurité de l'emploi",
     statut: "piege",
+    importance: "importante",
     question: "Le statut de fonctionnaire, c'est surtout la sécurité de l'emploi, non ?",
     duree: 60,
     enjeu: "Le jury cherche à savoir si vous venez pour le statut ou pour le métier.",
@@ -153,6 +158,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "Le droit de grève",
     statut: "piege",
+    importance: "importante",
     question: "Que pensez-vous du droit de grève dans les services publics ?",
     duree: 60,
     enjeu: "Question politique : le jury attend une position juridique et professionnelle, pas une opinion partisane.",
@@ -182,6 +188,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "La fraude",
     statut: "piege",
+    importance: "importante",
     question: "Avez-vous déjà fraudé le fisc ?",
     duree: 45,
     enjeu: "Question déstabilisante : le jury teste votre sincérité et votre rapport à la règle.",
@@ -211,6 +218,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "Le défaut",
     statut: "piege",
+    importance: "importante",
     question: "Quel est votre pire défaut ?",
     duree: 60,
     enjeu: "Le jury attend un défaut réel, analysé, avec une correction en cours. Pas un faux défaut.",
@@ -240,6 +248,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "La critique",
     statut: "piege",
+    importance: "importante",
     question: "Comment réagissez-vous à la critique ?",
     duree: 60,
     enjeu: "Le jury teste votre ego : un agent qui se braque ne peut pas travailler en équipe ni accueillir un retour d'usager.",
@@ -269,6 +278,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "La pression du résultat",
     statut: "piege",
+    importance: "importante",
     question: "Que faites-vous si votre chef vous demande de « faire du chiffre » au détriment de l'équité ?",
     duree: 60,
     enjeu: "Question éthique : le jury vérifie que vous distinguez performance légitime et pression abusive.",
@@ -298,6 +308,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "La lenteur administrative",
     statut: "piege",
+    importance: "importante",
     question: "L'administration est lente et paperassière, non ?",
     duree: 60,
     enjeu: "Question qui invite à critiquer son futur employeur : le jury attend une réponse nuancée et professionnelle.",
@@ -327,6 +338,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 6,
     theme: "Le choix du candidat",
     statut: "piege",
+    importance: "redhibitoire",
     question: "Pourquoi vous plutôt qu'un autre candidat ?",
     duree: 60,
     enjeu: "Question de clôture : le jury attend une réponse confiante et concrète, sans comparaison arrogante.",
@@ -349,6 +361,96 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["candidat", "atouts", "preuves", "fiabilité", "projection"],
     source: "Question de clôture fréquente, entretien catégorie C"
+  },
+
+  {
+    id: "q-contractuel-concours",
+    cat: 6,
+    theme: "Contractuel et concours",
+    statut: "piege",
+    importance: "importante",
+    question: "Vous êtes contractuel : vous n'avez pas vraiment besoin du concours pour rester, non ?",
+    duree: 60,
+    enjeu: "Question piège sur votre situation : le jury teste votre connaissance du statut et votre honnêteté.",
+    reponse: [
+      "Non, et je le sais : un contrat reste un contrat. Il a une durée et un terme, et il ne donne pas accès au grade de fonctionnaire. **Seul le concours permet d'être nommé titulaire** et de construire une carrière dans la DGFiP.",
+      "Mon contrat actuel me permet de découvrir le service et d'y être utile dès maintenant. Je le vis comme une chance et une responsabilité : je dois montrer par mon travail que je mérite d'y rester par la voie normale du concours.",
+      "Il peut arriver qu'un contractuel soit renouvelé ou recruté à nouveau, mais **ce n'est ni automatique ni un droit**. Je prépare donc le concours sérieusement, sans compter sur une autre voie."
+    ],
+    attentes: [
+      "Connaître la différence entre contrat et statut.",
+      "Ne pas laisser croire que le poste est acquis."
+    ],
+    eviter: [
+      "« Oui, on va me garder de toute façon ».",
+      "Donner l'impression de profiter d'une situation acquise."
+    ],
+    relances: [
+      "Que se passe-t-il si votre contrat n'est pas renouvelé ?",
+      "Pourquoi ne pas avoir passé le concours plus tôt ?"
+    ],
+    motsCles: ["contractuel", "concours", "titulaire", "statut", "mérite"],
+    source: "Statut général des fonctionnaires ; parcours personnel"
+  },
+
+  {
+    id: "q-informatique-ennui",
+    cat: 6,
+    theme: "L'informatique et l'ennui",
+    statut: "piege",
+    importance: "importante",
+    question: "Vous venez de l'informatique : vous n'allez pas vous ennuyer dans un poste administratif ?",
+    duree: 60,
+    enjeu: "Question piège sur la cohérence de votre reconversion : le jury veut être rassuré sur votre motivation à durer.",
+    reponse: [
+      "Non, parce que ce que je cherche n'est pas la nouveauté technique permanente mais **un métier avec du sens et du contact**. Au SDIF, chaque courrier est une situation différente et demande de comprendre, de vérifier et d'orienter ; je ne m'y ennuie pas.",
+      "Mes compétences informatiques restent un atout, pas un regret : les services publics sont de plus en plus numériques, et un agent qui comprend les outils peut aider un usager à faire sa démarche en ligne ou aider un collègue en cas de difficulté.",
+      "Si je m'ennuyais, ce serait plutôt un signe que je n'ai pas pris assez d'initiatives. **Je cherche des responsabilités et une équipe**, et le concours me permettrait d'en prendre davantage sur la durée."
+    ],
+    attentes: [
+      "Une motivation tournée vers le service et le contact.",
+      "L'informatique présentée comme un atout transférable."
+    ],
+    eviter: [
+      "« L'informatique me manque déjà ».",
+      "Répondre sèchement ou paraître vexé."
+    ],
+    relances: [
+      "Qu'est-ce qui vous plaît le plus dans les tâches administratives ?",
+      "Comment utilisez-vous l'informatique dans votre poste actuel ?"
+    ],
+    motsCles: ["informatique", "ennui", "contact", "sens", "transversalité"],
+    source: "Question classique d'entretien d'admission ; parcours personnel"
+  },
+
+  {
+    id: "q-methodique-exemple",
+    cat: 6,
+    theme: "La preuve par l'exemple",
+    statut: "piege",
+    importance: "importante",
+    question: "Vous dites être méthodique : donnez-moi un exemple précis.",
+    duree: 75,
+    enjeu: "Le jury piège ceux qui se vantent d'une qualité sans la prouver : il attend une scène vécue, pas une définition.",
+    reponse: [
+      "À la DISI Nord, je devais vérifier les prises réseau d'un site avant le déploiement de la ToIP. Je suivais toujours le même ordre : **lire le plan du site, tester chaque prise avec l'appareil de mesure, noter le résultat et étiqueter ce qui restait à reprendre**.",
+      "Quand une prise était hors service, je la signalais à l'entreprise avec le numéro exact et je la contrôlais de nouveau après réparation. C'est cette régularité qui a permis de livrer le site sans mauvaise surprise et de garder une trace claire.",
+      "Aujourd'hui, j'applique la même méthode au secrétariat général : chaque demande est enregistrée, orientée et suivie. **La méthode, c'est ce qui me permet de ne rien oublier quand plusieurs choses arrivent en même temps.**"
+    ],
+    attentes: [
+      "Un exemple vécu, avec un ordre d'actions vérifiable.",
+      "Un résultat ou une trace concrète."
+    ],
+    eviter: [
+      "Définir la méthode dans l'abstrait.",
+      "Choisir un exemple qui ne vous appartient pas."
+    ],
+    relances: [
+      "Quel a été le résultat ?",
+      "Que feriez-vous différemment aujourd'hui ?"
+    ],
+    motsCles: ["exemple", "méthode", "vérification", "réseau", "preuve"],
+    source: "Parcours personnel ; entretien d'admission"
   }
 
 ]);

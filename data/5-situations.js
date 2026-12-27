@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 5 : Mises en situation professionnelle (21 questions)
+  BANQUE — catégorie 5 : Mises en situation professionnelle (25 questions)
   Méthode commune : accueillir, qualifier, agir dans son périmètre, alerter, tracer.
 */
 window.BANQUE = (window.BANQUE || []).concat([
@@ -9,6 +9,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "L'usager en colère",
     statut: "officiel",
+    importance: "importante",
     question: "Un usager arrive furieux au guichet et parle très fort. Que faites-vous ?",
     duree: 60,
     enjeu: "Mise en situation classique : le jury observe votre capacité à ne pas répondre à l'agressivité et à rester dans le cadre.",
@@ -38,6 +39,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "L'usager sans rendez-vous",
     statut: "probable",
+    importance: "importante",
     question: "Un usager se présente sans rendez-vous et insiste pour être reçu immédiatement. Que faites-vous ?",
     duree: 60,
     enjeu: "Le jury vérifie que vous appliquez une règle d'organisation sans devenir rigide ni céder au rapport de force.",
@@ -67,6 +69,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "La barrière de la langue",
     statut: "probable",
+    importance: "importante",
     question: "Un usager ne parle pas bien français et vous ne comprenez pas sa demande. Que faites-vous ?",
     duree: 60,
     enjeu: "Le jury évalue votre capacité d'adaptation et votre refus de laisser une personne sans réponse.",
@@ -96,6 +99,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le public âgé et le numérique",
     statut: "probable",
+    importance: "importante",
     question: "Une personne âgée ne parvient pas à faire sa déclaration en ligne. Que faites-vous ?",
     duree: 60,
     enjeu: "Situation très fréquente au SIP : le jury attend une aide concrète, dans le respect de l'autonomie et de la confidentialité.",
@@ -125,6 +129,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "L'usager en situation de handicap",
     statut: "probable",
+    importance: "importante",
     question: "Une personne en situation de handicap se présente à l'accueil. Comment adaptez-vous votre accueil ?",
     duree: 60,
     enjeu: "Le jury vérifie votre connaissance de l'obligation d'accessibilité et votre capacité à adapter sans stigmatiser.",
@@ -154,6 +159,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le cadeau de l'usager",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Un usager satisfait vous laisse une enveloppe ou un cadeau. Que faites-vous ?",
     duree: 45,
     enjeu: "Mise en situation de probité : la réponse doit être un refus clair, courtois et sans négociation.",
@@ -183,6 +189,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le dossier d'un proche",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Votre cousin vous demande de traiter son dossier fiscal. Que faites-vous ?",
     duree: 60,
     enjeu: "Conflit d'intérêts : le jury attend un retrait, pas seulement une promesse d'impartialité.",
@@ -212,6 +219,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le collègue curieux",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Vous voyez un collègue consulter le dossier d'une célébrité ou d'un voisin, sans motif professionnel. Que faites-vous ?",
     duree: 60,
     enjeu: "Le jury teste votre capacité à réagir à une atteinte au secret, sans complaisance ni escalade inutile.",
@@ -241,6 +249,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le collègue qui ne fait pas sa part",
     statut: "probable",
+    importance: "importante",
     question: "Un collègue ne fait pas sa part du travail et l'équipe en souffre. Que faites-vous ?",
     duree: 60,
     enjeu: "Le jury évalue votre capacité à traiter un problème collectif sans juger les personnes.",
@@ -270,6 +279,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le collègue en retard",
     statut: "probable",
+    importance: "importante",
     question: "Un collègue arrive systématiquement en retard, ce qui désorganise l'accueil. Que faites-vous ?",
     duree: 45,
     enjeu: "Situation de vie de service : le jury regarde si vous savez distinguer la solidarité de la complaisance.",
@@ -299,6 +309,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "L'erreur de saisie",
     statut: "officiel",
+    importance: "importante",
     question: "Vous découvrez que vous avez saisi une mauvaise adresse ou un mauvais montant dans un dossier. Que faites-vous ?",
     duree: 60,
     enjeu: "Situation typique du métier : le jury veut voir un réflexe de signalement et de correction, pas une tentative de dissimulation.",
@@ -328,6 +339,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le double paiement",
     statut: "probable",
+    importance: "importante",
     question: "Un usager vous signale qu'il a payé deux fois la même somme. Que faites-vous ?",
     duree: 60,
     enjeu: "Situation financière concrète : le jury vérifie votre rigueur et votre capacité à ne pas promettre un remboursement que vous ne pouvez pas décider.",
@@ -357,6 +369,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le délai impossible",
     statut: "probable",
+    importance: "importante",
     question: "Votre responsable vous confie un dossier à rendre le jour même, alors que vous avez déjà une file d'attente. Que faites-vous ?",
     duree: 60,
     enjeu: "Le jury teste votre capacité à arbitrer et à alerter sans dramatiser.",
@@ -386,6 +399,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "L'ordre contestable",
     statut: "probable",
+    importance: "importante",
     question: "Votre responsable vous demande de traiter en priorité le dossier d'un ami à lui. Que faites-vous ?",
     duree: 60,
     enjeu: "Mise en situation de déontologie : elle teste votre capacité à refuser un favoritisme sans insubordination.",
@@ -415,6 +429,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le journaliste",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Un journaliste vous appelle pour obtenir des informations sur un dossier fiscal. Que faites-vous ?",
     duree: 45,
     enjeu: "Le jury vérifie votre réflexe : ni fuite, ni agressivité, ni improvisation.",
@@ -444,6 +459,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "L'usager menaçant",
     statut: "probable",
+    importance: "importante",
     question: "Un usager vous menace physiquement. Que faites-vous ?",
     duree: 45,
     enjeu: "Situation de sécurité : le jury attend des réflexes simples et hiérarchisés, pas un discours.",
@@ -473,6 +489,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "La perte de données",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Vous perdez une clé USB contenant des données d'usagers. Que faites-vous ?",
     duree: 60,
     enjeu: "Mise en situation RGPD : le jury attend un signalement rapide et des mesures de protection.",
@@ -502,6 +519,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le pic d'activité",
     statut: "probable",
+    importance: "importante",
     question: "Nous sommes en pleine campagne déclarative et la file d'attente s'allonge. Comment gérez-vous ?",
     duree: 60,
     enjeu: "Situation récurrente aux Finances publiques : le jury cherche une organisation concrète et le respect de l'usager.",
@@ -531,6 +549,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Les propos discriminatoires",
     statut: "probable",
+    importance: "importante",
     question: "Un usager tient des propos racistes ou discriminatoires envers un autre usager. Que faites-vous ?",
     duree: 60,
     enjeu: "Situation sensible : le jury attend une réaction ferme, protectrice et non conflictuelle.",
@@ -560,6 +579,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "Le harcèlement",
     statut: "probable",
+    importance: "importante",
     question: "Vous êtes témoin de propos ou de comportements harcelants d'un collègue envers un autre. Que faites-vous ?",
     duree: 60,
     enjeu: "Le jury évalue votre courage professionnel et votre connaissance des circuits de signalement.",
@@ -589,6 +609,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 5,
     theme: "La demande de conseil fiscal",
     statut: "probable",
+    importance: "importante",
     question: "Un usager vous demande un conseil fiscal personnalisé. Que faites-vous ?",
     duree: 60,
     enjeu: "Mise en situation de déontologie : il faut distinguer l'information due à l'usager du conseil personnalisé qui engage l'administration.",
@@ -611,6 +632,126 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["conseil fiscal", "information", "neutralité", "responsabilité", "orientation"],
     source: "Guide ENFiP 2026 ; déontologie ; missions d'accueil DGFiP"
+  },
+
+  {
+    id: "x-prise-non-conforme",
+    cat: 5,
+    theme: "La prise réseau non conforme",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous vérifiez une prise réseau installée par une entreprise et elle n'est pas conforme : que faites-vous ?",
+    duree: 75,
+    enjeu: "Le jury teste votre rigueur de contrôle et votre capacité à faire respecter un cahier des charges sans conflit.",
+    reponse: [
+      "Je **décris précisément la non-conformité** : prise mal fixée, câblage non conforme, étiquette manquante ou test qui échoue. Je la consigne dans mon compte rendu avec le numéro de la prise et le site concerné, sans laisser l'entreprise repartir sur une validation orale.",
+      "Je préviens **l'entreprise et mon responsable** : l'entreprise reprend son intervention dans le cadre prévu, et je note le délai. Si les travaux gênent les agents du site, je leur signale le passage ou je prévois une autre prise en attendant.",
+      "Je ne valide pas la recette tant que le défaut n'est pas corrigé et je **contrôle à nouveau après le passage de l'entreprise**. En cas de désaccord ou de retard répété, je transmets à mon responsable, qui prend la décision."
+    ],
+    attentes: [
+      "Décrire le défaut, le tracer et prévenir avant de valider.",
+      "Ne pas se substituer à la hiérarchie sur les suites à donner."
+    ],
+    eviter: [
+      "Fermer les yeux pour ne pas bloquer le chantier.",
+      "Régler le problème seul sans prévenir."
+    ],
+    relances: [
+      "L'entreprise conteste votre diagnostic : que faites-vous ?",
+      "Quel est le risque pour les agents du site ?"
+    ],
+    motsCles: ["contrôle", "entreprise", "réseau", "compte rendu", "recette"],
+    source: "Chantiers réseau et ToIP ; entretien d'admission"
+  },
+
+  {
+    id: "x-collegue-panne",
+    cat: 5,
+    theme: "Le collègue en panne",
+    statut: "probable",
+    importance: "importante",
+    question: "Un collègue vous appelle : son site est en panne et il s'énerve. Que faites-vous ?",
+    duree: 75,
+    enjeu: "Mise en situation proche de votre expérience : le jury regarde si vous gardez votre calme et si vous agissez avec méthode.",
+    reponse: [
+      "Je le laisse exposer le problème sans le couper, puis je **reformule** pour vérifier ce qui ne fonctionne pas : tout le site ou un seul poste, depuis quand, y a-t-il eu une coupure ou un chantier. Cela permet déjà de savoir si c'est local ou plus large.",
+      "Je le rassure sur la prise en charge et je lui donne un premier délai : je lui dis ce que je vérifie et quand je le rappelle. S'il est en colère, **le calme et une information claire** valent mieux que des excuses ou des promesses.",
+      "Je fais le premier diagnostic que je peux faire à distance, puis j'appelle l'équipe ou l'entreprise compétente et je **trace l'incident**. Je le tiens informé jusqu'à la résolution ou jusqu'à la prise en charge par un autre service."
+    ],
+    attentes: [
+      "Écouter et reformuler avant d'agir.",
+      "Donner un délai et tenir informé, tracer l'incident."
+    ],
+    eviter: [
+      "Répondre « ça va revenir » sans vérifier.",
+      "Se laisser entraîner dans le conflit."
+    ],
+    relances: [
+      "Et si la panne dure plusieurs jours ?",
+      "Que dites-vous à sa hiérarchie ?"
+    ],
+    motsCles: ["panne", "calme", "diagnostic", "délai", "tracer"],
+    source: "Parcours personnel ; assistance aux utilisateurs"
+  },
+
+  {
+    id: "x-degrevement-refus",
+    cat: 5,
+    theme: "Le dégrèvement refusé",
+    statut: "probable",
+    importance: "importante",
+    question: "Un bailleur social demande un dégrèvement que vous n'êtes pas habilité à accorder : que faites-vous ?",
+    duree: 60,
+    enjeu: "Mise en situation sur votre poste : le jury vérifie que vous distinguez l'instruction d'une demande et la décision.",
+    reponse: [
+      "Je ne promets rien et je ne refuse pas moi-même : **je ne suis pas habilité à décider** d'un dégrèvement. J'accueille la demande, je vérifie qu'elle est écrite et accompagnée des pièces justificatives prévues, puis je l'enregistre et je l'oriente vers le service compétent.",
+      "Je vérifie si la demande peut être **complétée** avant transmission et je dis au bailleur ce qui manque, sans le laisser espérer une réponse favorable. S'il demande un délai ou conteste, je lui indique l'échéance ou l'interlocuteur qui le renseignera.",
+      "Je **trace l'orientation** dans le dossier et je transmets à mon responsable si le courrier est ambigu ou si l'interlocuteur est insistant. La règle est simple : l'agent qui reçoit n'est pas forcément celui qui décide."
+    ],
+    attentes: [
+      "Distinguer accueil, instruction et décision.",
+      "Orienter et tracer, sans promettre de résultat."
+    ],
+    eviter: [
+      "« Je vais faire le nécessaire » ou laisser croire à une acceptation.",
+      "Refuser lui-même sans orienter."
+    ],
+    relances: [
+      "Qu'est-ce qu'un dégrèvement ?",
+      "Que faites-vous si le bailleur revient mécontent ?"
+    ],
+    motsCles: ["dégrèvement", "bailleur social", "habilité", "orienter", "tracer"],
+    source: "Missions SDIF ; déontologie"
+  },
+
+  {
+    id: "x-courrier-sans-service",
+    cat: 5,
+    theme: "Le courrier mal orienté",
+    statut: "probable",
+    importance: "importante",
+    question: "Un courrier arrive au secrétariat général sans service identifié : que faites-vous ?",
+    duree: 60,
+    enjeu: "Question directement liée à vos tâches : le jury attend une méthode de qualification et de consultation.",
+    reponse: [
+      "Je lis le courrier en entier pour identifier **l'objet et la situation** : impôt sur le revenu, taxe foncière, valeur locative, cadastre, dégrèvement, réclamation. Je note aussi les pièces jointes et l'adresse de la parcelle ou du bien, qui aide à savoir de quel service il relève.",
+      "Si l'orientation est évidente, je l'enregistre et je le transmets au pôle compétent. Si elle est incertaine, **je demande l'avis d'un collègue ou de mon responsable** avant de transmettre, plutôt que de faire tourner le courrier dans le service.",
+      "Enfin, je **trace l'affectation** et, si le courrier est incomplet, je le signale au pôle destinataire pour qu'une demande de pièces soit faite à l'usager. L'objectif est qu'aucun courrier ne reste sans réponse."
+    ],
+    attentes: [
+      "Lire l'objet et les pièces avant d'orienter.",
+      "Consulter en cas de doute et tracer l'affectation."
+    ],
+    eviter: [
+      "Transmettre au hasard au premier service connu.",
+      "Laisser dormir le courrier en attendant d'être sûr."
+    ],
+    relances: [
+      "Quels services peut concerner un courrier au SDIF ?",
+      "Et si le courrier est incomplet ?"
+    ],
+    motsCles: ["courrier", "qualification", "orientation", "traçabilité", "doute"],
+    source: "Poste au secrétariat général du SDIF"
   }
 
 ]);

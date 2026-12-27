@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 3 : Connaissance de la DGFiP et de la DGDDI (21 questions)
+  BANQUE — catégorie 3 : Connaissance de la DGFiP et de la DGDDI (25 questions)
   Faits vérifiés sur les pages officielles DGFiP / economie.gouv.fr (2025-2026).
 */
 window.BANQUE = (window.BANQUE || []).concat([
@@ -9,6 +9,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Les missions",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Quelles sont les missions de la DGFiP ?",
     duree: 90,
     enjeu: "Question de base : le jury attend deux domaines distincts, la fiscalité et la gestion publique, avec des exemples.",
@@ -38,6 +39,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Les enjeux actuels",
     statut: "probable",
+    importance: "importante",
     question: "Quels sont les principaux enjeux de la DGFiP aujourd'hui ?",
     duree: 90,
     enjeu: "Question de synthèse : le jury attend des enjeux reliés aux missions, pas un catalogue de sigles.",
@@ -68,6 +70,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "L'organisation",
     statut: "probable",
+    importance: "importante",
     question: "Comment la DGFiP est-elle organisée ?",
     duree: 90,
     enjeu: "Le jury ne demande pas l'organigramme complet, mais une logique à trois niveaux : central, national, territorial.",
@@ -98,6 +101,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le SIP",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce qu'un service des impôts des particuliers et qu'y fait-on ?",
     duree: 75,
     enjeu: "C'est le service où débutent de nombreux agents : le jury attend des exemples concrets de tâches.",
@@ -128,6 +132,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le SIE",
     statut: "probable",
+    importance: "importante",
     question: "À quoi sert un service des impôts des entreprises ?",
     duree: 75,
     enjeu: "Le jury vérifie que vous distinguez fiscalité des particuliers et fiscalité des entreprises.",
@@ -157,6 +162,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le SGC",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce qu'un service de gestion comptable ?",
     duree: 75,
     enjeu: "Question qui permet de vérifier que vous connaissez la mission de gestion publique, pas seulement la fiscalité.",
@@ -186,6 +192,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "La trésorerie",
     statut: "probable",
+    importance: "secondaire",
     question: "Quel est le rôle d'une trésorerie ?",
     duree: 60,
     enjeu: "Le jury vérifie votre connaissance du réseau de proximité et des opérations de caisse.",
@@ -215,6 +222,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le nouveau réseau de proximité",
     statut: "officiel",
+    importance: "secondaire",
     question: "Qu'est-ce que le nouveau réseau de proximité ?",
     duree: 75,
     enjeu: "Sujet d'actualité structurant : le jury attend au moins l'objectif de la réforme et son achèvement.",
@@ -244,6 +252,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le contrôle fiscal",
     statut: "probable",
+    importance: "importante",
     question: "Comment fonctionne le contrôle fiscal ?",
     duree: 90,
     enjeu: "Le jury vérifie que vous comprenez la logique de contrôle et les garanties du contribuable, sans confusion avec le recouvrement.",
@@ -273,6 +282,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le recouvrement",
     statut: "probable",
+    importance: "importante",
     question: "Comment la DGFiP recouvre-t-elle les impôts impayés ?",
     duree: 75,
     enjeu: "Le jury attend une progression logique : amiable, puis forcé, avec des garanties pour l'usager.",
@@ -302,6 +312,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Les collectivités locales",
     statut: "probable",
+    importance: "secondaire",
     question: "Quel est le rôle de la DGFiP auprès des collectivités locales ?",
     duree: 75,
     enjeu: "La gestion publique locale est une mission méconnue : la citer montre une connaissance solide de la direction.",
@@ -331,6 +342,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Cadastre et publicité foncière",
     statut: "probable",
+    importance: "importante",
     question: "À quoi servent le cadastre et la publicité foncière ?",
     duree: 75,
     enjeu: "Sujet technique mais très DGFiP : il permet de montrer que vous savez ce qui fonde l'impôt local.",
@@ -361,6 +373,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "La dépense de l'État",
     statut: "probable",
+    importance: "secondaire",
     question: "La DGFiP paie-t-elle les dépenses de l'État ?",
     duree: 75,
     enjeu: "Question qui teste la compréhension de la fonction comptable de l'État, souvent ignorée des candidats.",
@@ -390,6 +403,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Les retraites de l'État",
     statut: "probable",
+    importance: "secondaire",
     question: "Pourquoi la DGFiP gère-t-elle les retraites de l'État ?",
     duree: 60,
     enjeu: "Détail typique de la DGFiP : le citer prouve une connaissance qui dépasse les seuls impôts.",
@@ -419,6 +433,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le Domaine",
     statut: "probable",
+    importance: "secondaire",
     question: "Quelles sont les missions domaniales de la DGFiP ?",
     duree: 60,
     enjeu: "Question de culture DGFiP : peu de candidats la préparent, elle distingue.",
@@ -448,6 +463,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "La DGDDI",
     statut: "probable",
+    importance: "importante",
     question: "Quelles sont les missions de la DGDDI ?",
     duree: 75,
     enjeu: "Le concours C est commun : le jury peut être douanier et attend au moins une connaissance générale de la Douane.",
@@ -477,6 +493,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le métier de douanier",
     statut: "probable",
+    importance: "secondaire",
     question: "Que fait un agent de constatation des douanes ?",
     duree: 75,
     enjeu: "Si le jury est douanier, cette question peut arriver : il faut connaître les deux branches et les tâches de terrain.",
@@ -506,6 +523,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "La fiscalité douanière",
     statut: "probable",
+    importance: "secondaire",
     question: "Quelles taxes la Douane perçoit-elle ?",
     duree: 60,
     enjeu: "Question de vérification factuelle : elle permet de distinguer fiscalité intérieure et fiscalité de frontière.",
@@ -535,6 +553,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Le concours commun",
     statut: "officiel",
+    importance: "importante",
     question: "Pourquoi le concours de catégorie C est-il commun à la DGFiP et à la Douane ?",
     duree: 60,
     enjeu: "Le candidat doit savoir à quel concours il s'inscrit : c'est un point de crédibilité immédiat.",
@@ -564,6 +583,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "DGFiP / DGDDI",
     statut: "probable",
+    importance: "importante",
     question: "Quelle est la différence entre la DGFiP et la Douane ?",
     duree: 75,
     enjeu: "Question de synthèse : elle montre si vous avez compris la logique des deux directions du concours commun.",
@@ -593,6 +613,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 3,
     theme: "Les enjeux de la Douane",
     statut: "probable",
+    importance: "secondaire",
     question: "Quels sont les principaux enjeux de la Douane aujourd'hui ?",
     duree: 75,
     enjeu: "Le concours est commun : si le jury est douanier, il attend une connaissance des enjeux de la DGDDI et pas seulement de la DGFiP.",
@@ -615,6 +636,126 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["Douane", "trafics", "sûreté", "transition écologique", "coopération"],
     source: "Site officiel de la Douane ; guide ENFiP 2026 ; actualité 2026"
+  },
+
+  {
+    id: "d-disi",
+    cat: 3,
+    theme: "La DISI",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce que la DISI Nord et que fait-elle ?",
+    duree: 60,
+    enjeu: "Le jury vérifie que vous connaissez la structure où vous avez fait votre alternance et que vous ne citez pas un sigle vide.",
+    reponse: [
+      "La DISI est une **direction interrégionale des services informatiques**, l'une des sept DISI rattachées au service des systèmes d'information de la DGFiP. Elle exerce des fonctions support et des missions de pilotage pour les sites de son périmètre.",
+      "À la DISI Nord, je travaillais au sein du **SIL**, le service chargé des infrastructures locales : réseau local, prises et câblage, postes de travail, supervision des liens entre les sites. Les équipes assurent aussi l'assistance de proximité aux agents des directions.",
+      "J'ai participé au déploiement du **réseau RIE V2 et de la ToIP** sur des sites du Nord et du Pas-de-Calais : vérification des prises réalisées par les entreprises, remplacement d'équipements obsolètes et accompagnement des collègues dont le site était en panne."
+    ],
+    attentes: [
+      "La taille interrégionale et le rattachement au SSI.",
+      "Un exemple de mission concrète et du rôle de votre service."
+    ],
+    eviter: [
+      "Confondre la DISI avec une direction locale des finances publiques.",
+      "Ne pas savoir expliquer le sigle."
+    ],
+    relances: [
+      "Qu'est-ce que le SIL ?",
+      "À quoi sert le RIE V2 ?"
+    ],
+    motsCles: ["DISI", "SSI", "SIL", "infrastructures", "numérique"],
+    source: "Schéma directeur du numérique DGFiP 2026 ; guide des missions"
+  },
+
+  {
+    id: "d-sil",
+    cat: 3,
+    theme: "Le SIL",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce que le service SIL, où vous avez été affecté ?",
+    duree: 60,
+    enjeu: "Le jury peut demander de préciser un sigle peu connu : il attend une réponse simple et honnête.",
+    reponse: [
+      "Le SIL est le **service support aux infrastructures locales** d'une DISI. Il assure l'assistance de terrain sur les sites de son ressort : réseaux locaux, prises et câblage, équipements réseau, postes de travail et serveurs locaux.",
+      "Ses agents réalisent les audits réseau, les recettes de câblage, les chantiers préalables au passage à la téléphonie sur IP et la résolution des incidents. Ils rédigent des comptes rendus d'intervention pour les directions locales.",
+      "Personnellement, j'y ai fait des **vérifications de prises réseau installées par des entreprises**, le suivi de remplacements d'équipements obsolètes et l'accompagnement d'agents dont le site était en panne."
+    ],
+    attentes: [
+      "Une définition du rôle du service, pas seulement le sigle.",
+      "Le lien avec les tâches que vous avez exercées."
+    ],
+    eviter: [
+      "Inventer une signification du sigle.",
+      "Répondre « c'était le service informatique » sans plus."
+    ],
+    relances: [
+      "Quel était votre rôle exact ?",
+      "Comment travailliez-vous avec les entreprises ?"
+    ],
+    motsCles: ["SIL", "DISI", "infrastructure", "réseau", "assistance"],
+    source: "Fiches de poste DGFiP (SIL) ; parcours personnel"
+  },
+
+  {
+    id: "d-sdif-organisation",
+    cat: 3,
+    theme: "L'organisation du SDIF",
+    statut: "probable",
+    importance: "importante",
+    question: "Comment un SDIF est-il organisé ?",
+    duree: 75,
+    enjeu: "Vous travaillez au SDIF : le jury attend une description simple de son organisation et de ses missions.",
+    reponse: [
+      "Le SDIF est un **service départemental des impôts fonciers**, rattaché à la direction départementale des Finances publiques. Il exerce trois grandes missions : la mission foncière, la mission fiscale et la mission topographique, autrement dit le cadastre.",
+      "Le service traite les **déclarations foncières et les taxes d'urbanisme**, détermine la valeur locative des locaux d'habitation, professionnels et non bâtis, et met à jour le plan cadastral. Il peut s'organiser par pôles d'activité : accueil et secrétariat général, fiscalité, évaluation, topographie.",
+      "Au secrétariat général, je vois arriver les **sollicitations des usagers** par courrier, courriel ou e-contact : je les qualifie et je les oriente vers le pôle compétent. Cette position centrale m'a permis de comprendre l'ensemble des missions du service."
+    ],
+    attentes: [
+      "Les trois missions du SDIF.",
+      "Un exemple d'organisation par pôles ou de votre place au secrétariat général."
+    ],
+    eviter: [
+      "Décrire le SDIF comme un simple service d'accueil.",
+      "Confondre SDIF et SIP."
+    ],
+    relances: [
+      "En quoi le SDIF diffère-t-il d'un SIP ?",
+      "Quelles sont les missions du secrétariat général ?"
+    ],
+    motsCles: ["SDIF", "foncier", "cadastre", "valeur locative", "organisation"],
+    source: "Fiches de poste SDIF ; services fonciers, organisation 2025"
+  },
+
+  {
+    id: "d-sg-sdif",
+    cat: 3,
+    theme: "Le secrétariat général du SDIF",
+    statut: "probable",
+    importance: "importante",
+    question: "Quel est le rôle du secrétariat général d'un SDIF ?",
+    duree: 60,
+    enjeu: "Question directe sur votre poste actuel : le jury vérifie que vous savez nommer vos tâches et leur utilité.",
+    reponse: [
+      "Le secrétariat général est le **point d'entrée et le pivot administratif** du service. Il reçoit et enregistre les courriers, les courriels et les e-contacts, vérifie qu'une demande est complète, l'oriente vers le pôle compétent et en suit le traitement.",
+      "Il gère aussi les **demandes particulières** : dégrèvements ou remises gracieuses adressés par des bailleurs sociaux, demandes de renseignements, réclamations simples. Pour les dossiers qui demandent une décision, il les transmet aux agents habilités.",
+      "Enfin, il assure l'organisation courante du service : accueil, audiences, suites données aux dossiers et circulation de l'information entre les pôles. C'est un poste où **la rigueur de l'orientation et la discrétion** sont essentielles."
+    ],
+    attentes: [
+      "Des tâches précises : courrier, e-contact, orientation, suivi.",
+      "La conscience des limites de son rôle : on oriente, on ne décide pas seul."
+    ],
+    eviter: [
+      "Répondre « je fais du secrétariat » sans détailler.",
+      "S'attribuer un pouvoir de décision sur les dégrèvements."
+    ],
+    relances: [
+      "Comment orientez-vous une demande ?",
+      "Quelle est votre journée type ?"
+    ],
+    motsCles: ["secrétariat général", "courrier", "e-contact", "orientation", "dégrèvement"],
+    source: "Poste actuel ; missions du SDIF"
   }
 
 ]);

@@ -1,5 +1,5 @@
 /*
-  QUESTIONNAIRE — Les essentiels (22 questions)
+  QUESTIONNAIRE — Les essentiels (23 questions)
   Sélection autonome de questions de socle : parcours, motivation, missions,
   déontologie, valeurs et situations à forts enjeux.
   Aucun marquage n'est ajouté dans la banque complète : ce questionnaire a
@@ -9,6 +9,7 @@ window.QUESTIONNAIRE_ESSENTIEL = {
   titre: "Les essentiels",
   sousTitre: "Le socle à maîtriser en priorité : motivation, missions, déontologie, valeurs et situations sensibles.",
   ids: [
+    "s-valeurs-dgfip",
     "s-probite",
     "s-secret",
     "s-secret-fiscal",

@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 7 : Culture administrative et actualité (15 questions)
+  BANQUE — catégorie 7 : Culture administrative et actualité (17 questions)
   Données vérifiées au 16 novembre 2026 ; chaque fiche indique sa source.
 */
 window.BANQUE = (window.BANQUE || []).concat([
@@ -9,6 +9,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "Les valeurs de la République",
     statut: "probable",
+    importance: "importante",
     question: "Quelles sont les valeurs de la République française ?",
     duree: 75,
     enjeu: "Question de culture civique : elle doit être précise, avec la devise et le cadre constitutionnel.",
@@ -38,6 +39,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "L'égalité de traitement",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce que l'égalité devant le service public ?",
     duree: 60,
     enjeu: "Notion centrale du concours : le jury attend une définition juridique et une application concrète.",
@@ -67,6 +69,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "Le statut des fonctionnaires",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce que le statut général des fonctionnaires ?",
     duree: 75,
     enjeu: "Question de culture administrative : elle permet de vérifier que vous connaissez le cadre dans lequel vous postulez.",
@@ -96,6 +99,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "Les catégories A, B, C",
     statut: "probable",
+    importance: "secondaire",
     question: "Que signifient les catégories A, B et C dans la fonction publique ?",
     duree: 60,
     enjeu: "Question simple mais souvent mal répondue : le jury attend une logique de niveau de recrutement et de fonctions.",
@@ -125,6 +129,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "Droits et obligations",
     statut: "probable",
+    importance: "importante",
     question: "Quels sont les principaux droits et obligations d'un fonctionnaire ?",
     duree: 75,
     enjeu: "Question de synthèse : le jury attend un équilibre, pas une liste incomplète.",
@@ -154,6 +159,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "Le RGPD",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce que le RGPD et que change-t-il pour un agent des Finances publiques ?",
     duree: 75,
     enjeu: "Sujet technique et quotidien : le jury vérifie que vous comprenez la protection des données au-delà du sigle.",
@@ -183,6 +189,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La transformation numérique",
     statut: "probable",
+    importance: "secondaire",
     question: "Que pensez-vous de la dématérialisation des services publics ?",
     duree: 75,
     enjeu: "Sujet d'actualité qui touche directement le métier d'accueil : le jury attend une position équilibrée.",
@@ -212,6 +219,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "L'intelligence artificielle",
     statut: "probable",
+    importance: "secondaire",
     question: "Que pensez-vous de l'usage de l'intelligence artificielle dans l'administration ?",
     duree: 75,
     enjeu: "Question d'actualité : le jury attend une position prudente et concrète, pas un jugement technophobe ou naïf.",
@@ -241,6 +249,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La cybersécurité",
     statut: "probable",
+    importance: "importante",
     question: "Pourquoi la cybersécurité est-elle un enjeu pour la DGFiP ?",
     duree: 60,
     enjeu: "Sujet d'actualité sensible : le jury attend des réflexes de base, pas une expertise technique.",
@@ -270,6 +279,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La facturation électronique",
     statut: "officiel",
+    importance: "secondaire",
     question: "Qu'est-ce que la réforme de la facturation électronique ?",
     duree: 75,
     enjeu: "Actualité majeure pour la DGFiP et les entreprises : la citer avec les bonnes dates montre une veille sérieuse.",
@@ -299,6 +309,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "Le budget de l'État",
     statut: "probable",
+    importance: "secondaire",
     question: "Comment est construit le budget de l'État ?",
     duree: 75,
     enjeu: "Question de culture administrative : le jury attend la logique LOLF et le rôle du Parlement.",
@@ -328,6 +339,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La dette publique",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la dette publique et pourquoi est-elle un enjeu ?",
     duree: 75,
     enjeu: "Question de culture budgétaire : il faut distinguer le déficit annuel du stock de dette et ne pas attribuer la gestion de la dette à la DGFiP.",
@@ -357,6 +369,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La fraude fiscale internationale",
     statut: "probable",
+    importance: "secondaire",
     question: "Comment lutte-t-on contre la fraude fiscale internationale ?",
     duree: 75,
     enjeu: "Sujet d'actualité : le jury attend des mécanismes, pas seulement une condamnation morale.",
@@ -386,6 +399,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La fiscalité écologique",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la fiscalité écologique ?",
     duree: 60,
     enjeu: "Question de culture générale reliée à la fiscalité : le jury attend le principe et un exemple.",
@@ -415,6 +429,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 7,
     theme: "La réforme du concours 2026",
     statut: "officiel",
+    importance: "secondaire",
     question: "Que change la réforme du concours de catégorie C en 2026 ?",
     duree: 60,
     enjeu: "Le candidat doit connaître l'épreuve qu'il passe : c'est un minimum de préparation et un signal de sérieux.",
@@ -437,6 +452,66 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["réforme 2026", "coefficient 3", "mises en situation", "QCM", "cas pratiques"],
     source: "Arrêté du 23 mars 2026 ; page officielle du concours C ; guide ENFiP 2026"
+  },
+
+  {
+    id: "a-reseau-modernise",
+    cat: 7,
+    theme: "La modernisation du réseau",
+    statut: "probable",
+    importance: "importante",
+    question: "La DGFiP modernise son réseau et ses outils : qu'est-ce que cela change pour les agents ?",
+    duree: 60,
+    enjeu: "Question d'actualité reliée à votre expérience : le jury attend un propos équilibré, ni technolâtre ni passéiste.",
+    reponse: [
+      "La DGFiP a fait du numérique un axe de son schéma directeur : **téléphonie sur IP, nouveau réseau, dématérialisation des échanges et transformation des services aux usagers**. Fin 2025, plus de 900 sites avaient déjà migré vers la ToIP.",
+      "Pour les agents, cela change les outils de travail, mais aussi les méthodes : des applications plus modernes, des échanges dématérialisés, une exigence de sécurité et de protection des données. Il faut se former et accompagner ceux qui sont moins à l'aise.",
+      "Côté usagers, le service reste le même mais devient plus rapide et plus accessible, avec l'accueil qui garde une place essentielle. **La modernisation ne remplace pas l'agent** : elle lui demande d'être plus fiable et plus pédagogue."
+    ],
+    attentes: [
+      "Citer un chantier concret (ToIP, RIE, dématérialisation).",
+      "Parler des conséquences pour les agents et pour les usagers."
+    ],
+    eviter: [
+      "« Le numérique, c'est l'avenir » sans exemple.",
+      "Dire que la modernisation supprime les agents ou dégrade tout."
+    ],
+    relances: [
+      "Quel est l'intérêt de la ToIP pour un service ?",
+      "Comment accompagner un agent réticent ?"
+    ],
+    motsCles: ["modernisation", "ToIP", "RIE", "dématérialisation", "formation"],
+    source: "Schéma directeur du numérique DGFiP 2026 ; bilan 2025"
+  },
+
+  {
+    id: "a-cyber-sdif",
+    cat: 7,
+    theme: "La cybersécurité au SDIF",
+    statut: "probable",
+    importance: "importante",
+    question: "Pourquoi la cybersécurité est-elle un enjeu au SDIF ?",
+    duree: 60,
+    enjeu: "Le jury relie la cybersécurité au traitement de données foncières et fiscales, très personnelles.",
+    reponse: [
+      "Le SDIF manipule **des données foncières et fiscales sensibles** : propriétaires, parcelles, valeurs locatives, adresses. Une fuite ou une modification frauduleuse peut avoir des conséquences pour les personnes et pour l'impôt local. C'est aussi une cible pour ceux qui cherchent des informations sur autrui.",
+      "Pour l'agent, la cybersécurité se traduit par des gestes simples : un mot de passe personnel et robuste, l'hameçonnage signalé, les applications que l'on n'ouvre pas sans motif professionnel, les données envoyées par une messagerie sécurisée. **La première règle reste l'usage des applications uniquement pour les missions, ce que rappelle le guide de déontologie.**",
+      "J'ai été sensibilisé à ces sujets à la DISI Nord : le réseau et les postes de travail sont protégés à plusieurs niveaux, mais c'est le comportement des agents qui fait la différence. Signaler un courriel suspect ou une anomalie fait partie du travail."
+    ],
+    attentes: [
+      "Des données personnelles et des gestes concrets de protection.",
+      "Le lien avec la déontologie : usage des applications et secret."
+    ],
+    eviter: [
+      "Réduire la cybersécurité aux antivirus.",
+      "Dire que ce n'est pas le problème d'un agent administratif."
+    ],
+    relances: [
+      "Que faites-vous d'un courriel suspect ?",
+      "Peut-on consulter le dossier d'une célébrité ?"
+    ],
+    motsCles: ["cybersécurité", "données personnelles", "hameçonnage", "déontologie", "RGPD"],
+    source: "Guide de déontologie DGFiP ; schéma directeur du numérique"
   }
 
 ]);

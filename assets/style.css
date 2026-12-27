@@ -572,9 +572,10 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
   transition: transform .1s, filter .15s;
 }
 
-.duo-quick button:nth-child(1) { background: var(--bleu-clair); border-color: #cfe0ff; color: var(--bleu-fonce); }
-.duo-quick button:nth-child(2) { background: var(--vert-tres-clair); border-color: var(--vert-clair); color: var(--vert-fonce); }
-.duo-quick button:nth-child(3) { background: var(--orange-clair); border-color: #ffe1b0; color: var(--orange-fonce); }
+.duo-quick button:nth-child(1) { background: #ffe4ea; border-color: #ffc9ca; color: #b4233a; }
+.duo-quick button:nth-child(2) { background: var(--bleu-clair); border-color: #cfe0ff; color: var(--bleu-fonce); }
+.duo-quick button:nth-child(3) { background: var(--vert-tres-clair); border-color: var(--vert-clair); color: var(--vert-fonce); }
+.duo-quick button:nth-child(4) { background: var(--orange-clair); border-color: #ffe1b0; color: var(--orange-fonce); }
 .duo-quick button:hover:not(:disabled) { filter: brightness(.985); }
 .duo-quick button:active { transform: translateY(2px); border-bottom-width: 2px; }
 .duo-quick button:disabled { opacity: .45; cursor: not-allowed; }
@@ -738,6 +739,20 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
   text-transform: uppercase;
   color: var(--encre-3);
 }
+
+.duo-node__imp {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.duo-node__imp--redhibitoire { background: #ffe1e1; color: #b42318; }
+.duo-node__imp--importante { background: #fff1d6; color: #8a5a00; }
+.duo-node__imp--secondaire { background: #edf1ef; color: #5f6c68; }
 
 .duo-last {
   width: 100%;
@@ -995,6 +1010,21 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
 .puce--officiel { background: var(--violet-clair); color: #9a4dcc; }
 .puce--piege { background: var(--rouge-clair); color: #d63b3b; }
 .puce--methode { background: var(--orange-clair); color: var(--orange-fonce); }
+.puce--redhibitoire { background: #ffe1e1; color: #b42318; }
+.puce--importante { background: #fff1d6; color: #8a5a00; }
+.puce--secondaire { background: #edf1ef; color: #5f6c68; }
+
+.legende-importances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.legende-importance { display: inline-flex; align-items: center; gap: 5px; }
+.legende-importance__n { font-size: 11px; font-weight: 900; color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.legende-importances__aide { margin-top: 6px; font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--encre-3); }
 
 .question__texte {
   font-size: 22px;

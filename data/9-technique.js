@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 8 : technique interne DGFiP (26 questions)
+  BANQUE — catégorie 8 : technique interne DGFiP (31 questions)
   Réponses directes, avec un exemple concret dans chaque fiche.
   Sources : carnet d'oral (pages 2, 3, 5, 16, 17), fiches manuscrites,
   impots.gouv.fr, service-public.fr et documentation DGFiP.
@@ -11,6 +11,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Le SDIF",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce qu'un service départemental des impôts fonciers (SDIF) ?",
     duree: 75,
     reponse: [
@@ -26,6 +27,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Le PELP",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que le PELP ?",
     duree: 60,
     reponse: [
@@ -41,6 +43,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La taxe foncière",
     statut: "probable",
+    importance: "importante",
     question: "Comment est calculée la taxe foncière sur les propriétés bâties ?",
     duree: 75,
     reponse: [
@@ -56,6 +59,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La valeur locative",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce que la valeur locative cadastrale ?",
     duree: 60,
     reponse: [
@@ -71,6 +75,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La taxe d'habitation",
     statut: "probable",
+    importance: "secondaire",
     question: "Où en est la taxe d'habitation aujourd'hui ?",
     duree: 60,
     reponse: [
@@ -86,6 +91,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Les taxes d'urbanisme",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la taxe d'aménagement (taxe d'urbanisme) ?",
     duree: 75,
     reponse: [
@@ -101,6 +107,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La taxe foncière non bâtie",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la taxe foncière sur les propriétés non bâties ?",
     duree: 60,
     reponse: [
@@ -116,6 +123,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Les logements vacants",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la taxe sur les logements vacants ?",
     duree: 60,
     reponse: [
@@ -131,6 +139,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "L'impôt sur le revenu",
     statut: "probable",
+    importance: "importante",
     question: "Comment fonctionne l'impôt sur le revenu ?",
     duree: 75,
     reponse: [
@@ -146,6 +155,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "L'impôt sur les sociétés",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que l'impôt sur les sociétés ?",
     duree: 60,
     reponse: [
@@ -161,6 +171,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Le quotient familial",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que le quotient familial ?",
     duree: 60,
     reponse: [
@@ -176,6 +187,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Le prélèvement à la source",
     statut: "probable",
+    importance: "importante",
     question: "Comment fonctionne le prélèvement à la source ?",
     duree: 60,
     reponse: [
@@ -191,6 +203,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Les campagnes du SIP",
     statut: "probable",
+    importance: "importante",
     question: "Quelles sont les grandes campagnes d'un SIP ?",
     duree: 75,
     reponse: [
@@ -206,6 +219,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La déclaration en ligne",
     statut: "probable",
+    importance: "importante",
     question: "Comment se passe la déclaration de revenus en ligne ?",
     duree: 60,
     reponse: [
@@ -221,6 +235,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La réclamation",
     statut: "probable",
+    importance: "importante",
     question: "Que faire quand un usager conteste son imposition ?",
     duree: 75,
     reponse: [
@@ -236,6 +251,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Le circuit de la dépense",
     statut: "probable",
+    importance: "secondaire",
     question: "Quel est le circuit de la dépense publique ?",
     duree: 75,
     reponse: [
@@ -252,6 +268,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Ordonnateur et comptable",
     statut: "probable",
+    importance: "secondaire",
     question: "Quelle différence entre l'ordonnateur et le comptable ?",
     duree: 60,
     reponse: [
@@ -268,6 +285,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La loi ESSOC",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la loi ESSOC et le droit à l'erreur ?",
     duree: 60,
     reponse: [
@@ -283,6 +301,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Le revenu fiscal de référence",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que le revenu fiscal de référence ?",
     duree: 60,
     reponse: [
@@ -298,6 +317,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Foncier innovant",
     statut: "probable",
+    importance: "importante",
     question: "Qu'est-ce que « Foncier innovant » ?",
     duree: 75,
     reponse: [
@@ -313,6 +333,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Les catégories A, B, C",
     statut: "probable",
+    importance: "importante",
     question: "Que font concrètement un agent C, un contrôleur et un inspecteur ?",
     duree: 75,
     reponse: [
@@ -329,6 +350,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Les catégories de revenus",
     statut: "probable",
+    importance: "secondaire",
     question: "Quelles sont les catégories de revenus imposables ?",
     duree: 75,
     reponse: [
@@ -344,6 +366,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La TVA",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la TVA et quels sont ses taux ?",
     duree: 60,
     reponse: [
@@ -359,6 +382,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "La CFE",
     statut: "probable",
+    importance: "secondaire",
     question: "Qu'est-ce que la cotisation foncière des entreprises ?",
     duree: 60,
     reponse: [
@@ -374,6 +398,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "Les impôts locaux",
     statut: "probable",
+    importance: "importante",
     question: "Quels sont les principaux impôts locaux et qui fixe leurs taux ?",
     duree: 75,
     reponse: [
@@ -390,6 +415,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 8,
     theme: "SIP, SIE, SDIF, SGC",
     statut: "probable",
+    importance: "importante",
     question: "Qui fait quoi entre le SIP, le SIE, le SDIF et le SGC ?",
     duree: 75,
     reponse: [
@@ -398,6 +424,156 @@ window.BANQUE = (window.BANQUE || []).concat([
       "**Exemple concret :** une entreprise qui conteste sa CFE s'adresse au SIE ; un propriétaire qui conteste l'avis de taxe foncière s'adresse au SIP, et le SDIF n'intervient que sur la valeur locative ; une commune qui paie une facture passe par le SGC."
     ],
     motsCles: ["SIP", "SIE", "SDIF", "SGC", "réseau"]
+  },
+
+  {
+    id: "t-rie-v2",
+    cat: 8,
+    theme: "Le RIE V2",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce que le RIE V2 ?",
+    duree: 60,
+    enjeu: "Le jury peut creuser un chantier cité dans votre présentation : il attend une réponse simple et exacte.",
+    reponse: [
+      "Le RIE est le **réseau interministériel de l'État** : il relie les sites et les réseaux des administrations pour leur permettre d'accéder aux applications communes et de communiquer en sécurité. La DGFiP fait partie de ses utilisateurs.",
+      "Le **RIE V2** est la nouvelle version de ce réseau, plus moderne et plus performante : débits plus élevés, meilleure disponibilité, services communs étendus. Les DISI et les ESI organisent le raccordement des sites et vérifient que le réseau local de chaque site est prêt.",
+      "Dans mon alternance à la DISI Nord, j'ai participé à cette préparation pour des sites du Nord et du Pas-de-Calais, avec un autre chantier lié : le déploiement de la **ToIP**, qui passe lui aussi par le réseau."
+    ],
+    attentes: [
+      "Le nom complet et l'usage du RIE.",
+      "Un exemple de rôle de la DISI dans son déploiement."
+    ],
+    eviter: [
+      "Inventer l'acronyme.",
+      "Répondre « c'est un routeur » ou un terme trop technique."
+    ],
+    relances: [
+      "Quelle est la différence avec Internet ?",
+      "Quel était votre rôle dans le RIE V2 ?"
+    ],
+    motsCles: ["RIE", "réseau interministériel", "DISI", "déploiement", "sécurité"],
+    source: "Schéma directeur du numérique DGFiP 2026 ; parcours personnel"
+  },
+
+  {
+    id: "t-toip",
+    cat: 8,
+    theme: "La ToIP",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce que la ToIP et pourquoi la déployer ?",
+    duree: 60,
+    enjeu: "Question technique liée à votre expérience : le jury attend la définition et un intérêt concret pour le service.",
+    reponse: [
+      "La **ToIP** signifie téléphonie sur IP : les appels téléphoniques passent par le réseau informatique au lieu des lignes téléphoniques classiques. Le poste est un logiciel ou un téléphone compatible, branché sur la prise réseau.",
+      "L'intérêt est double : **une seule infrastructure** pour l'informatique et le téléphone, ce qui simplifie l'exploitation, et des services plus riches (poste logiciel, annuaire commun, renvoi d'appel, chiffrement). Pour la DGFiP, c'est un chantier majeur : fin 2025, 918 sites sur 1 096 avaient migré, soit 84 %.",
+      "Pour réussir ce déploiement, il faut que le réseau local du site soit prêt : prises vérifiées, équipements à jour, postes compatibles. J'ai travaillé sur cette partie à la DISI Nord, puis sur l'accompagnement des collègues lors de la mise en service."
+    ],
+    attentes: [
+      "La définition de la ToIP.",
+      "Un intérêt concret et le rôle de la DISI."
+    ],
+    eviter: [
+      "Confondre ToIP et VoIP sans savoir l'expliquer.",
+      "Répondre seulement « c'est le téléphone par Internet » sans intérêt pour le service."
+    ],
+    relances: [
+      "Quels services rend la ToIP ?",
+      "Comment accompagner un site lors du changement ?"
+    ],
+    motsCles: ["ToIP", "téléphonie", "réseau", "déploiement", "DISI"],
+    source: "Schéma directeur du numérique DGFiP 2026 ; rapport annuel de performances 2025"
+  },
+
+  {
+    id: "t-degrevement",
+    cat: 8,
+    theme: "Le dégrèvement",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce qu'un dégrèvement ? Qui peut en bénéficier ?",
+    duree: 75,
+    enjeu: "Vous traitez des demandes de dégrèvement de bailleurs sociaux : le jury attend la définition et le rôle du SDIF.",
+    reponse: [
+      "Un dégrèvement est une **réduction ou une suppression d'impôt** décidée par l'administration, en application de la loi, sur demande du contribuable ou d'office dans les cas prévus. Il ne faut pas le confondre avec une remise gracieuse, qui est une décision de bienveillance, ni avec l'abattement, qui réduit la base de calcul.",
+      "Les motifs sont nombreux : **vacance involontaire d'un logement, travaux d'économie d'énergie ou d'adaptation au handicap, logement destiné à la démolition**, et dispositifs propres aux logements locatifs sociaux. Les bailleurs sociaux peuvent demander ces dégrèvements pour leurs logements sociaux, dans les conditions prévues par le code général des impôts.",
+      "Pour la taxe foncière, le service compétent vérifie l'éligibilité, les pièces et la période, puis la décision est prise par l'agent habilité. Au secrétariat général du SDIF, je reçois ces demandes, je m'assure qu'elles sont complètes et je les oriente."
+    ],
+    attentes: [
+      "Définir le dégrèvement et le distinguer d'une remise.",
+      "Citer un motif et le rôle du SDIF : instruction, pas décision de l'agent d'accueil."
+    ],
+    eviter: [
+      "Répondre « c'est une réduction d'impôt » sans autre précision.",
+      "Promettre un dégrèvement ou en accorder un."
+    ],
+    relances: [
+      "Quelle différence avec une remise gracieuse ?",
+      "Qui décide du dégrèvement ?"
+    ],
+    motsCles: ["dégrèvement", "taxe foncière", "bailleur social", "vacance", "instruction"],
+    source: "Code général des impôts (taxe foncière) ; Union sociale pour l'habitat, Repères 101 ; SDIF"
+  },
+
+  {
+    id: "t-bailleur-social",
+    cat: 8,
+    theme: "Les bailleurs sociaux",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce qu'un bailleur social et quelles relations a-t-il avec le SDIF ?",
+    duree: 60,
+    enjeu: "Le jury vérifie que vous comprenez le public spécifique de certaines demandes que vous traitez.",
+    reponse: [
+      "Un bailleur social est un **organisme qui construit et gère des logements locatifs sociaux** : offices publics de l'habitat, sociétés d'économie mixte, sociétés anonymes d'HLM, coopératives. Il loue ces logements à des ménages sous conditions de ressources et entretient le patrimoine.",
+      "Avec le SDIF, il est un **propriétaire de locaux soumis à la taxe foncière** et un interlocuteur régulier : déclarations de travaux, modifications de locaux, contestation de la valeur locative et demandes de dégrèvement pour les logements sociaux.",
+      "Ces demandes arrivent souvent au secrétariat général, accompagnées de pièces et concernant parfois des centaines de logements. Le SDIF les instruit ; pour l'agent, il faut **vérifier les références et les pièces** sans se prononcer sur la décision."
+    ],
+    attentes: [
+      "Définir le bailleur social.",
+      "Expliquer le lien avec la taxe foncière et le SDIF."
+    ],
+    eviter: [
+      "Confondre bailleur social et syndic de copropriété.",
+      "Dire que le SDIF « accorde » les dégrèvements."
+    ],
+    relances: [
+      "Quelles demandes un bailleur social adresse-t-il au SDIF ?",
+      "Que faites-vous d'une demande incomplète ?"
+    ],
+    motsCles: ["bailleur social", "HLM", "logement social", "taxe foncière", "SDIF"],
+    source: "Union sociale pour l'habitat ; SDIF ; poste actuel"
+  },
+
+  {
+    id: "t-econtact",
+    cat: 8,
+    theme: "E-contact",
+    statut: "probable",
+    importance: "importante",
+    question: "Qu'est-ce qu'e-contact ?",
+    duree: 45,
+    enjeu: "Le jury vérifie la connaissance d'un canal de contact que vous citez dans votre présentation.",
+    reponse: [
+      "**E-contact** est la messagerie sécurisée de contact en ligne des usagers de la DGFiP sur impots.gouv.fr. Un usager peut y poser une question ou transmettre une pièce à un service sans se déplacer, avec une réponse écrite tracée.",
+      "Pour le service, les demandes arrivent dans une boîte partagée : elles sont **qualifiées, orientées vers le bon pôle** et doivent recevoir une réponse dans les délais prévus. C'est un canal qui monte en puissance avec la dématérialisation.",
+      "Au secrétariat général du SDIF, les e-contacts font partie des sollicitations que je traite avec les courriers et les courriels : même exigence de **secret professionnel, de clarté et de trace**."
+    ],
+    attentes: [
+      "Le canal sécurisé sur impots.gouv.fr.",
+      "Son traitement par le service : qualification, orientation, réponse."
+    ],
+    eviter: [
+      "Confondre e-contact avec un courriel personnel ou les réseaux sociaux.",
+      "Ne pas savoir que c'est un canal officiel."
+    ],
+    relances: [
+      "Quelle différence entre un e-contact et un courriel ?",
+      "Pourquoi privilégier un canal sécurisé ?"
+    ],
+    motsCles: ["e-contact", "messagerie sécurisée", "impots.gouv.fr", "usager", "dématérialisation"],
+    source: "DGFiP, messagerie e-contact ; SDIF ; poste actuel"
   }
 
 ]);

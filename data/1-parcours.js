@@ -1,8 +1,9 @@
 /*
-  BANQUE — catégorie 1 : Parcours et présentation (8 questions)
-  Champs : id, cat, theme, statut, question, duree (secondes conseillées),
-  enjeu, reponse (paragraphes, **gras** = terme clé masquable), attentes,
-  eviter, relances, motsCles, source.
+  BANQUE — catégorie 1 : Parcours et présentation (12 questions)
+  Champs : id, cat, theme, statut, importance (redhibitoire | importante |
+  secondaire), question, duree (secondes conseillées), enjeu, reponse
+  (paragraphes, **gras** = terme clé masquable), attentes, eviter, relances,
+  motsCles, source.
 */
 window.BANQUE = (window.BANQUE || []).concat([
 
@@ -11,6 +12,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "La présentation",
     statut: "officiel",
+    importance: "redhibitoire",
     question: "Présentez votre parcours en deux minutes.",
     duree: 120,
     enjeu: "C'est l'ouverture de l'entretien et la seule partie que vous maîtrisez à 100 %. Le jury y cherche une trajectoire lisible, pas un CV récité.",
@@ -42,6 +44,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "Le parcours scolaire",
     statut: "probable",
+    importance: "importante",
     question: "Revenez sur votre parcours scolaire : qu'en retenez-vous ?",
     duree: 75,
     enjeu: "Le jury ne veut pas un bulletin commenté, mais voir si vous savez tirer une compétence d'une scolarité ordinaire, y compris d'une matière où vous étiez en difficulté.",
@@ -71,6 +74,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "L'échec",
     statut: "probable",
+    importance: "importante",
     question: "Parlez-nous d'un échec et de ce que vous en avez tiré.",
     duree: 90,
     enjeu: "Le jury teste votre lucidité et votre capacité à corriger sans vous effondrer ni vous justifier. Un échec bien raconté vaut mieux qu'une réussite abstraite.",
@@ -100,6 +104,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "L'expérience marquante",
     statut: "probable",
+    importance: "importante",
     question: "Quelle expérience vous a le plus appris sur vous-même ?",
     duree: 90,
     enjeu: "Le jury cherche une preuve de savoir-être, pas une liste de fonctions. Une scène précise vaut mieux qu'un poste décrit en entier.",
@@ -129,6 +134,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "Les ruptures de parcours",
     statut: "probable",
+    importance: "importante",
     question: "Vous avez une période sans activité ou un changement de voie : comment l'expliquez-vous ?",
     duree: 75,
     enjeu: "Le jury vérifie la cohérence du parcours et votre capacité à en parler simplement. Le silence ou la justification excessive attirent plus l'attention que la période elle-même.",
@@ -158,6 +164,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "Le moment du choix",
     statut: "probable",
+    importance: "redhibitoire",
     question: "Pourquoi passer ce concours maintenant, et pas plus tôt ?",
     duree: 75,
     enjeu: "Le jury vérifie que votre candidature est réfléchie et préparée, pas une inscription par défaut.",
@@ -187,6 +194,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "Le projet professionnel",
     statut: "probable",
+    importance: "importante",
     question: "Quel est votre projet professionnel après le concours ?",
     duree: 75,
     enjeu: "Le jury veut savoir si vous vous projetez dans le poste sans être ni dans le fantasme ni dans l'immobilisme.",
@@ -216,6 +224,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     cat: 1,
     theme: "Les questions au jury",
     statut: "probable",
+    importance: "importante",
     question: "Avez-vous des questions à nous poser ?",
     duree: 60,
     enjeu: "La question laisse au jury le dernier mot, et à vous une occasion de montrer que vous vous projetez dans la scolarité et le poste.",
@@ -238,6 +247,126 @@ window.BANQUE = (window.BANQUE || []).concat([
     ],
     motsCles: ["questions", "ENFiP", "prise de poste", "clôture"],
     source: "Question de clôture fréquente, entretien catégorie C"
+  },
+
+  {
+    id: "p-deux-environnements",
+    cat: 1,
+    theme: "Deux environnements",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous avez connu deux environnements très différents, l'informatique puis les services fonciers : que vous a apporté chacun ?",
+    duree: 75,
+    enjeu: "Le jury creuse votre présentation pour voir si vous tirez une compétence de chaque expérience et si votre parcours est cohérent.",
+    reponse: [
+      "**L'informatique** m'a apporté la rigueur technique et le sens du diagnostic. En alternance à la DISI Nord, je devais vérifier une prise, tester un équipement, comprendre pourquoi un poste ou un téléphone ne fonctionnait plus, puis tracer l'intervention. C'est un travail où une erreur se voit tout de suite et où il faut suivre une méthode : préparer, tester, vérifier, rendre compte.",
+      "**Les services fonciers** m'ont apporté le rapport à l'usager et la gestion de dossiers dans un cadre réglementé. Au secrétariat général du SDIF, je reçois des courriers, des courriels et des e-contacts que je dois qualifier et orienter vers le bon service. J'y ai découvert l'importance de la confidentialité, de la trace écrite et de la précision d'une information foncière.",
+      "Ces deux mondes se rejoignent dans le métier d'agent administratif : **traiter une demande avec méthode et la rendre compréhensible pour la personne concernée**. Je garde de l'un la logique de dépannage et de l'autre le sens du service."
+    ],
+    attentes: [
+      "Une compétence concrète tirée de chaque expérience.",
+      "Un lien explicite avec le poste d'agent C."
+    ],
+    eviter: [
+      "Opposer les deux mondes ou dire que l'un était un détour.",
+      "Rester vague (« j'ai appris plein de choses »)."
+    ],
+    relances: [
+      "Qu'est-ce qui vous a donné envie de changer d'environnement ?",
+      "Quelle compétence informatique vous servira dans un service fiscal ?"
+    ],
+    motsCles: ["DISI", "SDIF", "informatique", "foncier", "transversalité"],
+    source: "Parcours personnel ; présentation de l'oral version agent"
+  },
+
+  {
+    id: "p-quitter-info",
+    cat: 1,
+    theme: "Le choix du foncier",
+    statut: "probable",
+    importance: "importante",
+    question: "Pourquoi avoir quitté l'informatique pour les services fonciers ?",
+    duree: 60,
+    enjeu: "Le jury vérifie que ce changement est un choix réfléchi et non une fuite ou un échec.",
+    reponse: [
+      "Ce n'est pas un renoncement à l'informatique, mais un **choix de métier**. L'alternance m'a montré ce que j'aimais dans l'informatique : la méthode, le dépannage et le contact avec les collègues. Elle m'a aussi montré ce qui me manquait : un lien plus direct avec le service rendu à l'usager et avec un cadre réglementaire.",
+      "Les services fonciers m'ont attiré parce que l'on y traite **des dossiers concrets qui ont une conséquence réelle** pour les propriétaires : une déclaration, une valeur locative, une taxe foncière. Je voulais mettre mes compétences techniques et mon goût du contact au service d'une mission publique identifiable.",
+      "Je ne tourne pas le dos à mes études : mon expérience à la DISI Nord me sert au SDIF, notamment pour comprendre le réseau, les outils bureautiques et la sécurité des données. **Je cherche un parcours cohérent**, pas une collection d'expériences."
+    ],
+    attentes: [
+      "Un choix expliqué par un désir (contact, service, cadre), pas par une critique de l'ancien milieu.",
+      "Une continuité : l'informatique reste un atout."
+    ],
+    eviter: [
+      "« L'informatique ne me plaisait pas » sans explication.",
+      "Donner l'impression d'un abandon ou d'un échec scolaire."
+    ],
+    relances: [
+      "Qu'aimiez-vous précisément dans l'informatique ?",
+      "Si vous le pouviez, retourneriez-vous dans une DISI ?"
+    ],
+    motsCles: ["choix", "informatique", "foncier", "service", "cohérence"],
+    source: "Parcours personnel"
+  },
+
+  {
+    id: "p-diplome-licence",
+    cat: 1,
+    theme: "BTS et licence AIS",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous êtes titulaire d'un BTS et d'une licence AIS : en quoi cela vous sert-il pour un poste de catégorie C ?",
+    duree: 75,
+    enjeu: "Le jury teste la cohérence entre un diplôme de niveau supérieur et un concours de catégorie C : la réponse doit être humble et concrète.",
+    reponse: [
+      "Mes études m'ont d'abord donné **des bases techniques et une méthode de travail** : analyser une demande, chercher l'information, tester une solution, rédiger un compte rendu. En licence, j'ai appris à travailler en autonomie et à me former par moi-même, ce qui me servira pour les applications internes et les procédures du service.",
+      "Elles m'ont aussi appris que le diplôme ne remplace pas l'expérience : sur le terrain, à la DISI comme au SDIF, il faut s'adapter au vocabulaire, aux outils et aux priorités du service. Je ne considère pas la catégorie C comme un poste au rabais : c'est **un niveau d'entrée avec des responsabilités réelles** d'accueil, de saisie et de confidentialité.",
+      "Je souhaite réussir un concours que je prépare sérieusement et faire mes preuves sur le terrain. Si mon parcours me le permet plus tard, je préparerai le concours interne de contrôleur, après avoir appris le métier."
+    ],
+    attentes: [
+      "Des compétences transférables nommées (méthode, autonomie, rédaction).",
+      "Une acceptation positive du niveau de recrutement et un projet d'évolution."
+    ],
+    eviter: [
+      "Se dire « trop diplômé » ou supérieur aux tâches.",
+      "Nier l'intérêt du diplôme ou le cacher."
+    ],
+    relances: [
+      "Pourquoi ne pas passer directement le concours de contrôleur ?",
+      "Quelle matière vous a le plus servi ?"
+    ],
+    motsCles: ["BTS", "licence AIS", "catégorie C", "compétences", "concours interne"],
+    source: "Page officielle du concours externe C, 2026 ; parcours personnel"
+  },
+
+  {
+    id: "p-apprendre-seul",
+    cat: 1,
+    theme: "Apprendre par soi-même",
+    statut: "probable",
+    importance: "importante",
+    question: "Vous dites avoir appris par vous-même : comment faites-vous pour apprendre un nouvel outil ?",
+    duree: 60,
+    enjeu: "Le jury évalue votre autonomie et votre fiabilité : savoir apprendre seul ne veut pas dire improviser.",
+    reponse: [
+      "Je commence par **observer et lire** : la notice, la documentation ou la procédure interne, puis je repère les étapes que je ne comprends pas. Je note les questions pour ne pas les oublier.",
+      "Ensuite je m'entraîne sur un cas réel ou un environnement de test, en refaisant l'opération deux ou trois fois. Je vérifie le résultat et je demande confirmation à un collègue ou à un formateur quand l'opération est sensible. **Je préfère poser une question une fois plutôt que de deviner.**",
+      "Une fois l'outil compris, je garde une trace écrite : une note simple, une capture annotée ou un mémo que je peux transmettre à un collègue. Cela m'a servi à la DISI et cela m'aidera à la DGFiP, où les applications et les procédures évoluent régulièrement."
+    ],
+    attentes: [
+      "Une méthode structurée : lire, s'entraîner, vérifier, demander.",
+      "La conscience des limites : on ne s'entraîne pas sur des données réelles sensibles."
+    ],
+    eviter: [
+      "« Je me débrouille » sans méthode.",
+      "Laisser croire qu'on apprend seul sans jamais demander."
+    ],
+    relances: [
+      "Donnez un exemple d'outil appris seul.",
+      "Et si la documentation est incomplète ?"
+    ],
+    motsCles: ["autonomie", "formation", "méthode", "outils", "tracer"],
+    source: "Parcours personnel ; présentation de l'oral"
   }
 
 ]);
