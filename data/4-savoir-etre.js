@@ -1,5 +1,5 @@
 /*
-  BANQUE — catégorie 4 : Savoir-être et déontologie (18 questions)
+  BANQUE — catégorie 4 : Savoir-être et déontologie (19 questions)
 */
 window.BANQUE = (window.BANQUE || []).concat([
 
@@ -13,9 +13,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de déontologie fondamentale : la réponse doit être exacte, pas seulement morale.",
     reponse: [
-      "Le secret professionnel interdit à l'agent de **révéler les informations** qu'il apprend dans son travail : vie privée, situation fiscale, données personnelles. En matière fiscale, le **secret fiscal** renforce cette obligation, sous peine de sanctions pénales et disciplinaires.",
-      "En pratique, je ne consulte un dossier que pour mon travail, je ne le commente pas hors du service et je ne laisse pas un écran ouvert. Le secret s'applique aussi entre collègues qui n'ont pas besoin de l'information.",
-      "Il n'empêche pas de **rendre compte à sa hiérarchie** ni de coopérer avec les services habilités dans un cadre légal."
+      "Le secret professionnel interdit de **révéler les informations** apprises dans son travail : vie privée, situation fiscale, données personnelles.",
+      "En matière fiscale, le **secret fiscal** le renforce sous peine de sanctions pénales et disciplinaires.",
+      "Il s'applique aussi entre collègues. Il n'empêche pas de rendre compte à sa hiérarchie."
     ],
     attentes: [
       "La distinction secret professionnel / secret fiscal.",
@@ -43,9 +43,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Mise en situation de déontologie : le jury attend un refus clair, immédiat et non négociable.",
     reponse: [
-      "Je refuse tout de suite : « Je ne peux pas te répondre, ces informations sont couvertes par le secret professionnel. » Je ne consulte même pas le dossier : vérifier une donnée sans motif professionnel est déjà une faute.",
-      "Je ne confirme rien, je ne commente pas la personne et, si l'ami insiste, je redis calmement non puis je change de sujet. Ce n'est pas un manque d'amitié, c'est une règle du métier.",
-      "Une violation du secret fiscal expose à des **sanctions disciplinaires et pénales**. **La loyauté envers l'institution prime sur la familiarité.**"
+      "Je refuse tout de suite : « Ces informations sont couvertes par le secret professionnel. » Je ne consulte même pas le dossier : le faire sans motif professionnel est déjà une faute.",
+      "Je ne confirme rien et, si l'ami insiste, je redis non puis je change de sujet.",
+      "Une violation du secret fiscal expose à des **sanctions disciplinaires et pénales**. La loyauté envers l'institution prime sur la familiarité."
     ],
     attentes: [
       "Un refus immédiat, sans justification détaillée ni exception.",
@@ -73,9 +73,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Notion souvent confondue avec la neutralité : le jury vérifie que vous savez la définir et l'appliquer.",
     reponse: [
-      "Le devoir de réserve est l'obligation de **mesure dans l'expression publique** de ses opinions, surtout politiques, syndicales ou religieuses. Il protège la neutralité et la réputation de l'administration.",
-      "Il ne supprime ni la liberté d'opinion ni l'engagement syndical : un agent peut voter, adhérer ou manifester. Mais il ne doit pas laisser croire qu'il parle au nom du service, ni attaquer publiquement l'institution ou sa hiérarchie.",
-      "En pratique, je ne publie pas de propos politiques en me présentant comme agent de la DGFiP, et je réserve mes désaccords aux **circuits internes** : hiérarchie, représentants du personnel, recours."
+      "Le devoir de réserve est l'obligation de **mesure dans l'expression publique** de ses opinions, politiques, syndicales ou religieuses.",
+      "Il ne supprime pas la liberté d'opinion : un agent peut voter, adhérer ou manifester. Il ne doit pas parler au nom du service ni attaquer publiquement l'institution.",
+      "Je ne publie pas de propos politiques en me présentant comme agent de la DGFiP. Je réserve mes désaccords aux **circuits internes**."
     ],
     attentes: [
       "La distinction entre liberté d'opinion et expression publique.",
@@ -103,9 +103,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury évalue votre capacité à traiter tout le monde de la même façon, y compris quand l'usager est sympathique ou désagréable.",
     reponse: [
-      "La neutralité, c'est **appliquer la même règle à tout le monde**, sans tenir compte des opinions, de l'origine, de la religion, du sexe, de l'âge ou de la situation sociale. On peut être courtois et attentif sans être froid.",
-      "Concrètement, je ne donne pas de rendez-vous prioritaire à un usager insistant et je n'accélère pas un dossier pour un ami. Si un traitement particulier est justifié, c'est le **droit applicable** qui le prévoit, pas mon avis.",
-      "Si l'usager me demande mon opinion politique ou religieuse, je réponds que ce n'est pas le sujet et je reviens à sa démarche."
+      "Être neutre, c'est **appliquer la même règle à tous**, sans tenir compte des opinions, de l'origine, de la religion, du sexe, de l'âge ou de la situation sociale.",
+      "Je ne donne pas de priorité à un usager insistant et je n'accélère pas un dossier pour un ami. Si un traitement particulier est prévu, c'est le **droit** qui le prévoit.",
+      "Face à une question politique ou religieuse, je dis que ce n'est pas le sujet et je reviens à la démarche."
     ],
     attentes: [
       "L'égalité de traitement, y compris dans les détails.",
@@ -133,9 +133,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Sujet sensible : le jury attend une définition juridique et une attitude professionnelle, pas un débat.",
     reponse: [
-      "La laïcité garantit la **liberté de conscience** et l'égalité de tous devant le service public. L'État ne reconnaît ni ne subventionne aucun culte, et le service fonctionne sans tenir compte des convictions religieuses.",
-      "Pour l'agent, c'est une **neutralité religieuse** : pas de signe religieux ostensible, pas de prosélytisme, pas de traitement différent selon la religion de l'usager. Pour l'usager, la liberté de conscience est garantie, dans les limites de l'ordre public.",
-      "Si un usager demande un traitement particulier au nom de sa religion, j'applique la règle commune et j'explique calmement. Si un collègue fait du prosélytisme, j'en parle à ma hiérarchie."
+      "La laïcité garantit la **liberté de conscience** et l'égalité de tous devant le service public. L'État ne reconnaît ni ne subventionne aucun culte.",
+      "Pour l'agent, c'est une **neutralité religieuse** : pas de signe religieux ostensible, pas de prosélytisme, pas de traitement différent selon la religion.",
+      "Si un usager demande un traitement particulier au nom de sa religion, j'applique la règle commune. Si un collègue fait du prosélytisme, j'en parle à ma hiérarchie."
     ],
     attentes: [
       "Liberté de conscience et neutralité du service.",
@@ -163,9 +163,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de déontologie financière : le jury veut voir que vous comprenez les risques propres à une administration qui manipule de l'argent et des données.",
     reponse: [
-      "La probité est l'obligation de **ne pas utiliser sa fonction pour un avantage personnel** et d'éviter tout conflit d'intérêts. Elle interdit les cadeaux, les commissions, les favoritismes et l'usage privé des moyens du service.",
-      "Aux Finances publiques, elle est centrale : les agents traitent des données fiscales, des paiements et parfois des espèces. Accepter une enveloppe ou modifier un dossier pour un proche est une faute pénale qui détruit la confiance.",
-      " En pratique, je refuse tout cadeau ou avantage, je signale un conflit d'intérêts et je ne touche pas à un dossier qui concerne un proche."
+      "La probité interdit d'**utiliser sa fonction pour un avantage personnel** : cadeaux, commissions, favoritisme, usage privé des moyens du service.",
+      "Aux Finances publiques, elle est vitale : les agents traitent des données fiscales, des paiements et parfois des espèces.",
+      "Accepter une enveloppe ou modifier un dossier pour un proche est une **faute pénale**. Je refuse tout cadeau et je signale tout conflit d'intérêts."
     ],
     attentes: [
       "Le lien entre probité, confiance et consentement à l'impôt.",
@@ -193,9 +193,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury cherche une attitude concrète, pas une déclaration d'amour au collectif.",
     reponse: [
-      "Je clarifie ma part : je sais ce que je dois faire, je le fais dans les délais et je préviens si je ne peux pas. Je partage l'information utile pour qu'un collègue puisse reprendre le dossier.",
-      "J'aide un collègue en difficulté sans faire sa place, et je demande de l'aide assez tôt quand j'en ai besoin. Je respecte le travail de chacun et je ne commente pas les erreurs devant les usagers.",
-      "En cas de désaccord, j'en parle d'abord à la personne. Si cela persiste et gêne le service, je passe par la hiérarchie."
+      "Je fais ma part dans les délais et je préviens si je ne peux pas. Je partage l'information utile pour qu'un collègue puisse reprendre un dossier.",
+      "J'aide un collègue sans faire sa place et je demande de l'aide assez tôt. Je ne commente pas les erreurs devant les usagers.",
+      "En cas de désaccord, j'en parle d'abord à la personne. Si cela persiste, je passe par la hiérarchie."
     ],
     attentes: [
       "Une contribution personnelle claire et des relais.",
@@ -223,9 +223,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie que vous savez obéir sans être passif, et alerter sans être insubordonné.",
     reponse: [
-      "Je considère la hiérarchie comme un **cadre de responsabilité** : elle fixe les priorités, contrôle la régularité et protège l'agent. Mon rôle est d'exécuter les instructions légitimes, de rendre compte et de signaler les difficultés à temps.",
-      "Je ne suis pas passif : si je vois une erreur ou une difficulté, je le dis avec des faits et une proposition. Si une instruction me paraît contestable, je demande une explication et je propose une alternative, sans contourner la voie hiérarchique.",
-      "Si l'ordre était **manifestement illégal**, comme modifier un dossier ou communiquer une donnée confidentielle, je ne l'exécuterais pas et je le signalerais."
+      "La hiérarchie fixe les priorités, contrôle la régularité et protège l'agent. J'exécute les instructions légitimes et je rends compte.",
+      "Si je vois une erreur, je le dis avec des faits et une proposition. Si une instruction me paraît contestable, j'en demande l'explication.",
+      "Face à un ordre **manifestement illégal**, comme modifier un dossier ou révéler une donnée confidentielle, je ne l'exécute pas et je le signale."
     ],
     attentes: [
       "Loyauté, rendu compte et capacité d'alerte.",
@@ -253,9 +253,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury veut une initiative cadrée, pas un goût du risque.",
     reponse: [
-      "Oui, mais dans mon **périmètre**. Je distingue l'initiative qui améliore le service — proposer une organisation, préparer une réponse, anticiper un dossier — de la décision qui ne m'appartient pas.",
-      "Par exemple, si des usagers posent toujours la même question, je propose à mon responsable une fiche d'information ou une phrase type. Je demande un accord avant de modifier une procédure.",
-      " En cas d'urgence, j'agis dans les limites de ma fonction, puis je rends compte immédiatement."
+      "Oui, dans mon **périmètre** : je propose, je prépare, j'anticipe, mais je ne prends pas les décisions qui ne m'appartiennent pas.",
+      "Si des usagers posent toujours la même question, je propose à mon responsable une fiche d'information ou une phrase type.",
+      "En cas d'urgence, j'agis dans les limites de ma fonction, puis je rends compte immédiatement."
     ],
     attentes: [
       "Une initiative concrète, améliorante et tracée.",
@@ -283,9 +283,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre lucidité : le stress est normal, la question est ce que vous en faites.",
     reponse: [
-      "Je commence par **identifier ce qui stresse** : une échéance, un usager, une erreur possible, une surcharge. Ensuite j'agis : je découpe la tâche, je demande une priorisation à ma hiérarchie ou je prépare mes réponses.",
-      "Dans l'urgence, je reviens aux fondamentaux : sécuriser les personnes, ne pas décider hors cadre, noter les faits et alerter. **Les procédures écrites sont un appui**, pas une contrainte.",
-      "Je sais aussi reconnaître mes limites : si la charge reste trop lourde, j'en parle à mon responsable plutôt que de tenir jusqu'à l'épuisement."
+      "Je **repère ce qui stresse** : une échéance, un usager, une erreur possible, une surcharge. Ensuite j'agis : je découpe la tâche ou je demande une priorisation.",
+      "Dans l'urgence, je sécurise les personnes, je ne décide pas hors cadre, je note les faits et j'alerte. **Les procédures écrites sont un appui.**",
+      "Si la charge reste trop lourde, j'en parle à mon responsable avant d'aller jusqu'à l'épuisement."
     ],
     attentes: [
       "Des techniques concrètes et un recours à la hiérarchie.",
@@ -313,9 +313,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury cherche une méthode de priorisation, pas une aptitude au multitâche.",
     reponse: [
-      "Je liste ce qui est demandé, puis je classe selon l'échéance, l'impact pour l'usager et le risque juridique ou financier. Un usager qui attend au guichet passe avant un classement ; un délai légal passe avant une tâche de forme.",
-      "Si deux urgences arrivent ensemble, je préviens ma hiérarchie pour qu'elle arbitre. Je note ce qui reste à faire pour ne rien oublier et pour que le service puisse reprendre le dossier.",
-      "Je me méfie du multitâche : **je préfère finir une tâche courte, la tracer, puis passer à la suivante.**"
+      "Je liste les demandes et je classe selon l'échéance, l'impact pour l'usager et le risque juridique ou financier.",
+      "Un usager qui attend au guichet passe avant un classement ; un délai légal passe avant une tâche de forme.",
+      "Si deux urgences arrivent ensemble, je demande l'arbitrage de ma hiérarchie. Je note ce qui reste et je **finis une tâche avant de passer à la suivante**."
     ],
     attentes: [
       "Une méthode explicite de priorisation.",
@@ -343,9 +343,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question simple en apparence : le jury attend des qualités incarnées, pas une liste abstraite.",
     reponse: [
-      "Il faut d'abord de l'**écoute** : laisser la personne expliquer, reformuler, puis répondre. De la **clarté** : parler simplement, sans jargon, et dire l'étape suivante. Et de la **patience** : l'usager peut être stressé ou perdu avec le numérique.",
-      "Il faut aussi de la **rigueur** : ne pas inventer une réponse, vérifier dans le dossier et tracer ce qui a été dit. Et de la **maîtrise de soi** : ne pas répondre à l'agressivité, savoir poser une limite et appeler un responsable.",
-      "Enfin, la **discrétion** : l'accueil donne accès à des informations personnelles qu'on ne commente pas. Ces qualités s'apprennent avec l'expérience et les formations."
+      "Il faut de l'**écoute** : laisser la personne expliquer, reformuler, puis répondre. De la **clarté** : parler simplement et dire l'étape suivante.",
+      "Il faut de la **patience** face à un usager stressé ou perdu avec le numérique. Et de la **maîtrise de soi** : ne pas répondre à l'agressivité, savoir appeler un responsable.",
+      "Enfin, **rigueur** et **discrétion** : vérifier avant de répondre, tracer ce qui a été dit et ne pas commenter les informations personnelles."
     ],
     attentes: [
       "Écoute, clarté, patience, rigueur, maîtrise de soi.",
@@ -373,9 +373,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury évalue votre maturité relationnelle et votre capacité à ne pas polluer le service.",
     reponse: [
-      "Je commence par **baisser la tension** : je ne réponds pas à chaud et je propose de reparler à un moment calme, à l'écart des usagers. Un conflit devant un usager dégrade le service et l'image de l'administration.",
-      "Ensuite, je cherche les faits : ce qui a été dit, ce qui a été fait, ce qui pose problème. J'écoute la version de l'autre et je reformule la mienne sans accuser.",
-      "Si le désaccord persiste ou s'il s'agit d'un comportement inacceptable — insultes, harcèlement, discrimination — j'en informe ma hiérarchie, avec des faits et pas des rumeurs."
+      "Je **baisse la tension** : je ne réponds pas à chaud et je propose de reparler à un moment calme, à l'écart des usagers.",
+      "Je cherche ensuite les faits : ce qui a été dit, ce qui a été fait. J'écoute l'autre et je reformule sans accuser.",
+      "Si le désaccord persiste, j'informe ma hiérarchie avec des faits. Même chose pour des insultes, du harcèlement ou une discrimination."
     ],
     attentes: [
       "Apaissement, faits, discussion directe puis hiérarchie.",
@@ -403,9 +403,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre rapport à l'erreur dans une administration où une saisie peut avoir des conséquences financières.",
     reponse: [
-      "Je le signale **immédiatement**, sans attendre de voir si cela se remarque. Une erreur connue tôt se corrige souvent ; une erreur cachée s'aggrave et devient un problème de confiance.",
-      "Je décris les faits : ce que j'ai fait, sur quel dossier, à quelle date. Je propose une correction ou je demande à qui m'adresser, puis je vérifie qu'elle a bien été faite. Je n'accuse ni un collègue ni l'outil.",
-      "Ensuite, j'en tire une leçon : vérifier deux fois une donnée sensible, demander une relecture en cas de doute."
+      "Je le signale **immédiatement**, sans attendre de voir si cela se remarque. Une erreur cachée s'aggrave et devient un problème de confiance.",
+      "Je décris les faits : ce que j'ai fait, sur quel dossier, à quelle date. Je propose ou je demande une correction, puis je vérifie qu'elle a été faite.",
+      "Je n'accuse ni un collègue ni l'outil. Je retiens la leçon : vérifier deux fois une donnée sensible et demander une relecture en cas de doute."
     ],
     attentes: [
       "Signalement immédiat, faits, correction et suivi.",
@@ -433,9 +433,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de socle : le jury attend les valeurs du service public et la déontologie propre aux Finances publiques, reliées à votre comportement.",
     reponse: [
-      "La DGFiP s'appuie sur les **valeurs du service public** : intérêt général, égalité de traitement, neutralité, laïcité, continuité et probité. Elle ajoute des exigences propres à sa mission : **secret professionnel, exemplarité fiscale** et interdiction de consulter les applications sans motif professionnel.",
-      "En mots simples : **honnêteté** (dire la règle et ne pas se servir), **loyauté** (servir l'institution et signaler une anomalie) et **altruisme** (aider l'usager sans rien attendre en retour, sans juger sa situation).",
-      "Ces valeurs se voient au quotidien : à l'accueil, dans la discrétion d'un dossier et dans le refus d'un cadeau ou d'un passe-droit."
+      "La DGFiP s'appuie sur les **valeurs du service public** : intérêt général, égalité de traitement, neutralité, laïcité, continuité et probité.",
+      "Elle ajoute des exigences propres : **secret professionnel, exemplarité fiscale** et interdiction de consulter les applications sans motif professionnel.",
+      "En mots simples : **honnêteté** (dire la règle et ne pas se servir), **loyauté** (servir l'institution et signaler une anomalie) et **altruisme** (aider l'usager sans contrepartie)."
     ],
     attentes: [
       "Citer des valeurs exactes : probité, neutralité, laïcité, secret professionnel, égalité, continuité.",
@@ -454,6 +454,37 @@ window.BANQUE = (window.BANQUE || []).concat([
   },
 
   {
+    id: "s-principes-dgfip",
+    cat: 4,
+    theme: "Les principes de la DGFiP",
+    statut: "probable",
+    importance: "redhibitoire",
+    question: "Quels sont les principes déontologiques de la DGFiP ?",
+    duree: 90,
+    enjeu: "Question de socle : le jury attend chaque principe nommé et défini simplement, avec les exigences propres aux Finances publiques.",
+    reponse: [
+      "**Envers les usagers** : **neutralité** (ne pas manifester ses opinions politiques ou religieuses), **impartialité** (traiter sans préjugé ni lien personnel), **égalité de traitement** (même règle pour tous), **laïcité** (neutralité religieuse de l'agent, liberté de conscience de l'usager), **secret professionnel** (ne pas révéler les informations apprises dans ses fonctions) et **continuité** (le service fonctionne toujours).",
+      "**Intégrité** : **probité** (honnêteté : ne pas utiliser sa fonction pour un avantage personnel, refuser les cadeaux et signaler un conflit d'intérêts), **dignité** (comportement irréprochable) et **exemplarité** (respecter les règles que l'on applique).",
+      "**Envers l'administration** : **obéissance hiérarchique** (exécuter les instructions légitimes), **loyauté** (servir l'institution et signaler une anomalie), **devoir de réserve** (mesure dans l'expression publique) et **rendre compte** (informer sa hiérarchie).",
+      "**Propres à la DGFiP** : **secret fiscal** (ne pas divulguer les données fiscales des usagers, sanctions pénales), **exemplarité fiscale** (respecter ses propres obligations fiscales) et **interdiction absolue de consulter les applications** sans motif professionnel."
+    ],
+    attentes: [
+      "Chaque principe nommé et défini en une phrase.",
+      "Les exigences propres à la DGFiP : secret fiscal, exemplarité fiscale, usage des applications."
+    ],
+    eviter: [
+      "Réciter une liste sans définir.",
+      "Oublier les principes envers l'administration ou les exigences propres à la DGFiP."
+    ],
+    relances: [
+      "Quelle différence entre probité et intégrité ?",
+      "Que signifie l'exemplarité en matière fiscale ?"
+    ],
+    motsCles: ["principes", "probité", "neutralité", "laïcité", "impartialité", "égalité de traitement", "secret professionnel", "réserve", "loyauté", "exemplarité fiscale"],
+    source: "Guide de déontologie DGFiP ; mémo « Principes et valeurs du fonctionnaire » ; Rejoindre les Finances publiques, Valeurs et engagements sociaux, 2026"
+  },
+
+  {
     id: "s-expliquer-technique",
     cat: 4,
     theme: "Expliquer un problème technique",
@@ -463,9 +494,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre pédagogie et votre capacité à traduire un sujet technique en langage clair, comme face à un usager.",
     reponse: [
-      "J'écoute d'abord ce que la personne constate, sans jargon : depuis quand, sur quel poste, ce qui a changé juste avant.",
-      "J'explique ensuite avec **des mots simples et une seule action à la fois** : « essayez de redémarrer », « vérifiez ce câble ». Je confirme chaque étape et je traduis le technique : « le poste ne trouve plus le réseau » plutôt que « problème d'IP ».",
-      "Si la panne dépasse mon périmètre, je préviens l'équipe technique et je dis à la personne **ce qui va se passer et sous quel délai**."
+      "J'écoute ce que la personne constate : depuis quand, sur quel poste, ce qui a changé juste avant.",
+      "J'explique avec **des mots simples et une seule action à la fois** : « essayez de redémarrer », « vérifiez ce câble ». Je traduis : « le poste ne trouve plus le réseau » plutôt qu'« IP ».",
+      "Si la panne dépasse mon périmètre, je préviens l'équipe technique et je dis **ce qui va se passer et sous quel délai**."
     ],
     attentes: [
       "Une méthode : écouter, simplifier, faire une chose à la fois.",
@@ -493,9 +524,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie que vous avez compris qu'un poste de courrier donne accès à des informations personnelles.",
     reponse: [
-      "Au secrétariat général passent **les courriers, les e-contacts et les réclamations de tous les usagers** : situations fiscales, adresses, état civil. J'ai accès à des informations que je n'ai aucun droit de commenter en dehors du service.",
-      "Concrètement, je ne consulte un dossier que pour le traiter, je ne laisse pas un courrier ouvert sur un bureau et je ne raconte pas ce que j'ai lu. Le secret s'applique aussi **entre collègues**.",
-      "La discrétion protège l'usager et la crédibilité du service. Si un document sensible est mal orienté ou égaré, je le signale tout de suite à ma hiérarchie."
+      "Au secrétariat général passent **les courriers, les e-contacts et les réclamations de tous les usagers** : situations fiscales, adresses, état civil.",
+      "Je ne consulte un dossier que pour le traiter. Je ne laisse pas un courrier ouvert sur un bureau et je ne raconte pas ce que j'ai lu. Le secret s'applique aussi **entre collègues**.",
+      "Si un document sensible est mal orienté ou égaré, je le signale tout de suite à ma hiérarchie."
     ],
     attentes: [
       "Le lien entre accès aux données et secret professionnel.",
@@ -523,9 +554,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury demande une preuve : il attend une organisation concrète, pas une affirmation.",
     reponse: [
-      "Je découpe chaque demande en **une trace écrite et un délai** : qui demande, quoi, pour quand, à qui c'est transmis. Un courrier ou un e-contact est enregistré et orienté le jour même.",
-      "Je classe selon l'urgence réelle : un délai légal ou une audience passe avant une simple demande d'information. Si deux urgences arrivent ensemble, **je demande l'arbitrage de ma hiérarchie**.",
-      "Je vérifie en fin de journée ce qui est traité et ce qui reste. C'est une méthode que j'ai apprise en informatique, où il faut tester et tracer chaque intervention."
+      "Je note chaque demande avec **une trace et un délai** : qui, quoi, pour quand, à qui. Un courrier ou un e-contact est orienté le jour même.",
+      "Je classe selon l'urgence : un délai légal ou une audience passe avant une demande d'information. Si deux urgences arrivent ensemble, **je demande l'arbitrage de ma hiérarchie**.",
+      "Je vérifie en fin de journée ce qui est traité et ce qui reste. J'ai appris cette méthode en informatique : tester et tracer chaque intervention."
     ],
     attentes: [
       "Des outils simples : trace, délai, priorité.",

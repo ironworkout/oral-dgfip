@@ -14,8 +14,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Question politique déguisée : le jury teste votre capacité à ne pas prendre position au nom de l'administration.",
     reponse: [
       "Je ne juge pas le niveau de l'impôt : **ce n'est pas mon rôle**. Ce choix relève du Parlement et du débat démocratique.",
-      "Si je suis recruté, j'applique la loi avec équité et je l'explique à l'usager. L'impôt finance les services publics et la solidarité.",
-      "Si on me demande mon avis personnel, je réponds que je ne l'exprime pas au nom du service et je reviens à la situation de l'usager."
+      "Je n'exprime pas d'opinion personnelle au nom du service. J'applique la loi et je l'explique à l'usager.",
+      "L'impôt finance les services publics et la solidarité."
     ],
     attentes: [
       "Refus de prendre position politiquement, sans fuite.",
@@ -43,8 +43,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Sujet syndical et politique : le jury vérifie que vous savez en parler sans militantisme et sans nier la réalité.",
     reponse: [
-      "Je sais que les effectifs de la DGFiP baissent depuis plusieurs années, avec la dématérialisation et la modernisation. Je ne le nie pas.",
-      "Ces changements pèsent sur l'organisation et la charge des agents. Mon rôle de futur agent est de servir les usagers avec les moyens disponibles, de signaler les difficultés et de m'organiser avec l'équipe.",
+      "La DGFiP a perdu des effectifs, en lien avec la dématérialisation et la modernisation.",
+      "Ces changements pèsent sur l'organisation et la charge des agents. Je sers les usagers avec les moyens disponibles, je signale les difficultés et je m'organise avec l'équipe.",
       "Je ne suis pas là pour arbitrer une politique publique : **je sers les usagers et je respecte les règles**."
     ],
     attentes: [
@@ -73,9 +73,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre cohérence : la réponse doit expliquer le choix sans le justifier par l'échec.",
     reponse: [
-      "Je ne vois pas mon diplôme comme un obstacle. **J'ai choisi ce concours pour le métier**, pas par défaut.",
-      "Mon parcours m'a apporté la rigueur, la rédaction et la capacité à expliquer une règle. Le diplôme peut m'aider à progresser plus tard, par la formation et le concours interne.",
-      "Je sais aussi ce que je dois apprendre : le fonctionnement concret d'un service, les outils et la relation avec un usager mécontent."
+      "Non. **J'ai choisi ce concours pour le métier**, pas par défaut. Mon diplôme n'est pas un obstacle.",
+      "Mes études m'ont apporté la rigueur, la rédaction et la capacité à expliquer une règle. Elles m'aideront à progresser par la formation et le concours interne.",
+      "Je sais ce que je dois encore apprendre : le fonctionnement d'un service, les outils et la relation avec un usager mécontent."
     ],
     attentes: [
       "Un choix assumé, pas une justification par l'échec.",
@@ -103,9 +103,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie votre représentation du travail réel et votre capacité à trouver de l'intérêt dans des tâches répétitives.",
     reponse: [
-      "Je ne confonds pas routine et ennui. Enregistrer un courrier, vérifier une pièce ou répondre au téléphone demande de l'attention : **la répétition garantit l'égalité de traitement**.",
-      "Ce qui m'intéresse, c'est le contact avec le public : chaque usager a une situation différente et il faut adapter l'explication.",
-      "Si je m'ennuie, je demanderai à apprendre une tâche ou à suivre une formation."
+      "Non. Je ne confonds pas routine et ennui : enregistrer un courrier ou vérifier une pièce demande de l'attention, et **la répétition garantit l'égalité de traitement**.",
+      "Le contact avec le public m'intéresse : chaque usager a une situation différente et il faut adapter l'explication.",
+      "Si une tâche devient répétitive, je demande à apprendre autre chose ou à suivre une formation."
     ],
     attentes: [
       "Une vision réaliste des tâches répétitives.",
@@ -133,9 +133,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury cherche à savoir si vous venez pour le statut ou pour le métier.",
     reponse: [
-      "La sécurité de l'emploi compte, mais **ce n'est pas ma première raison**. Sinon, j'aurais choisi n'importe quel concours de la fonction publique.",
+      "La sécurité de l'emploi compte, mais **ce n'est pas ma première raison**. Sinon, j'aurais choisi n'importe quel concours.",
       "Ce qui m'attire, c'est le métier : servir les usagers, appliquer une règle commune et travailler en équipe. Le statut apporte aussi des obligations : neutralité, réserve, mobilité.",
-      "Je sais que le statut ne dispense pas de faire ses preuves : il y a un stage, une évaluation et des formations."
+      "Le statut ne dispense pas de faire ses preuves : stage, évaluation et formations."
     ],
     attentes: [
       "Le statut reconnu sans en faire la motivation principale.",
@@ -164,8 +164,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Question politique : le jury attend une position juridique et professionnelle, pas une opinion partisane.",
     reponse: [
       "Le droit de grève est un **droit constitutionnel** des agents publics. Il s'exerce dans un cadre : préavis et continuité du service public.",
-      "Si je suis agent, je respecte ce cadre et je ne commente pas les mouvements sociaux devant les usagers. **Mon opinion personnelle reste au-dehors du service.**",
-      "Je sais aussi que le dialogue social existe : représentants du personnel, négociations et instances permettent d'exprimer les difficultés."
+      "Je respecte ce cadre et je ne commente pas les mouvements sociaux devant les usagers. **Mon opinion personnelle reste au-dehors du service.**",
+      "Le dialogue social existe aussi : représentants du personnel, négociations et instances."
     ],
     attentes: [
       "La reconnaissance du droit et de ses limites.",
@@ -195,7 +195,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "Non. Je n'ai jamais dissimulé de revenus ni demandé une aide à laquelle je n'avais pas droit. Je déclare mes revenus et je paie ce que je dois.",
       "Si j'ai fait une erreur, je l'ai corrigée. **La différence entre l'erreur et la fraude, c'est l'intention** de se soustraire à l'impôt.",
-      "Je comprends cette question : un agent des Finances publiques doit être irréprochable, car il manipule des données et applique des règles qu'il doit respecter lui-même."
+      "Un agent des Finances publiques doit être irréprochable : il applique des règles qu'il doit respecter lui-même."
     ],
     attentes: [
       "Une réponse claire et cohérente.",
@@ -224,8 +224,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Le jury attend un défaut réel, analysé, avec une correction en cours. Pas un faux défaut.",
     reponse: [
       "Mon défaut est l'**impatience**. Quand une tâche traîne, j'ai tendance à vouloir la finir moi-même, quitte à empiéter sur le travail d'un collègue.",
-      "J'ai changé : je vérifie d'abord si le collègue a besoin d'aide, je demande une priorisation à ma hiérarchie et j'accepte de ne pas tout contrôler.",
-      "Je garde l'énergie, mais je la canalise."
+      "J'ai corrigé : je vérifie si le collègue a besoin d'aide, je demande une priorisation à ma hiérarchie et j'accepte de ne pas tout contrôler."
     ],
     attentes: [
       "Un défaut crédible, avec un exemple et une correction.",
@@ -253,7 +252,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre ego : un agent qui se braque ne peut pas travailler en équipe ni accueillir un retour d'usager.",
     reponse: [
-      "Je demande un exemple précis et je vérifie les faits avant de répondre. Si la critique est justifiée, je corrige ; si elle me paraît injuste, je l'explique calmement.",
+      "Je demande un exemple précis et je vérifie les faits. Si la critique est justifiée, je corrige. Si elle est injuste, je l'explique calmement.",
       "Avec un usager, la critique vise le service ou la règle, pas moi. Je l'écoute, je reformule et je réponds sur le fond."
     ],
     attentes: [
@@ -282,7 +281,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question éthique : le jury vérifie que vous distinguez performance légitime et pression abusive.",
     reponse: [
-      "Je demande d'abord ce qui est attendu : un objectif de qualité ou de délai, ou une pression pour redresser à tout prix. **Un objectif de performance est légitime ; une consigne injuste ne l'est pas.**",
+      "Je demande ce qui est attendu : un objectif de qualité ou de délai, ou une pression pour redresser à tout prix. **Un objectif de performance est légitime ; une consigne injuste ne l'est pas.**",
       "Je rappelle les règles : le contrôle repose sur des critères objectifs et chaque contribuable est traité équitablement. Je ne modifie pas un dossier et je ne signe pas un acte irrégulier.",
       "Si la pression persiste, je m'adresse au niveau supérieur."
     ],
@@ -312,9 +311,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question qui invite à critiquer son futur employeur : le jury attend une réponse nuancée et professionnelle.",
     reponse: [
-      "Je comprends la gêne des usagers. **La lenteur apparente correspond souvent à des vérifications nécessaires** : régularité, contradictoire, protection des données.",
-      "Tout n'est pas parfait, mais un agent peut agir : expliquer les étapes, donner un délai réaliste, ne pas redemander une pièce déjà fournie et tracer la demande.",
-      "Si un usager se plaint, je reconnais la difficulté, j'explique ce qui est en cours et je donne un point de contact."
+      "Oui, certaines démarches sont longues. **La lenteur apparente correspond souvent à des vérifications nécessaires** : régularité, contradictoire, protection des données.",
+      "Un agent peut agir : expliquer les étapes, donner un délai réaliste, ne pas redemander une pièce déjà fournie et tracer la demande.",
+      "Face à un usager qui se plaint, je reconnais la difficulté, j'explique ce qui est en cours et je donne un point de contact."
     ],
     attentes: [
       "Reconnaissance de la gêne de l'usager et explication du cadre.",
@@ -342,9 +341,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question de clôture : le jury attend une réponse confiante et concrète, sans comparaison arrogante.",
     reponse: [
-      "Je ne connais pas les autres candidats, donc je ne me compare pas. **J'apporte de la fiabilité**, une capacité à comprendre une règle et à l'expliquer, et l'envie de servir les usagers.",
+      "**J'apporte de la fiabilité**, la capacité à comprendre une règle et à l'expliquer, et l'envie de servir les usagers.",
       "Mon parcours le montre : j'ai travaillé en équipe, au contact du public, et j'ai appris à m'organiser et à reconnaître une erreur.",
-      "Je connais le cadre : secret professionnel, neutralité, travail en équipe. **Je viens pour construire un parcours dans la DGFiP**, avec la formation et l'expérience."
+      "Je connais le cadre : secret professionnel, neutralité, travail en équipe. **Je viens construire un parcours dans la DGFiP**, avec la formation et l'expérience."
     ],
     attentes: [
       "Deux ou trois atouts prouvés par des exemples.",
@@ -372,9 +371,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question piège sur votre situation : le jury teste votre connaissance du statut et votre honnêteté.",
     reponse: [
-      "Non, un contrat reste un contrat : il a une durée et un terme. **Seul le concours permet d'être nommé titulaire** et de construire une carrière dans la DGFiP.",
-      "Mon contrat me permet de découvrir le service et d'y être utile. Je le vis comme une chance : je dois montrer par mon travail que je mérite d'y rester par le concours.",
-      "Un renouvellement peut arriver, mais **ce n'est ni automatique ni un droit**. Je prépare donc le concours sérieusement."
+      "Non. Un contrat a une durée et un terme. **Seul le concours permet d'être nommé titulaire** et de construire une carrière dans la DGFiP.",
+      "Mon contrat me permet de découvrir le service et d'y être utile. Je dois montrer par mon travail que je mérite d'y rester par le concours.",
+      "Un renouvellement n'est **ni automatique ni un droit**. Je prépare donc le concours sérieusement."
     ],
     attentes: [
       "Connaître la différence entre contrat et statut.",
@@ -402,8 +401,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question piège sur la cohérence de votre reconversion : le jury veut être rassuré sur votre motivation à durer.",
     reponse: [
-      "Non, je cherche **un métier avec du sens et du contact**, pas la nouveauté technique permanente. Au SDIF, chaque courrier est une situation différente à comprendre, vérifier et orienter.",
-      "Mes compétences informatiques restent un atout : je peux aider un usager à faire sa démarche en ligne ou aider un collègue en cas de difficulté.",
+      "Non. Je cherche **un métier avec du sens et du contact**, pas la nouveauté technique permanente. Au SDIF, chaque courrier est une situation différente à comprendre et à orienter.",
+      "Mes compétences informatiques restent un atout : je peux aider un usager à faire sa démarche en ligne ou un collègue en difficulté.",
       "Si je m'ennuyais, ce serait un signe que je n'ai pas pris assez d'initiatives. **Je cherche des responsabilités et une équipe.**"
     ],
     attentes: [
@@ -433,7 +432,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Le jury piège ceux qui se vantent d'une qualité sans la prouver : il attend une scène vécue, pas une définition.",
     reponse: [
       "À la DISI Nord, je vérifiais les prises réseau d'un site avant le déploiement de la ToIP. Je suivais toujours le même ordre : **lire le plan, tester chaque prise, noter le résultat et étiqueter ce qui reste à reprendre**.",
-      "Quand une prise était hors service, je la signalais à l'entreprise avec son numéro et je la contrôlais après réparation. Le site était livré sans mauvaise surprise et gardait une trace claire.",
+      "Si une prise était hors service, je la signalais à l'entreprise avec son numéro et je la contrôlais après réparation.",
       "Aujourd'hui, au secrétariat général, chaque demande est enregistrée, orientée et suivie."
     ],
     attentes: [

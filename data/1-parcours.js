@@ -17,9 +17,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 120,
     enjeu: "C'est l'ouverture de l'entretien et la seule partie que vous maîtrisez à 100 %. Le jury y cherche une trajectoire lisible, pas un CV récité.",
     reponse: [
-      "Je dispose de **deux minutes au plus**. Je découpe donc ma présentation en quatre temps : accroche, parcours, motivations, projet.",
-      "Je commence par une **accroche** courte : mon nom, ma situation actuelle et une phrase qui résume ma trajectoire. Je présente ensuite deux ou trois étapes de mon parcours, dont mon expérience à la DGFiP, avec pour chacune une compétence utile au poste : sens du service, rigueur, discrétion. Je termine par ma motivation et mon projet.",
-      "Je parle avec des **phrases courtes**, sans réciter, et je m'entraîne au chronomètre pour rester sous les deux minutes."
+      "**Deux minutes au plus** : accroche, parcours, motivations, projet. Je parle sans réciter, avec des phrases courtes.",
+      "Accroche : mon nom, ma situation et une phrase qui résume ma trajectoire. Puis deux ou trois étapes de mon parcours, dont mon expérience à la DGFiP. Pour chacune, une compétence utile au poste.",
+      "Je termine par ma motivation, mon projet et une phrase ouverte."
     ],
     attentes: [
       "Une trajectoire compréhensible en une écoute, avec des étapes choisies et non subies.",
@@ -48,9 +48,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury ne veut pas un bulletin commenté, mais voir si vous savez tirer une compétence d'une scolarité ordinaire, y compris d'une matière où vous étiez en difficulté.",
     reponse: [
-      "Je ne récite pas mon bulletin. Je retiens **deux éléments** : une méthode qui m'a appris à travailler et un projet collectif qui m'a appris à m'organiser.",
-      "Les mathématiques m'ont appris la **rigueur** : vérifier un exercice, accepter la correction et recommencer. Un projet en groupe m'a appris à répartir les tâches et à tenir un délai. Ces qualités servent au poste : saisir sans erreur et rendre compte.",
-      "Si une matière a été difficile, je le dis simplement : j'ai changé de méthode et demandé de l'aide. **L'échec scolaire n'est pas disqualifiant.**"
+      "Mon **BTS et ma licence AIS**, suivis en alternance, m'ont appris une méthode de travail. J'analyse une demande, je cherche l'information et je rédige un compte rendu.",
+      "Les projets en groupe m'ont appris à répartir les tâches, tenir un délai et écouter les autres.",
+      "Ces qualités servent directement au poste : saisir sans erreur, vérifier et rendre compte."
     ],
     attentes: [
       "Deux exemples choisis plutôt qu'une énumération de notes.",
@@ -78,9 +78,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Le jury teste votre lucidité et votre capacité à corriger sans vous effondrer ni vous justifier. Un échec bien raconté vaut mieux qu'une réussite abstraite.",
     reponse: [
-      "Je choisis un échec **réel mais réparable**. Je raconte le contexte, ce que j'avais prévu, ce qui n'a pas fonctionné et ce que j'ai changé ensuite.",
-      "J'ai raté un examen parce que j'avais commencé mes révisions trop tard, sans me tester. La cause n'était pas un manque de capacité, mais une **méthode inadaptée**. J'ai révisé par séances courtes avec des tests réguliers, et j'ai réussi la session suivante.",
-      "Ce que j'en garde : je vérifie ma méthode avant de m'engager et je signale une difficulté avant l'échéance. **Un agent qui reconnaît une erreur à temps protège le service.**"
+      "J'ai échoué à un examen : j'avais commencé mes révisions trop tard, sans me tester.",
+      "La cause était une **méthode inadaptée**, pas un manque de capacité. J'ai révisé par séances courtes avec des tests réguliers et j'ai réussi la session suivante.",
+      "Depuis, je vérifie ma méthode avant de m'engager et je signale une difficulté avant l'échéance."
     ],
     attentes: [
       "Un échec assumé, avec une cause analysée et une correction vérifiable.",
@@ -108,9 +108,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Le jury cherche une preuve de savoir-être, pas une liste de fonctions. Une scène précise vaut mieux qu'un poste décrit en entier.",
     reponse: [
-      "Je choisis une expérience avec **une difficulté et une décision à prendre** : un usager mécontent, un délai serré ou une erreur à rattraper. Je la raconte en une minute.",
-      "Lors d'un stage, une personne s'est présentée sans rendez-vous avec un dossier incomplet. Je l'ai écoutée, j'ai vérifié les pièces manquantes et je lui ai expliqué ce qu'il fallait fournir. Le dossier a été traité.",
-      "J'ai appris à **écouter avant d'expliquer**, à ne pas promettre ce que je ne peux pas tenir et à alerter assez tôt. C'est ce que demande un poste d'accueil aux Finances publiques."
+      "À la DISI Nord, je vérifiais les prises réseau d'un site avant le déploiement de la ToIP.",
+      "Quand une prise était hors service, je la signalais à l'entreprise. Je la contrôlais après réparation.",
+      "J'ai appris à **travailler avec méthode**, à rendre compte et à ne rien laisser sans trace."
     ],
     attentes: [
       "Une situation concrète avec un rôle personnel clairement identifié.",
@@ -138,9 +138,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury vérifie la cohérence du parcours et votre capacité à en parler simplement. Le silence ou la justification excessive attirent plus l'attention que la période elle-même.",
     reponse: [
-      "Je réponds **factuellement et brièvement** : formation, recherche d'emploi, période familiale ou reconversion. Je donne la raison principale, sans détails inutiles.",
-      "Je dis ce que j'ai fait pendant cette période : une formation, des démarches, du bénévolat ou un travail saisonnier. Si je n'ai rien pu faire, je le dis simplement : reconnaître une période difficile est plus crédible qu'inventer une activité.",
-      "Je termine par ce que cette période m'a appris."
+      "J'explique la **raison principale** en une phrase : formation, recherche d'emploi, période familiale ou reconversion.",
+      "J'indique ce que j'ai fait pendant cette période : formation, démarches, bénévolat ou travail saisonnier.",
+      "Si je n'ai rien pu faire, je le dis sans détour. Je termine par ce que cette période m'a appris."
     ],
     attentes: [
       "Une explication courte, stable et cohérente avec le dossier.",
@@ -168,9 +168,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury vérifie que votre candidature est réfléchie et préparée, pas une inscription par défaut.",
     reponse: [
-      "J'ai découvert la DGFiP en alternance à la DISI Nord, puis en tant que contractuel au secrétariat général du SDIF. **Ce concours est l'étape logique** : je veux devenir titulaire du métier que j'exerce déjà.",
-      "Ma candidature est préparée : je connais les missions et l'organisation de la DGFiP, j'ai échangé avec des agents et je m'entraîne à l'oral. Je peux expliquer le métier : accueil, traitement de dossiers, rigueur et confidentialité.",
-      "Je ne candidate pas par défaut. **Mon choix est réfléchi et daté** : je veux m'engager durablement dans ce service public."
+      "J'ai découvert la DGFiP en alternance à la DISI Nord, puis comme contractuel au secrétariat général du SDIF. **Ce concours est l'étape logique** pour devenir titulaire.",
+      "Je connais les missions et l'organisation de la DGFiP. Je m'entraîne à l'oral et je prépare le métier : accueil, dossiers, rigueur, confidentialité.",
+      "Mon choix est réfléchi : je veux m'engager durablement dans ce service public."
     ],
     attentes: [
       "Un déclencheur personnel, pas seulement un argument de stabilité.",
@@ -198,9 +198,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury veut savoir si vous vous projetez dans le poste sans être ni dans le fantasme ni dans l'immobilisme.",
     reponse: [
-      "**À court terme**, je veux réussir la scolarité à l'ENFiP, découvrir mon service et devenir rapidement autonome : accueil, saisie, traitement de dossiers et relations avec les usagers.",
-      "**À moyen terme**, je veux approfondir un domaine, comme la fiscalité des particuliers ou la gestion comptable locale, et prendre des responsabilités dans l'équipe. La DGFiP propose des formations internes et des mobilités.",
-      "**À long terme**, je sais que je pourrai évoluer par concours interne ou examen professionnel, notamment vers le grade de contrôleur. Mon premier objectif reste de bien faire mon travail, avec fiabilité et discrétion."
+      "**À court terme** : réussir la scolarité à l'ENFiP, découvrir mon service et devenir autonome.",
+      "**À moyen terme** : approfondir la fiscalité des particuliers ou la gestion comptable locale. Je veux aussi prendre des responsabilités dans l'équipe.",
+      "**À long terme** : évoluer par concours interne ou examen professionnel, notamment vers le grade de contrôleur."
     ],
     attentes: [
       "Une progression réaliste, du premier poste aux évolutions possibles.",
@@ -228,9 +228,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "La question laisse au jury le dernier mot, et à vous une occasion de montrer que vous vous projetez dans la scolarité et le poste.",
     reponse: [
-      "Deux réponses sont acceptables : **avoir une question utile** ou **ne pas en avoir** et le dire simplement. Je ne meuble pas avec une question dont la réponse figure dans l'avis de concours.",
-      "Une bonne question porte sur le début de carrière : l'organisation de la scolarité à l'ENFiP, les conditions d'affectation ou l'accompagnement d'un nouvel agent. Par exemple : « Comment se passe l'accompagnement d'un agent qui arrive dans un SIP ? »",
-      "Je ne pose **jamais** de question sur les congés, les primes ou les mutations. Je remercie le jury et je conclus calmement."
+      "Oui. Je poserais une question sur le **début de carrière** : « Comment accompagne-t-on un nouvel agent dans un service ? »",
+      "Sinon, je dis simplement que je n'ai pas de question. Je ne pose pas une question dont la réponse figure déjà dans l'avis de concours.",
+      "Je ne pose jamais de question sur les congés, les primes ou les mutations. Je remercie le jury et je termine."
     ],
     attentes: [
       "Une question liée au poste ou à la prise de fonction.",
@@ -258,9 +258,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury creuse votre présentation pour voir si vous tirez une compétence de chaque expérience et si votre parcours est cohérent.",
     reponse: [
-      "**L'informatique** m'a apporté la rigueur technique et le sens du diagnostic. En alternance à la DISI Nord, je vérifiais des prises, testais des équipements et traçais chaque intervention. Une erreur se voit tout de suite.",
-      "**Les services fonciers** m'ont apporté le rapport à l'usager et la gestion de dossiers dans un cadre réglementé. Au secrétariat général du SDIF, je qualifie et j'oriente les demandes. J'y ai appris la confidentialité et la précision.",
-      "Ces deux expériences se rejoignent dans le métier d'agent administratif : **traiter une demande avec méthode et la rendre compréhensible pour l'usager**."
+      "**L'informatique** m'a apporté la rigueur technique. À la DISI Nord, je vérifiais des prises, testais des équipements et traçais chaque intervention.",
+      "**Les services fonciers** m'ont apporté le sens de l'usager. Au secrétariat général du SDIF, je qualifie et j'oriente les demandes avec confidentialité.",
+      "Les deux se rejoignent dans le métier d'agent administratif : traiter une demande avec méthode et l'expliquer simplement."
     ],
     attentes: [
       "Une compétence concrète tirée de chaque expérience.",
@@ -288,9 +288,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie que ce changement est un choix réfléchi et non une fuite ou un échec.",
     reponse: [
-      "Ce n'est pas un renoncement à l'informatique, mais un **choix de métier**. L'alternance m'a montré ce que j'aimais : la méthode, le dépannage et le contact. Ce qui me manquait : un lien direct avec le service à l'usager.",
-      "Les services fonciers m'attirent parce qu'on y traite **des dossiers concrets**, avec une conséquence réelle pour les propriétaires : une déclaration, une valeur locative, une taxe foncière.",
-      "Mon expérience à la DISI Nord me sert au SDIF, notamment pour comprendre le réseau et la sécurité des données. **Je cherche un parcours cohérent**, pas une collection d'expériences."
+      "C'est un **choix de métier**, pas un abandon de l'informatique. L'alternance m'a plu pour la méthode et le dépannage.",
+      "Ce qui me manquait : un lien direct avec l'usager et un cadre réglementaire. Les services fonciers traitent des dossiers concrets, avec un effet réel pour les propriétaires.",
+      "Mon expérience à la DISI reste un atout pour le SDIF : réseau, outils et sécurité des données."
     ],
     attentes: [
       "Un choix expliqué par un désir (contact, service, cadre), pas par une critique de l'ancien milieu.",
@@ -318,9 +318,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury teste la cohérence entre un diplôme de niveau supérieur et un concours de catégorie C : la réponse doit être humble et concrète.",
     reponse: [
-      "Mes études m'ont donné **des bases techniques et une méthode de travail** : analyser une demande, chercher l'information, tester et rédiger un compte rendu. En licence, j'ai appris l'autonomie.",
-      "Le diplôme ne remplace pas l'expérience : à la DISI comme au SDIF, il faut s'adapter au service. La catégorie C n'est pas un poste au rabais : c'est **un niveau d'entrée avec des responsabilités réelles** d'accueil, de saisie et de confidentialité.",
-      "Je veux réussir ce concours et faire mes preuves sur le terrain. Plus tard, je préparerai le concours interne de contrôleur, après avoir appris le métier."
+      "Mon **BTS et ma licence AIS** m'ont donné des bases techniques. Ils m'ont aussi appris une méthode : analyser une demande, chercher l'information, rédiger un compte rendu.",
+      "En licence, j'ai appris l'autonomie. À la DISI comme au SDIF, le diplôme ne remplace pas l'expérience du terrain.",
+      "La catégorie C n'est pas un poste au rabais : c'est un niveau d'entrée avec des responsabilités réelles. Je veux faire mes preuves, puis préparer le concours interne de contrôleur."
     ],
     attentes: [
       "Des compétences transférables nommées (méthode, autonomie, rédaction).",
@@ -348,9 +348,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury évalue votre autonomie et votre fiabilité : savoir apprendre seul ne veut pas dire improviser.",
     reponse: [
-      "Je commence par **observer et lire** : la notice, la documentation ou la procédure interne. Je note les étapes que je ne comprends pas.",
-      "Je m'entraîne ensuite sur un cas réel ou un environnement de test, en refaisant l'opération deux ou trois fois. Je vérifie le résultat et je demande confirmation à un collègue pour une opération sensible. **Je préfère poser une question plutôt que de deviner.**",
-      "Une fois l'outil compris, je garde une trace écrite, par exemple un mémo à transmettre. Cela m'a servi à la DISI et m'aidera à la DGFiP."
+      "Je lis la notice ou la procédure interne, puis je note les étapes que je ne comprends pas.",
+      "Je m'entraîne sur un cas réel ou un environnement de test. Je vérifie le résultat et je demande confirmation pour une opération sensible.",
+      "Je garde une trace écrite, par exemple un mémo. **Je préfère poser une question plutôt que de deviner.**"
     ],
     attentes: [
       "Une méthode structurée : lire, s'entraîner, vérifier, demander.",

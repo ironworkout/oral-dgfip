@@ -15,9 +15,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Qu'est-ce qu'un service départemental des impôts fonciers (SDIF) ?",
     duree: 75,
     reponse: [
-      "Le **SDIF** est le service de la DGFiP chargé des **impôts fonciers** dans le département. Il évalue les locaux, établit les bases de la taxe foncière et des taxes d'urbanisme, tient le cadastre et répond aux questions de **valeur locative**.",
-      "Il s'organise en **trois pôles** : le PELH pour les locaux d'habitation, le PELP pour les locaux professionnels et le PTGC pour la topographie et le cadastre, avec un secrétariat général.",
-      "La réclamation sur l'avis de taxe foncière relève du **SIP**. Il intervient sur l'évaluation du local. Il vérifie par exemple une piscine non déclarée repérée par Foncier innovant, met le cadastre à jour et invite le propriétaire à régulariser."
+      "Le **SDIF** est le service de la DGFiP chargé des **impôts fonciers** dans le département. Il évalue les locaux, tient le cadastre et établit les bases de la taxe foncière et des taxes d'urbanisme.",
+      "Il s'organise en **trois pôles** : PELH, PELP et PTGC. Le PELH traite les locaux d'habitation, le PELP les locaux professionnels et le PTGC la topographie et le cadastre.",
+      "La réclamation sur l'avis de taxe foncière relève du **SIP**. Le SDIF intervient sur l'évaluation du local, par exemple pour une piscine non déclarée repérée par Foncier innovant."
     ],
     motsCles: ["SDIF", "impôts fonciers", "cadastre", "PELP", "taxe foncière"]
   },
@@ -31,9 +31,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Qu'est-ce que le PELP ?",
     duree: 60,
     reponse: [
-      "Le **PELP** est le pôle du SDIF qui évalue les **locaux professionnels** : bureaux, commerces, entrepôts ou hôtels. Ces locaux servent de base à la taxe foncière et à la cotisation foncière des entreprises.",
-      "La valeur locative dépend de la **surface pondérée**, d'un **tarif au mètre carré** par catégorie et par secteur, et d'un **coefficient de localisation**. Le pôle vérifie les déclarations et traite les contestations.",
-      "Un commerce qui s'installe ou se réaménage fait une déclaration. Le PELP met ensuite sa valeur locative à jour, ce qui peut modifier sa CFE et la taxe foncière du propriétaire."
+      "Le **PELP** est le pôle du SDIF qui évalue les **locaux professionnels** : bureaux, commerces, entrepôts ou hôtels. Ces locaux servent de base à la taxe foncière et à la CFE.",
+      "La valeur locative dépend de la **surface pondérée**, d'un **tarif au mètre carré** par catégorie et par secteur, et d'un **coefficient de localisation**.",
+      "Le pôle vérifie les déclarations et traite les contestations. Une déclaration de travaux ou d'aménagement permet de mettre la valeur locative à jour."
     ],
     motsCles: ["PELP", "locaux professionnels", "valeur locative", "CFE", "SDIF"]
   },
@@ -48,8 +48,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "La **taxe foncière sur les propriétés bâties** est due par le propriétaire ou l'usufruitier au **1er janvier**, même si le bien est loué ou inoccupé.",
-      "Sa base est la **valeur locative cadastrale**, après un abattement de **50 %**. Les taux sont votés par la commune, le département et l'EPCI, auxquels s'ajoutent les taxes annexes comme la **TEOM**.",
-      "Une construction neuve est exonérée pendant **deux ans à compter du 1er janvier suivant son achèvement**, mais la TEOM reste due. Une piscine ou une extension non déclarée peut être rattrapée et imposée."
+      "Sa base est la **valeur locative cadastrale**, après un abattement de **50 %**. Les taux sont votés par la commune, le département et l'EPCI, avec des taxes annexes comme la **TEOM**.",
+      "Une construction neuve est exonérée pendant **deux ans à compter du 1er janvier suivant son achèvement**. La TEOM reste due, et une piscine non déclarée peut être rattrapée."
     ],
     motsCles: ["taxe foncière", "propriétés bâties", "valeur locative", "taux", "exonération"]
   },
@@ -65,7 +65,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La **valeur locative cadastrale** est le loyer théorique annuel d'un local, estimé dans des conditions normales de location. Elle sert de base à la taxe foncière, à la taxe d'habitation sur les résidences secondaires et à la CFE.",
       "Elle dépend de la **surface**, de la **catégorie**, de l'état, de la situation et des dépendances. Elle est revalorisée chaque année par un coefficient voté en loi de finances.",
-      "Deux appartements identiques peuvent avoir des valeurs différentes si l'un a une terrasse ou un garage. Un propriétaire qui constate une erreur peut demander une rectification au SDIF."
+      "Un propriétaire qui constate une erreur peut demander une rectification au SDIF."
     ],
     motsCles: ["valeur locative cadastrale", "VLC", "base imposable", "taxe foncière", "revalorisation"]
   },
@@ -96,8 +96,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "La **taxe d'aménagement** est due pour les constructions, extensions et aménagements soumis à permis de construire ou à déclaration préalable. Elle finance les équipements publics nécessaires à l'urbanisation.",
-      "Sa base est la **surface de plancher créée**, multipliée par une valeur forfaitaire fixée chaque année. Les taux sont votés par la commune (1 à 5 %) et le département (1 à 2,5 %). La déclaration de travaux se dépose dans les **90 jours** suivant l'achèvement.",
-      "Une extension de 30 m² donne lieu à une taxe calculée sur ces 30 m², à laquelle s'ajoute la taxe d'archéologie préventive."
+      "Sa base est la **surface de plancher créée**, multipliée par une valeur forfaitaire fixée chaque année. Les taux sont votés par la commune (1 à 5 %) et le département (1 à 2,5 %).",
+      "La déclaration de travaux se dépose dans les **90 jours** suivant l'achèvement. Une extension de 30 m² est taxée sur ces 30 m², avec la taxe d'archéologie préventive."
     ],
     motsCles: ["taxe d'aménagement", "taxe d'urbanisme", "surface de plancher", "permis de construire", "déclaration"]
   },
@@ -129,7 +129,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La **taxe sur les logements vacants (TLV)** s'applique en **zone tendue** aux logements inoccupés depuis **plus d'un an**.",
       "Le propriétaire paie **17 %** la première année de vacance et **34 %** à partir de la deuxième. Hors zone tendue, la **THLV** s'applique dans les communes qui l'ont instituée, après plus de deux ans de vacance.",
-      "Les deux taxes fusionnent au **1er janvier 2027**. Un logement vide depuis deux ans à Bordeaux peut être soumis à la TLV ; le propriétaire peut le louer ou justifier une vacance indépendante de sa volonté."
+      "Les deux taxes fusionnent au **1er janvier 2027**."
     ],
     motsCles: ["TLV", "logement vacant", "zone tendue", "propriétaire", "THLV"]
   },
@@ -144,8 +144,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "L'**impôt sur le revenu** est un impôt direct, progressif et déclaratif. Il frappe le revenu net global du foyer, après abattements, charges et application du **quotient familial**.",
-      "Le barème est divisé en **tranches**, chacune avec son taux. S'y ajoutent la décote, les réductions et crédits d'impôt. Le prélèvement à la source est versé chaque mois, puis régularisé avec la déclaration annuelle.",
-      "Un célibataire qui déclare 30 000 € de revenus nets est imposé selon les tranches. S'il a un enfant à charge, le quotient familial réduit son impôt."
+      "Le barème est divisé en **tranches**, chacune avec son taux. S'y ajoutent la décote, les réductions et crédits d'impôt.",
+      "Le prélèvement à la source est versé chaque mois, puis régularisé avec la déclaration annuelle."
     ],
     motsCles: ["impôt sur le revenu", "barème", "tranches", "quotient familial", "décote"]
   },
@@ -160,8 +160,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "L'**impôt sur les sociétés (IS)** porte sur les **bénéfices** des sociétés et autres personnes morales soumises. L'assiette est le **résultat fiscal** : les produits imposables moins les charges déductibles.",
-      "Le taux normal est de **25 %**. Certaines PME bénéficient d'un **taux réduit de 15 %** sur une fraction de leur bénéfice. L'IS est déclaré et payé auprès du **SIE**, avec des acomptes et une régularisation.",
-      "Une société qui réalise un bénéfice fiscal de 40 000 € calcule l'IS selon le taux applicable. L'agent C saisit et contrôle les pièces, sans confondre l'IS avec l'impôt sur le revenu des associés."
+      "Le taux normal est de **25 %**. Certaines PME bénéficient d'un **taux réduit de 15 %** sur une fraction de leur bénéfice.",
+      "L'IS est déclaré et payé auprès du **SIE**, avec des acomptes et une régularisation."
     ],
     motsCles: ["IS", "impôt sur les sociétés", "bénéfice", "SIE", "acomptes"]
   },
@@ -175,9 +175,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Qu'est-ce que le quotient familial ?",
     duree: 60,
     reponse: [
-      "Le **quotient familial** est un mode de calcul de l'impôt sur le revenu. Il divise le **revenu net imposable** du foyer par un nombre de **parts**, applique le barème à ce quotient, puis multiplie le résultat par le nombre de parts.",
-      "Le nombre de parts dépend de la situation familiale et des personnes à charge : **1 part** pour une personne seule, **2 parts** pour un couple, en principe **0,5 part** par enfant. L'avantage est **plafonné** pour les revenus élevés.",
-      "Un couple avec deux enfants dispose de **3 parts**. Ce n'est pas une réduction d'impôt directe, mais une modalité de calcul."
+      "Le **quotient familial** est un mode de calcul de l'impôt sur le revenu. Il divise le **revenu net imposable** du foyer par un nombre de **parts**, applique le barème, puis multiplie par le nombre de parts.",
+      "Le nombre de parts dépend de la situation familiale : **1 part** pour une personne seule, **2 parts** pour un couple, en principe **0,5 part** par enfant.",
+      "L'avantage est **plafonné** pour les revenus élevés. Un couple avec deux enfants dispose de **3 parts**."
     ],
     motsCles: ["quotient familial", "parts", "barème", "enfants", "plafonnement"]
   },
@@ -191,9 +191,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Comment fonctionne le prélèvement à la source ?",
     duree: 60,
     reponse: [
-      "Le **prélèvement à la source (PAS)** est le mode de paiement mensuel de l'impôt sur le revenu. Le salaire ou la pension est diminué de l'impôt dès son versement, ce qui supprime le décalage d'un an.",
-      "La DGFiP transmet au payeur un **taux de prélèvement**, personnalisé ou non. La déclaration annuelle régularise la situation, avec un complément à payer ou un remboursement.",
-      "Un salarié dont le taux est de 5 % voit 5 % de son revenu imposable prélevé chaque mois. S'il a oublié de déclarer un revenu, la régularisation intervient après sa déclaration."
+      "Le **prélèvement à la source (PAS)** est le mode de paiement mensuel de l'impôt sur le revenu. Le salaire ou la pension est diminué de l'impôt dès son versement, sans décalage d'un an.",
+      "La DGFiP transmet au payeur un **taux de prélèvement**, personnalisé ou non.",
+      "La déclaration annuelle régularise la situation, avec un complément à payer ou un remboursement."
     ],
     motsCles: ["prélèvement à la source", "PAS", "taux", "mensualisation", "régularisation"]
   },
@@ -207,9 +207,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Quelles sont les grandes campagnes d'un SIP ?",
     duree: 75,
     reponse: [
-      "L'année d'un SIP suit trois temps forts. D'**avril à juin**, c'est la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus et le service traite les demandes et les corrections.",
-      "De **juillet à août**, les avis d'impôt sur le revenu sont envoyés. De **septembre à décembre**, la **campagne des avis** concerne le paiement du solde d'IR et de la taxe foncière. Le contrôle et le contentieux continuent toute l'année.",
-      "Une réclamation sur l'avis de taxe foncière se dépose au **SIP**. Si le litige porte sur la **valeur locative**, le dossier est transmis au **SDIF**."
+      "L'année d'un SIP suit trois temps forts. D'**avril à juin**, c'est la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus et le service traite les demandes.",
+      "De **juillet à août**, les avis d'impôt sur le revenu sont envoyés. De **septembre à décembre**, la **campagne des avis** concerne le paiement du solde d'IR et de la taxe foncière.",
+      "Le contrôle et le contentieux continuent toute l'année. Une réclamation sur la taxe foncière se dépose au **SIP** ; si elle porte sur la **valeur locative**, le dossier va au **SDIF**."
     ],
     motsCles: ["campagne IR", "campagne des avis", "SIP", "taxe foncière", "calendrier"]
   },
@@ -224,8 +224,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La déclaration se fait sur **impots.gouv.fr**, avec un compte personnel ou **FranceConnect**. Les données connues de la DGFiP sont pré-remplies : l'usager vérifie, complète et valide.",
-      "Les dates limites dépendent du département. La déclaration papier reste possible dans certains cas, et les services accompagnent les personnes éloignées du numérique, au SIP ou en France Services.",
-      "Un usager sans connexion peut être reçu au SIP pour être aidé. L'agent ne déclare pas à sa place : il explique, vérifie avec lui et le laisse valider."
+      "Les dates limites dépendent du département. La déclaration papier reste possible dans certains cas, et les services accompagnent les personnes éloignées du numérique.",
+      "L'agent ne déclare pas à la place de l'usager : il explique, vérifie avec lui et le laisse valider."
     ],
     motsCles: ["déclaration en ligne", "impots.gouv.fr", "FranceConnect", "pré-remplissage", "accompagnement"]
   },
@@ -240,8 +240,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "Une **réclamation** est une contestation écrite et motivée d'une imposition. Elle se dépose par la messagerie sécurisée d'impots.gouv.fr ou par courrier, avec les justificatifs utiles.",
-      "Pour les impôts locaux, le délai court jusqu'au **31 décembre de l'année qui suit la mise en recouvrement**. Le **SIP** traite la réclamation ; si elle porte sur la **valeur locative**, le SDIF est saisi pour avis technique.",
-      "Le service vérifie, rectifie si la demande est fondée, ou rejette en expliquant les motifs. Un propriétaire qui conteste la description de sa maison dépose sa réclamation au SIP, puis le SDIF vérifie et la base est corrigée."
+      "Pour les impôts locaux, le délai court jusqu'au **31 décembre de l'année qui suit la mise en recouvrement**. Le **SIP** traite la réclamation ; si elle porte sur la **valeur locative**, le SDIF est saisi pour avis.",
+      "Le service vérifie, rectifie si la demande est fondée, ou rejette en expliquant les motifs."
     ],
     motsCles: ["réclamation", "contentieux", "dégrèvement", "délai", "SDIF"]
   },
@@ -256,8 +256,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "La dépense publique suit quatre étapes : **engagement, liquidation, mandatement, paiement**. L'ordonnateur engage et liquide ; le comptable public paie.",
-      "L'**engagement** réserve le crédit, la **liquidation** vérifie le service fait et le montant, le **mandatement** ordonne le paiement, et le **paiement** est exécuté par le comptable. Le service respecte les **seuils de la commande publique** et conserve les pièces.",
-      "Pour l'achat de fournitures, le service commande, réceptionne et atteste le service fait, puis l'ordonnateur mandate et le comptable paie. Le **BIL** (Budget, Immobilier, Logistique) accompagne les services sur ces achats."
+      "L'**engagement** réserve le crédit, la **liquidation** vérifie le service fait et le montant, le **mandatement** ordonne le paiement, et le **paiement** est exécuté par le comptable.",
+      "Le service respecte les **seuils de la commande publique** et conserve les pièces. Le **BIL** (Budget, Immobilier, Logistique) accompagne les services sur les achats."
     ],
     motsCles: ["circuit de la dépense", "engagement", "liquidation", "mandatement", "paiement"]
   },
@@ -289,8 +289,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La **loi ESSOC** du 10 août 2018, « État au service d'une société de confiance », instaure le **droit à l'erreur** pour l'usager de bonne foi.",
-      "Pour une **première erreur de bonne foi**, l'usager peut régulariser sa situation et éviter la sanction pécuniaire. L'**impôt dû reste payable**. Le droit à l'erreur ne couvre ni la fraude, ni la récidive.",
-      "Un usager qui a oublié de déclarer un revenu le signale spontanément : s'il s'agit d'une première erreur de bonne foi, il régularise sans pénalité mais paie l'impôt dû."
+      "Pour une **première erreur de bonne foi**, l'usager peut régulariser sa situation et éviter la sanction pécuniaire. L'**impôt dû reste payable**. Le droit à l'erreur ne couvre ni la fraude, ni la récidive."
     ],
     motsCles: ["ESSOC", "droit à l'erreur", "bonne foi", "régularisation", "confiance"]
   },
@@ -306,7 +305,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "Le **revenu fiscal de référence (RFR)** est un indicateur calculé par la DGFiP à partir des revenus déclarés, après abattements et déductions. Il figure sur l'avis d'impôt.",
       "Il sert de condition pour de nombreuses aides et exonérations : bourses, aides au logement, tarifs sociaux, seuils de la taxe d'habitation ou de la CFE.",
-      "Deux foyers avec le même salaire peuvent avoir des RFR différents selon leurs revenus fonciers ou leurs charges. C'est le RFR qui est pris en compte pour la bourse de l'enfant."
+      "Deux foyers avec le même salaire peuvent avoir des RFR différents selon leurs revenus ou leurs charges."
     ],
     motsCles: ["RFR", "revenu fiscal de référence", "avis d'impôt", "aides", "seuils"]
   },
@@ -321,8 +320,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "**Foncier innovant** utilise l'**intelligence artificielle** pour exploiter les images aériennes de l'IGN. Les algorithmes repèrent les piscines et les bâtiments absents du plan cadastral.",
-      "Les détections sont croisées avec les fichiers fonciers, mais **chaque anomalie est vérifiée par un agent** avant toute relance. Le propriétaire est ensuite invité à déclarer, et la base est mise à jour.",
-      "Une piscine non déclarée repérée sur une photo est contrôlée, puis le SDIF régularise la situation et la taxe foncière est ajustée. Le premier passage national a détecté plus de 150 000 piscines non imposées, hors Paris et outre-mer."
+      "Les détections sont croisées avec les fichiers fonciers, mais **chaque anomalie est vérifiée par un agent** avant toute relance. Le propriétaire est ensuite invité à déclarer.",
+      "Le premier passage national a détecté plus de 150 000 piscines non imposées, hors Paris et outre-mer."
     ],
     motsCles: ["Foncier innovant", "IA", "piscines", "cadastre", "IGN"]
   },
@@ -336,9 +335,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Que font concrètement un agent C, un contrôleur et un inspecteur ?",
     duree: 75,
     reponse: [
-      "La **catégorie C** correspond aux emplois d'exécution : accueil, saisie, tenue de fichiers, application des procédures. La **catégorie B** correspond à la gestion et au contrôle : dossiers complexes, vérification, encadrement d'une petite équipe.",
-      "La **catégorie A** correspond à la conception et au pilotage ; un agent A peut encadrer une équipe ou un service. Les concours et les grilles indiciaires sont distincts, et on progresse par concours interne ou examen professionnel.",
-      "Dans un SDIF, un agent C traite les déclarations et les courriers, un contrôleur B vérifie les évaluations et encadre une équipe, un inspecteur A pilote le pôle et prend les décisions."
+      "La **catégorie C** correspond aux emplois d'exécution : accueil, saisie, tenue de fichiers, application des procédures.",
+      "La **catégorie B** correspond à la gestion et au contrôle : dossiers complexes, vérification, encadrement d'une petite équipe. La **catégorie A** correspond à la conception et au pilotage.",
+      "Dans un SDIF, un agent C traite les déclarations et les courriers, un contrôleur B vérifie les évaluations, un inspecteur A pilote le pôle. On progresse par concours interne ou examen professionnel."
     ],
     motsCles: ["catégorie C", "contrôleur", "inspecteur", "concours interne", "missions"]
   },
@@ -355,7 +354,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "L'impôt sur le revenu distingue plusieurs catégories : **traitements et salaires, pensions, revenus fonciers, revenus mobiliers, bénéfices agricoles, bénéfices non commerciaux, bénéfices industriels et commerciaux et plus-values**.",
       "Chaque catégorie a ses règles de calcul et ses abattements. Les revenus sont ensuite additionnés pour former le revenu net global du foyer.",
-      "Un salarié qui loue un logement **meublé** déclare des **BIC** ; s'il loue un logement **nu**, il déclare des revenus fonciers. La vente d'actions suit le régime des plus-values."
+      "Un salarié qui loue un logement **meublé** déclare des **BIC** ; s'il loue un logement **nu**, il déclare des revenus fonciers."
     ],
     motsCles: ["catégories de revenus", "salaires", "pensions", "revenus fonciers", "plus-values"]
   },
@@ -370,8 +369,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     reponse: [
       "La **TVA** est un impôt indirect sur la consommation. Les entreprises la collectent sur leurs ventes et la reversent à la DGFiP, après déduction de la TVA payée sur leurs achats.",
-      "Le taux normal est de **20 %**, avec des taux réduits à **10 %, 5,5 % et 2,1 %**. Depuis 2022, la **TVA à l'importation** est autoliquidée sur la déclaration de TVA pour les entreprises identifiées ; la Douane la recouvre pour les particuliers et les non-identifiés.",
-      "Un commerce qui vend un produit 120 € TTC collecte 20 € de TVA, déduit la TVA de ses achats et reverse la différence à l'État."
+      "Le taux normal est de **20 %**, avec des taux réduits à **10 %, 5,5 % et 2,1 %**.",
+      "Depuis 2022, la **TVA à l'importation** est autoliquidée sur la déclaration de TVA pour les entreprises identifiées ; la Douane la recouvre pour les particuliers et les non-identifiés."
     ],
     motsCles: ["TVA", "taux", "impôt indirect", "collecte", "importation"]
   },
@@ -387,7 +386,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "La **cotisation foncière des entreprises (CFE)** est due par les entreprises et les professions libérales qui exercent une activité non salariée. Elle est assise sur la **valeur locative** des biens passibles de la taxe foncière.",
       "Elle est calculée par la commune ou l'EPCI, avec un taux et une base propres. Elle peut être exonérée la première année selon le régime.",
-      "Un artisan qui installe son atelier dans un local professionnel paie la CFE sur la valeur locative de ce local, en plus de la taxe foncière."
+      "Un artisan qui installe son atelier dans un local professionnel paie la CFE sur la valeur locative de ce local."
     ],
     motsCles: ["CFE", "entreprise", "valeur locative", "commune", "taxe foncière"]
   },
@@ -402,8 +401,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     reponse: [
       "Les principaux impôts locaux sont la **taxe foncière** sur les propriétés bâties et non bâties, la **taxe d'habitation sur les résidences secondaires** et la **CFE**. S'y ajoutent des taxes annexes comme la **TEOM** ou la taxe GEMAPI.",
-      "Les **collectivités** (communes, départements, EPCI) votent les taux et les exonérations. L'État fixe les bases et les règles ; la DGFiP établit et recouvre l'impôt. La **valeur locative cadastrale** sert de base à la plupart de ces taxes.",
-      "Une commune vote le taux de la taxe foncière ; le propriétaire reçoit son avis du SIP. Une entreprise paie la CFE au SIE. L'agent oriente l'usager vers le bon service selon la taxe contestée."
+      "Les **collectivités** (communes, départements, EPCI) votent les taux et les exonérations. L'État fixe les bases et les règles ; la DGFiP établit et recouvre l'impôt.",
+      "La **valeur locative cadastrale** sert de base à la plupart de ces taxes. Le propriétaire reçoit son avis du SIP ; l'entreprise paie la CFE au SIE."
     ],
     motsCles: ["impôts locaux", "taxe foncière", "CFE", "TEOM", "taux"],
     source: "Site officiel DGFiP ; collectivités locales ; fiscalité locale 2026"
@@ -420,7 +419,7 @@ window.BANQUE = (window.BANQUE || []).concat([
     reponse: [
       "Le **SIP** gère les particuliers : impôt sur le revenu, taxe d'habitation, taxe foncière, accueil et réclamations. Le **SIE** gère les entreprises : TVA, impôt sur les sociétés, CFE et déclarations professionnelles.",
       "Le **SDIF** évalue les locaux et tient le cadastre. Le **SGC** tient la comptabilité des collectivités et paie leurs dépenses. La **trésorerie** encaisse et paie pour l'État et les collectivités.",
-      "Une entreprise qui conteste sa CFE s'adresse au SIE. Un propriétaire qui conteste son avis de taxe foncière s'adresse au SIP ; le SDIF n'intervient que sur la valeur locative. Une commune qui paie une facture passe par le SGC."
+      "Une entreprise qui conteste sa CFE s'adresse au SIE. Un propriétaire qui conteste son avis de taxe foncière s'adresse au SIP ; le SDIF n'intervient que sur la valeur locative."
     ],
     motsCles: ["SIP", "SIE", "SDIF", "SGC", "réseau"]
   },
@@ -435,9 +434,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury peut creuser un chantier cité dans votre présentation : il attend une réponse simple et exacte.",
     reponse: [
-      "Le RIE est le **réseau interministériel de l'État** : il relie les sites et les réseaux des administrations pour accéder aux applications communes et communiquer en sécurité. La DGFiP l'utilise.",
-      "Le **RIE V2** est la nouvelle version, plus moderne et plus performante : débits plus élevés, meilleure disponibilité, services communs étendus. Les DISI et les ESI organisent le raccordement des sites et vérifient que le réseau local est prêt.",
-      "Dans mon alternance à la DISI Nord, j'ai participé à cette préparation pour des sites du Nord et du Pas-de-Calais, avec le déploiement de la **ToIP**, qui passe aussi par le réseau."
+      "Le RIE est le **réseau interministériel de l'État** : il relie les sites et les réseaux des administrations pour accéder aux applications communes et communiquer en sécurité.",
+      "Le **RIE V2** est la nouvelle version, plus moderne et plus performante : débits plus élevés, meilleure disponibilité, services communs étendus. Les DISI et les ESI organisent le raccordement des sites.",
+      "Dans mon alternance à la DISI Nord, j'ai participé à cette préparation pour des sites du Nord et du Pas-de-Calais, avec le déploiement de la **ToIP**."
     ],
     attentes: [
       "Le nom complet et l'usage du RIE.",
@@ -465,9 +464,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question technique liée à votre expérience : le jury attend la définition et un intérêt concret pour le service.",
     reponse: [
-      "La **ToIP** signifie téléphonie sur IP : les appels passent par le réseau informatique au lieu des lignes téléphoniques classiques. Le poste est un logiciel ou un téléphone compatible, branché sur la prise réseau.",
-      "L'intérêt est **une seule infrastructure** pour l'informatique et le téléphone, ce qui simplifie l'exploitation, avec des services plus riches : poste logiciel, annuaire commun, renvoi d'appel, chiffrement. Fin 2025, 918 sites sur 1 096 avaient migré, soit 84 %.",
-      "Le réseau local du site doit être prêt : prises vérifiées, équipements à jour, postes compatibles. J'ai travaillé sur cette partie à la DISI Nord, puis sur l'accompagnement des collègues à la mise en service."
+      "La **ToIP** signifie téléphonie sur IP : les appels passent par le réseau informatique au lieu des lignes téléphoniques classiques. Le poste est un logiciel ou un téléphone branché sur la prise réseau.",
+      "L'intérêt est **une seule infrastructure** pour l'informatique et le téléphone, avec des services plus riches : poste logiciel, annuaire commun, renvoi d'appel. Fin 2025, 918 sites sur 1 096 avaient migré (84 %).",
+      "Le réseau local du site doit être prêt : prises vérifiées, équipements à jour, postes compatibles. J'ai travaillé sur cette partie à la DISI Nord, puis accompagné les collègues."
     ],
     attentes: [
       "La définition de la ToIP.",
@@ -495,9 +494,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Vous traitez des demandes de dégrèvement de bailleurs sociaux : le jury attend la définition et le rôle du SDIF.",
     reponse: [
-      "Un dégrèvement est une **réduction ou une suppression d'impôt** décidée par l'administration, en application de la loi, sur demande ou d'office. Il ne faut pas le confondre avec la remise gracieuse, qui est une décision de bienveillance, ni avec l'abattement, qui réduit la base.",
-      "Les motifs sont : **vacance involontaire, travaux d'économie d'énergie ou d'adaptation au handicap, logement destiné à la démolition**, et dispositifs propres aux logements sociaux. Les bailleurs sociaux peuvent demander ces dégrèvements.",
-      "Pour la taxe foncière, le service compétent vérifie l'éligibilité, les pièces et la période, puis l'agent habilité décide. Au secrétariat général du SDIF, je reçois ces demandes, je contrôle les pièces et je les oriente."
+      "Un dégrèvement est une **réduction ou une suppression d'impôt** décidée par l'administration, en application de la loi, sur demande ou d'office.",
+      "Il se distingue de la remise gracieuse, décision de bienveillance, et de l'abattement, qui réduit la base. Les motifs : **vacance involontaire, travaux d'économie d'énergie ou d'adaptation au handicap, logement destiné à la démolition**, et dispositifs propres aux logements sociaux.",
+      "Le service compétent vérifie l'éligibilité, les pièces et la période, puis l'agent habilité décide. Au secrétariat général du SDIF, je reçois ces demandes, je contrôle les pièces et je les oriente."
     ],
     attentes: [
       "Définir le dégrèvement et le distinguer d'une remise.",
@@ -525,9 +524,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie que vous comprenez le public spécifique de certaines demandes que vous traitez.",
     reponse: [
-      "Un bailleur social est un **organisme qui construit et gère des logements locatifs sociaux** : offices publics de l'habitat, sociétés d'économie mixte, sociétés anonymes d'HLM, coopératives. Il loue ces logements à des ménages sous conditions de ressources.",
-      "Avec le SDIF, il est un **propriétaire de locaux soumis à la taxe foncière** : déclarations de travaux, modifications de locaux, contestation de la valeur locative et demandes de dégrèvement pour les logements sociaux.",
-      "Ces demandes arrivent souvent au secrétariat général, avec des pièces, et concernent parfois des centaines de logements. Le SDIF les instruit ; pour l'agent, il faut **vérifier les références et les pièces** sans se prononcer sur la décision."
+      "Un bailleur social est un **organisme qui construit et gère des logements locatifs sociaux** : offices publics de l'habitat, sociétés anonymes d'HLM, sociétés d'économie mixte. Il les loue à des ménages sous conditions de ressources.",
+      "Avec le SDIF, il est un **propriétaire de locaux soumis à la taxe foncière** : déclarations de travaux, contestations de valeur locative et demandes de dégrèvement pour les logements sociaux.",
+      "Ces demandes arrivent souvent au secrétariat général, avec des pièces, pour parfois des centaines de logements. Le SDIF les instruit ; l'agent **vérifie les références et les pièces** sans décider."
     ],
     attentes: [
       "Définir le bailleur social.",
@@ -555,9 +554,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 45,
     enjeu: "Le jury vérifie la connaissance d'un canal de contact que vous citez dans votre présentation.",
     reponse: [
-      "**E-contact** est la messagerie sécurisée des usagers de la DGFiP sur impots.gouv.fr. Un usager peut y poser une question ou transmettre une pièce à un service sans se déplacer, avec une réponse écrite tracée.",
-      "Pour le service, les demandes arrivent dans une boîte partagée : elles sont **qualifiées, orientées vers le bon pôle** et doivent recevoir une réponse dans les délais prévus.",
-      "Au secrétariat général du SDIF, les e-contacts font partie des sollicitations que je traite avec les courriers et les courriels : même exigence de **secret professionnel, de clarté et de trace**."
+      "**E-contact** est la messagerie sécurisée des usagers de la DGFiP sur impots.gouv.fr. Un usager peut y poser une question ou transmettre une pièce à un service, avec une réponse écrite tracée.",
+      "Pour le service, les demandes arrivent dans une boîte partagée : elles sont **qualifiées, orientées vers le bon pôle** et reçoivent une réponse dans les délais prévus.",
+      "Au secrétariat général du SDIF, les e-contacts font partie des sollicitations que je traite avec les courriers et les courriels."
     ],
     attentes: [
       "Le canal sécurisé sur impots.gouv.fr.",

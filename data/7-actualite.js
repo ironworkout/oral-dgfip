@@ -14,9 +14,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de culture civique : elle doit être précise, avec la devise et le cadre constitutionnel.",
     reponse: [
-      "La devise de la République est **« Liberté, Égalité, Fraternité »**, à l'**article 2** de la Constitution de 1958. L'**article 1er** la qualifie de République indivisible, **laïque**, démocratique et sociale, qui assure l'égalité devant la loi et respecte toutes les croyances. Son organisation est décentralisée.",
-      "La **liberté** garantit les droits fondamentaux. L'**égalité** s'applique devant la loi et le service public. La **fraternité** fonde la solidarité nationale. La **laïcité** garantit la liberté de conscience et la neutralité de l'État.",
-      "Au quotidien, ces valeurs se traduisent par l'**égal accès**, la neutralité, la continuité et l'adaptation aux usagers. L'agent public en est le garant."
+      "La devise de la République est **« Liberté, Égalité, Fraternité »** (article 2 de la Constitution de 1958). L'**article 1er** la dit indivisible, **laïque**, démocratique et sociale, et garantit l'égalité devant la loi et le respect des croyances.",
+      "La **liberté** protège les droits fondamentaux. L'**égalité** s'applique devant la loi et le service public. La **fraternité** fonde la solidarité nationale. La **laïcité** garantit la liberté de conscience et la neutralité de l'État.",
+      "Au guichet, ces valeurs se traduisent par l'**égal accès** au service et la neutralité de l'agent."
     ],
     attentes: [
       "La devise, la laïcité et le cadre constitutionnel.",
@@ -44,9 +44,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Notion centrale du concours : le jury attend une définition juridique et une application concrète.",
     reponse: [
-      "L'égalité signifie que **tous les usagers ont droit au même service et au même traitement**, sans discrimination d'origine, de sexe, de religion, d'âge, de handicap ou de situation sociale.",
-      "Elle ne veut pas dire traiter tout le monde de façon identique : une personne handicapée peut avoir besoin d'une adaptation. **L'égalité est dans le droit au service**, pas dans l'uniformité de la réponse.",
-      "Au guichet, je ne donne pas de priorité à un usager influent et je ne traite pas plus vite une personne sympathique. Si la loi prévoit une différence de traitement, je l'applique et je l'explique."
+      "L'égalité devant le service public, c'est **le même service et le même traitement pour tous**, sans discrimination d'origine, de sexe, de religion, d'âge, de handicap ou de situation sociale.",
+      "Elle n'impose pas l'uniformité : une personne handicapée peut avoir besoin d'une adaptation.",
+      "Au guichet, je ne donne pas de priorité à un usager influent et je n'accélère pas pour un ami. Si la loi prévoit une différence, je l'applique et je l'explique."
     ],
     attentes: [
       "Égalité de droit et adaptation légitime.",
@@ -74,9 +74,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de culture administrative : elle permet de vérifier que vous connaissez le cadre dans lequel vous postulez.",
     reponse: [
-      "Le statut général est fixé par la **loi du 13 juillet 1983**, dite loi Le Pors. Il définit les droits et obligations des fonctionnaires des trois fonctions publiques : **d'État, territoriale et hospitalière**.",
-      "Il repose sur le recrutement par **concours**, l'égalité d'accès aux emplois publics, la carrière, la formation et la protection fonctionnelle. Il fixe aussi les obligations : secret professionnel, discrétion, réserve, obéissance hiérarchique, neutralité et probité.",
-      "La loi du 20 avril 2016 a renforcé la déontologie, avec la déclaration d'intérêts et le référent déontologue. **Le statut protège l'agent et garantit son indépendance** ; il n'est pas seulement une sécurité de l'emploi."
+      "Le statut général est fixé par la **loi du 13 juillet 1983** (loi Le Pors). Il s'applique aux trois fonctions publiques : **d'État, territoriale et hospitalière**.",
+      "Il repose sur le recrutement par **concours**, la carrière, la formation et la protection fonctionnelle. Il fixe les obligations : secret, discrétion, réserve, obéissance hiérarchique, neutralité et probité.",
+      "La loi du 20 avril 2016 a renforcé la déontologie : déclaration d'intérêts et référent déontologue."
     ],
     attentes: [
       "La loi de 1983 et les trois fonctions publiques.",
@@ -104,9 +104,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question simple mais souvent mal répondue : le jury attend une logique de niveau de recrutement et de fonctions.",
     reponse: [
-      "Les catégories correspondent au **niveau de recrutement et de responsabilité** des emplois. La **A** regroupe les emplois de conception et de direction (bac+3 ou plus), la **B** les emplois d'application et d'encadrement (bac), la **C** les emplois d'exécution et d'appui (brevet).",
-      "Cette classification décrit des fonctions, pas la valeur des personnes. Un agent C peut exercer des tâches complexes et évoluer par concours interne ou examen professionnel.",
-      "À la DGFiP, l'agent administratif principal est en catégorie C, le contrôleur en B et l'inspecteur en A. **Chaque niveau a sa place** dans la chaîne de responsabilité."
+      "Les catégories A, B et C classent les emplois par **niveau de recrutement et de responsabilité** : **A** conception et direction (bac+3), **B** application et encadrement (bac), **C** exécution et appui (brevet).",
+      "Elles décrivent des fonctions, pas la valeur des personnes. Un agent C peut exercer des tâches complexes et évoluer par concours interne.",
+      "À la DGFiP : agent administratif principal en **C**, contrôleur en **B**, inspecteur en **A**."
     ],
     attentes: [
       "Le lien niveau de recrutement / fonctions.",
@@ -134,9 +134,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de synthèse : le jury attend un équilibre, pas une liste incomplète.",
     reponse: [
-      "Les **droits** sont notamment la rémunération après service fait, les congés, la formation, la protection fonctionnelle, la liberté d'opinion dans les limites du statut, le droit syndical et le droit de grève dans le cadre légal.",
-      "Les **obligations** sont le secret professionnel, la discrétion, la réserve, l'obéissance hiérarchique, la neutralité, la laïcité, la probité, la dignité et l'impartialité. L'agent doit se consacrer à ses fonctions et éviter toute activité incompatible.",
-      "Ces droits et obligations forment un **équilibre** : la protection statutaire permet de résister aux pressions, et les obligations servent l'intérêt général."
+      "**Droits** : rémunération après service fait, congés, formation, protection fonctionnelle, liberté d'opinion, droit syndical et droit de grève dans le cadre légal.",
+      "**Obligations** : secret professionnel, discrétion, réserve, obéissance hiérarchique, neutralité, laïcité, probité, dignité et impartialité.",
+      "L'agent se consacre à ses fonctions et évite toute activité incompatible. La protection statutaire permet de résister aux pressions."
     ],
     attentes: [
       "Deux droits et deux obligations au minimum, exacts.",
@@ -164,9 +164,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Sujet technique et quotidien : le jury vérifie que vous comprenez la protection des données au-delà du sigle.",
     reponse: [
-      "Le **RGPD** est le règlement européen sur la protection des données personnelles, entré en application en 2018. Il impose de traiter les données pour une **finalité déterminée**, de façon minimale et proportionnée, de les sécuriser et de respecter les droits des personnes.",
-      "La DGFiP traite des données fiscales, familiales, patrimoniales et bancaires sensibles. L'agent consulte seulement les dossiers utiles à son travail, n'exporte pas les données sans autorisation, protège ses accès et signale toute violation.",
-      "Le RGPD ne s'oppose pas au secret fiscal : **la donnée fiscale est protégée deux fois**, par le secret professionnel et par les règles de protection des données."
+      "Le **RGPD** est le règlement européen sur la protection des données personnelles, applicable depuis 2018. Il impose une finalité déterminée, des données minimales, la sécurité et le respect des droits des personnes.",
+      "La DGFiP traite des données fiscales, familiales, patrimoniales et bancaires. L'agent consulte seulement les dossiers utiles à son travail, protège ses accès et signale toute violation.",
+      "Le RGPD s'ajoute au secret fiscal : **la donnée fiscale est protégée deux fois**."
     ],
     attentes: [
       "Finalité, minimisation, sécurité et droits des personnes.",
@@ -194,9 +194,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Sujet d'actualité qui touche directement le métier d'accueil : le jury attend une position équilibrée.",
     reponse: [
-      "La dématérialisation simplifie les démarches, réduit les délais et permet de déclarer à tout moment. La déclaration pré-remplie, le prélèvement à la source et le compte impots.gouv.fr ont transformé la relation aux usagers.",
-      "Elle crée aussi une **fracture numérique** : tout le monde n'a pas de connexion, d'équipement ou de compétences. Le service public doit garder des alternatives : accueil physique, téléphone, rendez-vous d'assistance, formulaires papier, France Services.",
-      "Pour l'agent, cela veut dire plus d'accompagnement et de pédagogie. **Le numérique doit être un moyen de mieux servir**, pas une condition d'accès au service."
+      "La dématérialisation simplifie les démarches et réduit les délais : déclaration pré-remplie, prélèvement à la source, compte impots.gouv.fr.",
+      "Elle crée une **fracture numérique**. Le service public garde des alternatives : accueil physique, téléphone, rendez-vous d'assistance, formulaires papier, France Services.",
+      "Pour l'agent, cela demande plus d'accompagnement. **Le numérique doit rester un moyen de mieux servir**, pas une condition d'accès."
     ],
     attentes: [
       "Les bénéfices et les limites, notamment la fracture numérique.",
@@ -224,9 +224,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question d'actualité : le jury attend une position prudente et concrète, pas un jugement technophobe ou naïf.",
     reponse: [
-      "L'IA peut aider à analyser des données, détecter des incohérences ou orienter un usager. À la DGFiP, **Foncier innovant** repère les piscines non déclarées sur des images aériennes de l'IGN, puis un agent vérifie chaque détection. **TAAP** aide à cibler les factures à contrôler.",
-      "Elle pose aussi des risques : **protection des données**, biais, traçabilité, capacité à expliquer une décision. Une décision administrative ne peut pas être prise par une machine seule : l'agent doit pouvoir comprendre, vérifier et assumer.",
-      "Je vois l'IA comme un **outil d'appui** : je vérifie les résultats, je ne saisis pas de données confidentielles dans un outil non autorisé et je signale une anomalie."
+      "L'IA peut analyser des données, détecter des incohérences ou orienter un usager. À la DGFiP, **Foncier innovant** repère les piscines non déclarées sur des images aériennes de l'IGN ; un agent vérifie chaque détection. **TAAP** aide à cibler les factures à contrôler.",
+      "Elle pose des risques : **protection des données**, biais, traçabilité, explication de la décision. Une décision administrative ne peut pas être prise par une machine seule.",
+      "Je la vois comme un **outil d'appui** : je vérifie les résultats et ne saisis pas de données confidentielles dans un outil non autorisé."
     ],
     attentes: [
       "Les usages utiles et les risques (données, biais, responsabilité).",
@@ -255,8 +255,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Sujet d'actualité sensible : le jury attend des réflexes de base, pas une expertise technique.",
     reponse: [
       "La DGFiP détient des données fiscales, bancaires et patrimoniales et gère des paiements. Elle est une **cible privilégiée** : hameçonnage, rançongiciels, vols d'identifiants, fraude au virement.",
-      "La sécurité ne repose pas seulement sur les informaticiens : un mot de passe partagé, une pièce jointe ouverte ou une clé USB trouvée peuvent suffire à créer un incident.",
-      "Mes réflexes : vérifier l'expéditeur d'un courriel, ne pas cliquer sur un lien douteux, ne jamais communiquer mes identifiants, verrouiller ma session et signaler immédiatement toute anomalie. **L'agent est la première ligne de défense.**"
+      "La sécurité dépend aussi des agents : un mot de passe partagé, une pièce jointe ouverte ou une clé USB trouvée suffisent à créer un incident.",
+      "Mes réflexes : vérifier l'expéditeur, ne pas cliquer sur un lien douteux, ne jamais communiquer mes identifiants, verrouiller ma session et signaler toute anomalie."
     ],
     attentes: [
       "La nature des données et des menaces.",
@@ -284,9 +284,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Actualité majeure pour la DGFiP et les entreprises : la citer avec les bonnes dates montre une veille sérieuse.",
     reponse: [
-      "La réforme rend obligatoire la **facturation électronique** entre entreprises et avec les administrations. Depuis le **1er septembre 2026**, toutes les entreprises doivent pouvoir en recevoir, et les grandes entreprises, les ETI et les administrations doivent en émettre. Au plus tard le **1er septembre 2027**, l'obligation d'émission s'étend aux PME et TPE.",
-      "Les entreprises transmettent aussi des données de facturation, de transaction et de paiement via des plateformes partenaires. L'objectif : simplifier leur vie, mieux connaître l'activité économique et lutter contre la fraude à la TVA.",
-      "Pour la DGFiP, c'est un chantier structurant d'adaptation des outils et d'accompagnement. Pour l'agent, il faut connaître le calendrier pour répondre aux usagers."
+      "La réforme rend obligatoire la **facturation électronique** entre entreprises et avec les administrations. Depuis le **1er septembre 2026**, toutes les entreprises doivent pouvoir en recevoir ; grandes entreprises, ETI et administrations doivent en émettre. Les PME et TPE devront en émettre au plus tard le **1er septembre 2027**.",
+      "Les entreprises transmettent aussi des données de facturation via des plateformes partenaires : objectif, simplifier leurs démarches et lutter contre la fraude à la TVA. Pour l'agent, il faut connaître le calendrier pour répondre aux usagers."
     ],
     attentes: [
       "Les dates de 2026 et 2027 et le principe de la réforme.",
@@ -315,8 +314,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Question de culture administrative : le jury attend la logique LOLF et le rôle du Parlement.",
     reponse: [
       "Le budget de l'État est voté chaque année par le **Parlement** dans la **loi de finances**. Il prévoit les recettes et autorise les dépenses des ministères.",
-      "Depuis la **LOLF de 2001**, il est présenté par **missions**, programmes et actions, avec des objectifs et des indicateurs de performance. Les comptables publics vérifient la disponibilité des crédits, et la Cour des comptes contrôle l'exécution.",
-      "En cas de déficit, l'État emprunte : la dette est gérée par l'**Agence France Trésor**. La DGFiP, elle, recouvre les recettes fiscales et exécute les dépenses de l'État. Chaque opération doit donc être régulière et traçable."
+      "Depuis la **LOLF de 2001**, il est présenté par **missions**, programmes et actions, avec des objectifs et des indicateurs. Les comptables publics vérifient les crédits, et la Cour des comptes contrôle l'exécution.",
+      "En cas de déficit, l'État emprunte via l'**Agence France Trésor**. La DGFiP recouvre les recettes fiscales et exécute les dépenses de l'État."
     ],
     attentes: [
       "Loi de finances, Parlement, LOLF, missions et programmes.",
@@ -344,9 +343,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de culture budgétaire : il faut distinguer le déficit annuel du stock de dette et ne pas attribuer la gestion de la dette à la DGFiP.",
     reponse: [
-      "La **dette publique** est le stock des engagements financiers des administrations publiques : État, collectivités, sécurité sociale. Elle résulte des **déficits accumulés** : chaque année où les dépenses dépassent les recettes, l'État emprunte pour financer l'écart.",
-      "Le **déficit** est le solde annuel, la **dette** est le stock. L'**Agence France Trésor** pilote les emprunts de l'État. La DGFiP recouvre les recettes et exécute les dépenses, mais ne gère pas la dette.",
-      "La dette pèse par ses **charges d'intérêts** et pose une question d'équité entre générations. Pour un agent, cela justifie la rigueur de chaque dépense et le recouvrement de l'impôt dû."
+      "La **dette publique** est le stock des engagements financiers des administrations : État, collectivités, sécurité sociale. Elle résulte des **déficits accumulés**.",
+      "Le **déficit** est le solde annuel, la **dette** est le stock. L'**Agence France Trésor** pilote les emprunts de l'État ; la DGFiP recouvre les recettes et exécute les dépenses, mais ne gère pas la dette.",
+      "La dette pèse par ses **charges d'intérêts** et pose une question d'équité entre générations."
     ],
     attentes: [
       "La distinction déficit / dette.",
@@ -375,8 +374,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Sujet d'actualité : le jury attend des mécanismes, pas seulement une condamnation morale.",
     reponse: [
       "La lutte repose sur la **coopération entre États** : conventions fiscales, échange automatique de renseignements bancaires, assistance administrative, travaux de l'OCDE et de l'Union européenne.",
-      "Elle s'appuie sur des règles anti-abus : lutte contre les **prix de transfert** abusifs, imposition minimale des multinationales, listes de pays non coopératifs, obligations déclaratives des avoirs à l'étranger. Le contrôle fiscal croise les données et exerce son droit de communication.",
-      "À la DGFiP, cela mobilise des services spécialisés. **Un agent C n'est pas enquêteur**, mais il peut repérer une incohérence, alerter et respecter la confidentialité des données."
+      "Elle s'appuie sur des règles anti-abus : **prix de transfert**, imposition minimale des multinationales, listes de pays non coopératifs, déclaration des avoirs à l'étranger.",
+      "À la DGFiP, des services spécialisés y travaillent. **Un agent C n'est pas enquêteur**, mais il peut repérer une incohérence, alerter et respecter la confidentialité."
     ],
     attentes: [
       "Échange automatique, conventions, règles anti-abus.",
@@ -404,9 +403,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question de culture générale reliée à la fiscalité : le jury attend le principe et un exemple.",
     reponse: [
-      "La fiscalité écologique utilise l'impôt et les taxes pour **orienter les comportements** vers moins de pollution, selon le principe **pollueur-payeur**. Elle a une fonction d'incitation, pas seulement de rendement.",
-      "Elle comprend par exemple les taxes sur les produits énergétiques, la taxe générale sur les activités polluantes, les taxes sur les véhicules ou le bonus-malus. Certaines recettes relèvent de la Douane, d'autres de la DGFiP.",
-      "Elle doit être **lisible et juste** : si elle pèse trop sur les ménages modestes ou les territoires sans alternative, elle est contestée. L'agent explique la taxe et oriente vers les aides, sans jugement politique."
+      "La fiscalité écologique utilise l'impôt et les taxes pour **orienter les comportements** vers moins de pollution, selon le principe **pollueur-payeur**. Elle incite plus qu'elle ne rapporte.",
+      "Exemples : taxes sur les produits énergétiques, taxe générale sur les activités polluantes, taxes sur les véhicules ou bonus-malus. Certaines recettes relèvent de la Douane, d'autres de la DGFiP.",
+      "Elle doit être **lisible et juste** : l'agent explique la taxe et oriente vers les aides, sans jugement politique."
     ],
     attentes: [
       "Principe pollueur-payeur et fonction d'incitation.",
@@ -434,9 +433,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le candidat doit connaître l'épreuve qu'il passe : c'est un minimum de préparation et un signal de sérieux.",
     reponse: [
-      "La réforme est prévue par l'**arrêté du 23 mars 2026**, qui modifie l'arrêté du 12 avril 2016. Elle rénove les trois étapes du concours : préadmissibilité, admissibilité et admission.",
-      "La **préadmissibilité** est un QCM de 1 h 30 (coefficient 1) sur les mathématiques et le raisonnement logique, la culture générale, l'environnement numérique et les missions des ministères économiques et financiers. L'**admissibilité** est une résolution de cas pratiques de 3 h (coefficient 2).",
-      "L'**oral** dure 20 minutes (coefficient 3) : une présentation du parcours de 2 minutes maximum, puis un échange avec le jury comprenant des **mises en situation**. Toute note inférieure à 5/20 est éliminatoire."
+      "La réforme est prévue par l'**arrêté du 23 mars 2026**, qui modifie l'arrêté du 12 avril 2016. Elle rénove trois étapes : préadmissibilité, admissibilité et admission.",
+      "La **préadmissibilité** est un QCM de 1 h 30 (coefficient 1) : mathématiques et raisonnement logique, culture générale, environnement numérique, missions des ministères économiques et financiers. L'**admissibilité** est une résolution de cas pratiques de 3 h (coefficient 2).",
+      "L'**oral** dure 20 minutes (coefficient 3) : présentation du parcours de 2 minutes maximum, puis échange avec des **mises en situation**. Toute note inférieure à 5/20 est éliminatoire."
     ],
     attentes: [
       "Les trois épreuves, leurs durées et coefficients.",
@@ -464,8 +463,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question d'actualité reliée à votre expérience : le jury attend un propos équilibré, ni technolâtre ni passéiste.",
     reponse: [
-      "La DGFiP a fait du numérique un axe de son schéma directeur : **téléphonie sur IP, nouveau réseau, dématérialisation et transformation des services aux usagers**. Fin 2025, plus de 900 sites avaient migré vers la ToIP.",
-      "Pour les agents, cela change les outils et les méthodes : applications plus modernes, échanges dématérialisés, exigence de sécurité et de protection des données. Il faut se former et aider ceux qui sont moins à l'aise.",
+      "La DGFiP a fait du numérique un axe de son schéma directeur : **téléphonie sur IP, nouveau réseau, dématérialisation et transformation des services aux usagers**. Fin 2025, plus de 900 sites avaient migré.",
+      "Pour les agents, cela change les outils et les méthodes : applications plus modernes, échanges dématérialisés, exigence de sécurité. Il faut se former et aider ceux qui sont moins à l'aise.",
       "Pour les usagers, le service devient plus rapide et plus accessible, mais l'accueil reste essentiel. **La modernisation ne remplace pas l'agent** : elle lui demande d'être plus fiable et plus pédagogue."
     ],
     attentes: [
@@ -494,8 +493,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury relie la cybersécurité au traitement de données foncières et fiscales, très personnelles.",
     reponse: [
-      "Le SDIF manipule **des données foncières et fiscales sensibles** : propriétaires, parcelles, valeurs locatives, adresses. Une fuite ou une modification frauduleuse peut avoir des conséquences pour les personnes et l'impôt local.",
-      "Pour l'agent, la cybersécurité se traduit par des gestes simples : un mot de passe personnel et robuste, l'hameçonnage signalé, les données envoyées par une messagerie sécurisée. **Les applications s'ouvrent uniquement pour un motif professionnel**, comme le rappelle le guide de déontologie.",
+      "Le SDIF manipule **des données foncières et fiscales sensibles** : propriétaires, parcelles, valeurs locatives, adresses. Une fuite ou une modification frauduleuse a des conséquences pour les personnes et l'impôt local.",
+      "Les gestes de base : mot de passe personnel et robuste, hameçonnage signalé, données envoyées par messagerie sécurisée. **Les applications s'ouvrent uniquement pour un motif professionnel**, comme le rappelle le guide de déontologie.",
       "J'ai été sensibilisé à ces sujets à la DISI Nord : le réseau et les postes sont protégés à plusieurs niveaux, mais le comportement des agents fait la différence."
     ],
     attentes: [

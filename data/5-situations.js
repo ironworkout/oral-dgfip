@@ -14,9 +14,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Mise en situation classique : le jury observe votre capacité à ne pas répondre à l'agressivité et à rester dans le cadre.",
     reponse: [
-      "Je l'accueille calmement, sans répondre à l'agressivité : « Je comprends que cette situation vous inquiète. Asseyez-vous, je vais regarder avec vous. » Je ne hausse pas la voix.",
-      "Je le laisse expliquer, je reformule et je vérifie les faits dans le dossier. Je dis ce que je peux faire et ce que je ne peux pas décider, sans rien promettre.",
-      "Si les insultes ou les menaces continuent, je pose une limite et j'appelle un collègue ou un responsable. Je signale l'incident : **la sécurité de l'accueil passe avant la poursuite de l'entretien**."
+      "Je l'accueille calmement et je ne réponds pas à l'agressivité : « Je comprends votre inquiétude, asseyons-nous et regardons ensemble. »",
+      "Je le laisse expliquer, je reformule et je vérifie les faits dans le dossier. Je dis ce que je peux faire, sans rien promettre.",
+      "Si les insultes ou menaces continuent, je pose une limite et j'appelle un collègue ou un responsable. **La sécurité de l'accueil passe avant.**"
     ],
     attentes: [
       "Accueil calme, reformulation et vérification des faits.",
@@ -44,9 +44,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie que vous appliquez une règle d'organisation sans devenir rigide ni céder au rapport de force.",
     reponse: [
-      "Je l'accueille et je qualifie sa demande : urgence, dépôt de pièce ou simple information. Si elle peut être réglée sans rendez-vous, je le fais dans le respect de l'organisation du service.",
-      "Si un rendez-vous est nécessaire, je propose le prochain créneau, j'explique pourquoi et je donne les pièces à préparer. **Je ne crée pas de passe-droit**, même sous la pression.",
-      "En cas d'urgence réelle, je demande à mon responsable s'il peut arbitrer. Je trace la demande et la réponse pour que l'usager reparte avec une information claire."
+      "Je l'accueille et je qualifie sa demande : urgence, dépôt de pièce ou simple information. Si je peux la régler sans rendez-vous, je le fais.",
+      "Si un rendez-vous est nécessaire, je propose le prochain créneau et les pièces à préparer. **Je ne crée pas de passe-droit**, même sous la pression.",
+      "En cas d'urgence réelle, je demande l'arbitrage de mon responsable et je trace la demande."
     ],
     attentes: [
       "Qualification de la demande et solution sans rendez-vous si possible.",
@@ -74,9 +74,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury évalue votre capacité d'adaptation et votre refus de laisser une personne sans réponse.",
     reponse: [
-      "Je ralentis, je fais des phrases courtes et je reformule. Je m'appuie sur des supports écrits, des pictogrammes ou une traduction automatique pour les mots simples, et je vérifie que la personne a compris.",
-      "Si besoin, je demande l'aide d'un collègue qui parle sa langue, ou je propose un rendez-vous avec un interprète ou une association partenaire. Je note la langue et le besoin pour le prochain contact.",
-      "Je ne laisse jamais la personne sans solution."
+      "Je ralentis, je fais des phrases courtes et je reformule. Je m'aide de l'écrit, de pictogrammes ou d'une traduction automatique, puis je vérifie que la personne a compris.",
+      "Si besoin, je demande un collègue qui parle sa langue ou je propose un interprète. **Je ne laisse jamais la personne sans solution.**"
     ],
     attentes: [
       "Adaptation de la communication et vérification de la compréhension.",
@@ -104,9 +103,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Situation très fréquente au SIP : le jury attend une aide concrète, dans le respect de l'autonomie et de la confidentialité.",
     reponse: [
-      "Je vérifie d'abord ce qui bloque : accès au compte, mot de passe, connexion ou compréhension de l'écran. Je l'accompagne pas à pas, en lui montrant plutôt qu'en faisant à sa place.",
-      "Je ne saisis pas ses identifiants et je ne conserve pas ses codes. Si elle ne peut pas ou ne veut pas utiliser le numérique, je l'oriente vers la voie papier ou un rendez-vous d'assistance.",
-      "Je lui remets une fiche avec les étapes et le numéro à appeler. L'objectif est qu'elle puisse refaire la démarche seule, sans créer de dépendance."
+      "Je vérifie ce qui bloque : compte, mot de passe, connexion ou écran. Je l'accompagne pas à pas, **sans faire à sa place**.",
+      "Je ne saisis pas ses identifiants et je ne garde pas ses codes. Si elle ne veut pas du numérique, je l'oriente vers la voie papier ou un rendez-vous d'assistance.",
+      "Je lui remets une fiche avec les étapes et le numéro à appeler, pour qu'elle puisse refaire sa démarche seule."
     ],
     attentes: [
       "Accompagnement progressif et respect de l'autonomie.",
@@ -134,9 +133,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie votre connaissance de l'obligation d'accessibilité et votre capacité à adapter sans stigmatiser.",
     reponse: [
-      "Je demande à la personne ce dont elle a besoin, sans décider à sa place : parler face à elle, utiliser un support écrit, proposer une salle calme ou appeler un collègue formé. Je m'adresse directement à elle, pas seulement à l'accompagnant.",
-      "Je vérifie l'accessibilité du parcours et, si le service n'est pas adapté, je propose une alternative : rendez-vous téléphonique, aide à domicile ou service partenaire. Je signale le problème à ma hiérarchie.",
-      "Je respecte la confidentialité : **l'accessibilité n'est pas une faveur**, c'est une obligation qui permet l'égal accès au service public."
+      "Je demande à la personne ce dont elle a besoin : parler face à elle, un support écrit, une salle calme ou un collègue formé. Je m'adresse à elle, pas seulement à l'accompagnant.",
+      "Si le service n'est pas adapté, je propose une alternative : rendez-vous téléphonique, aide à domicile ou service partenaire. Je signale le problème à ma hiérarchie.",
+      "Je respecte sa confidentialité : **l'accessibilité est une obligation**, pas une faveur."
     ],
     attentes: [
       "Demander à la personne plutôt que présumer.",
@@ -164,8 +163,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 45,
     enjeu: "Mise en situation de probité : la réponse doit être un refus clair, courtois et sans négociation.",
     reponse: [
-      "Je refuse poliment et tout de suite : « C'est très gentil, mais je ne peux pas accepter, nous n'avons pas le droit de recevoir de cadeau. » Je rends l'objet sans le garder, même un instant.",
-      "Je n'accepte aucun équivalent, même un café. Si la personne insiste, je répète le refus et je lui propose d'exprimer sa satisfaction par un courrier ou un questionnaire.",
+      "Je refuse poliment et tout de suite : « C'est très gentil, mais **je ne peux pas accepter de cadeau**. » Je rends l'objet sans le garder.",
+      "Je n'accepte aucun équivalent, même un café. Si la personne insiste, je lui propose d'exprimer sa satisfaction par un courrier ou un questionnaire.",
       "Je préviens ma hiérarchie si l'insistance est forte."
     ],
     attentes: [
@@ -194,9 +193,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Conflit d'intérêts : le jury attend un retrait, pas seulement une promesse d'impartialité.",
     reponse: [
-      "Je ne traite pas le dossier. Même si je pense rester impartial, la situation crée un **conflit d'intérêts** et un doute sur l'égalité de traitement. Je l'explique à mon cousin et je l'oriente vers la procédure normale.",
-      "J'informe ma hiérarchie pour que le dossier soit confié à un autre agent. Je ne le consulte pas, je ne donne aucune information privilégiée et je ne m'entremets pas auprès d'un collègue.",
-      "Si le dossier arrive quand même dans mon flux de travail, je le signale tout de suite pour le faire transférer."
+      "Je ne traite pas le dossier : c'est un **conflit d'intérêts**, même si je pense rester impartial. Je l'explique à mon cousin et je l'oriente vers la procédure normale.",
+      "J'informe ma hiérarchie pour qu'un autre agent prenne le dossier. Je ne le consulte pas et je ne donne aucune information privilégiée.",
+      "Si le dossier arrive dans mon flux, je le signale tout de suite pour le faire transférer."
     ],
     attentes: [
       "Retrait immédiat et information de la hiérarchie.",
@@ -224,9 +223,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre capacité à réagir à une atteinte au secret, sans complaisance ni escalade inutile.",
     reponse: [
-      "Je réagis tout de suite, discrètement mais fermement : « Tu n'as pas de raison de consulter ce dossier, il faut fermer. » Je ne ris pas et je ne regarde pas l'écran.",
-      "Je vérifie s'il a un motif professionnel et, sinon, j'en informe ma hiérarchie. Je ne promets pas de me taire : le secret professionnel protège les personnes.",
-      "Je ne l'humilie pas devant l'équipe, mais je ne couvre pas la faute. **La loyauté envers un collègue ne justifie pas de laisser violer la confidentialité**."
+      "Je réagis discrètement mais fermement : « Tu n'as pas de raison de consulter ce dossier, il faut fermer. » Je ne ris pas et je ne regarde pas l'écran.",
+      "Je vérifie s'il a un motif professionnel ; sinon, j'informe ma hiérarchie sans couvrir la faute. **Le secret professionnel protège les usagers.**"
     ],
     attentes: [
       "Réaction immédiate, sans complaisance.",
@@ -254,9 +252,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury évalue votre capacité à traiter un problème collectif sans juger les personnes.",
     reponse: [
-      "Je m'appuie sur des faits : quelles tâches ne sont pas faites, depuis quand, avec quel impact pour l'équipe et les usagers.",
-      "J'en parle d'abord au collègue, calmement : « Ces dossiers n'ont pas été traités cette semaine, est-ce qu'il y a une difficulté ? » Une surcharge ou un problème personnel peut s'aider.",
-      "Si la situation persiste, j'en informe ma hiérarchie avec des faits. **Je ne fais pas le travail à sa place en silence**, car cela masque le problème."
+      "Je pars des faits : quelles tâches ne sont pas faites, depuis quand, avec quel impact pour l'équipe et les usagers.",
+      "J'en parle d'abord au collègue, sans juger : une surcharge ou un problème personnel peut s'aider.",
+      "Si cela persiste, j'informe ma hiérarchie avec des faits. **Je ne fais pas son travail à sa place en silence.**"
     ],
     attentes: [
       "Faits observés, discussion directe, puis hiérarchie.",
@@ -284,9 +282,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 45,
     enjeu: "Situation de vie de service : le jury regarde si vous savez distinguer la solidarité de la complaisance.",
     reponse: [
-      "Je constate l'impact concret : l'accueil ouvre en retard, les usagers attendent, un collègue doit compenser.",
-      "J'en parle au collègue sans agressivité, en lui demandant s'il a une difficulté et en expliquant l'effet sur l'équipe. Si le retard est répété sans explication, je le signale à ma hiérarchie.",
-      "Je ne falsifie pas un pointage et je ne fais pas de remarque devant les usagers."
+      "Je constate l'impact : l'accueil ouvre en retard, les usagers attendent, un collègue compense.",
+      "J'en parle au collègue sans agressivité et je lui demande s'il a une difficulté. Si le retard se répète sans explication, je le signale à ma hiérarchie.",
+      "Je **ne falsifie pas un pointage** et je ne fais pas de remarque devant les usagers."
     ],
     attentes: [
       "Constat d'impact et dialogue direct.",
@@ -314,9 +312,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Situation typique du métier : le jury veut voir un réflexe de signalement et de correction, pas une tentative de dissimulation.",
     reponse: [
-      "Je vérifie l'erreur dans l'outil et dans les pièces du dossier. Je note la date, le dossier et la nature de l'erreur.",
-      "Je la signale immédiatement à mon responsable ou au collègue qui peut corriger, selon la procédure. Je ne modifie pas une donnée sensible sans autorisation et je ne cherche pas à effacer la trace.",
-      "Si l'usager en a subi les conséquences, je le signale pour qu'une information ou une régularisation soit faite."
+      "Je vérifie l'erreur dans l'outil et dans les pièces, puis je note le dossier, la date et la nature de l'erreur.",
+      "Je la **signale immédiatement** à mon responsable ou au collègue qui peut corriger, selon la procédure. Je ne modifie pas une donnée sensible sans autorisation.",
+      "Si l'usager en subit les conséquences, je le signale pour qu'une information ou une régularisation soit faite."
     ],
     attentes: [
       "Vérification, signalement immédiat, correction et suivi.",
@@ -344,9 +342,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Situation financière concrète : le jury vérifie votre rigueur et votre capacité à ne pas promettre un remboursement que vous ne pouvez pas décider.",
     reponse: [
-      "Je l'écoute et je relève les éléments : date, montant, moyen de paiement, références du dossier. Je vérifie si le double paiement est constaté avant de conclure.",
-      "Je lui explique que la demande sera instruite et qu'un remboursement peut être proposé si le trop-perçu est confirmé. Je ne promets ni montant ni délai, car la décision ne m'appartient pas. Je l'oriente vers le service compétent avec les pièces à fournir.",
-      "Je trace la demande et je la transmets au bon interlocuteur."
+      "Je relève les éléments : date, montant, moyen de paiement et références du dossier. Je vérifie si le double paiement est constaté.",
+      "J'explique que la demande sera instruite et qu'un remboursement est possible si le **trop-perçu** est confirmé. Je ne promets ni montant ni délai.",
+      "Je trace la demande et je l'oriente vers le service compétent avec les pièces à fournir."
     ],
     attentes: [
       "Vérification factuelle avant toute promesse.",
@@ -374,9 +372,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre capacité à arbitrer et à alerter sans dramatiser.",
     reponse: [
-      "Je regarde ce qui est réellement prioritaire : délai légal, usager qui attend, risque financier. Je ne dis pas oui si je sais que je ne pourrai pas tenir.",
-      "Je vais voir mon responsable avec une information claire : « Je peux traiter ce dossier, mais l'accueil va attendre, ou je le fais en fin de journée. Qu'est-ce que vous préférez ? »",
-      "Si je dois faire les deux, je préviens des délais réels et je note ce qui reste pour la relève."
+      "Je regarde ce qui est prioritaire : délai légal, usager qui attend, risque financier. Je ne dis pas oui si je ne peux pas tenir.",
+      "Je vais voir mon responsable : « Je peux traiter ce dossier, mais l'accueil attendra, ou je le fais en fin de journée. Que préférez-vous ? »",
+      "S'il faut faire les deux, j'annonce des **délais réels** et je note ce qui reste pour la relève."
     ],
     attentes: [
       "Arbitrage explicite et proposition de solution.",
@@ -404,8 +402,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Mise en situation de déontologie : elle teste votre capacité à refuser un favoritisme sans insubordination.",
     reponse: [
-      "Je demande d'abord une précision : s'agit-il d'une urgence réelle ou d'un dossier bloqué ? Si le motif est professionnel, je le traite selon les règles de priorité.",
-      "Si la demande vise à **favoriser une personne**, je l'explique calmement : « Je peux traiter ce dossier selon l'ordre normal, mais je ne peux pas lui donner une priorité liée à vos relations. »",
+      "Je demande si c'est une urgence réelle ou un dossier bloqué. Si le motif est professionnel, je le traite selon les règles de priorité.",
+      "Si la demande vise à **favoriser une personne**, je refuse calmement : « Je peux traiter le dossier dans l'ordre normal, pas lui donner une priorité liée à vos relations. »",
       "Si l'instruction persiste, je demande une confirmation écrite ou je m'adresse au niveau supérieur."
     ],
     attentes: [
@@ -434,8 +432,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 45,
     enjeu: "Le jury vérifie votre réflexe : ni fuite, ni agressivité, ni improvisation.",
     reponse: [
-      "Je ne confirme ni n'infirme aucune information, même indirectement. Je ne donne aucun nom, montant ou détail qui permettrait d'identifier une personne.",
-      "Je réponds courtoisement que je ne suis pas habilité à communiquer et je l'oriente vers le service de communication ou la direction. Je note son nom, sa demande et l'heure de l'appel.",
+      "**Je ne confirme ni n'infirme aucune information**, même indirectement. Je ne donne aucun nom, montant ou détail.",
+      "Je réponds que je ne suis pas habilité à communiquer et j'oriente vers le service de communication ou la direction. Je note le nom, la demande et l'heure.",
       "J'informe immédiatement ma hiérarchie et je ne commente pas l'appel avec des collègues."
     ],
     attentes: [
@@ -464,9 +462,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 45,
     enjeu: "Situation de sécurité : le jury attend des réflexes simples et hiérarchisés, pas un discours.",
     reponse: [
-      "Je ne réponds pas à la menace et je ne reste pas seul face à la personne. Je me place en retrait, je garde une issue accessible et j'appelle un collègue ou un agent de sécurité.",
-      "Je demande à l'usager de quitter les lieux ou je fais appel aux forces de l'ordre si la menace est immédiate. Je ne tente pas de le maîtriser moi-même.",
-      "Après l'incident, j'informe ma hiérarchie, je rédige un compte rendu factuel et je demande, si nécessaire, la **protection fonctionnelle**."
+      "Je ne réponds pas à la menace et je ne reste pas seul. Je me place en retrait, je garde une issue et j'appelle un collègue ou la sécurité.",
+      "Je demande à l'usager de quitter les lieux ou j'appelle les forces de l'ordre si la menace est immédiate. Je ne tente pas de le maîtriser.",
+      "Après l'incident, j'informe ma hiérarchie, je rédige un compte rendu factuel et je demande, si besoin, la **protection fonctionnelle**."
     ],
     attentes: [
       "Sécurité d'abord, retrait et appel à de l'aide.",
@@ -494,9 +492,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Mise en situation RGPD : le jury attend un signalement rapide et des mesures de protection.",
     reponse: [
-      "Je préviens immédiatement ma hiérarchie et le service compétent, sans attendre de savoir si la clé sera retrouvée. Je décris ce qui était stocké, le nombre de personnes concernées et les circonstances.",
-      "Je ne masque pas l'incident. Le service évalue le risque et peut informer la personne responsable de la protection des données, puis les personnes concernées si le risque est élevé.",
-      "Je retiens la leçon : les données sensibles ne se transportent pas sur une clé personnelle ou non chiffrée."
+      "Je préviens immédiatement ma hiérarchie et le service compétent. Je décris ce qui était stocké, le nombre de personnes concernées et les circonstances.",
+      "Le service évalue le risque et peut informer la personne responsable de la protection des données, puis les personnes concernées si le risque est élevé.",
+      "Je ne transporte plus de données sensibles sur une **clé personnelle ou non chiffrée**."
     ],
     attentes: [
       "Signalement immédiat et factuel.",
@@ -524,9 +522,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Situation récurrente aux Finances publiques : le jury cherche une organisation concrète et le respect de l'usager.",
     reponse: [
-      "Je préviens les usagers du temps d'attente réel et je vérifie qu'ils ont les pièces nécessaires pour éviter un second passage. Je propose les services en ligne ou un rendez-vous à ceux dont la demande peut attendre.",
-      "Avec l'accord de mon responsable, j'organise la file : demandes simples d'un côté, dossiers longs de l'autre. Je ne supprime pas les vérifications sous prétexte de rapidité.",
-      "Je signale les tensions à ma hiérarchie : personnel insuffisant, outil lent, affluence inhabituelle."
+      "Je préviens les usagers du temps d'attente réel et je vérifie qu'ils ont les pièces. Je propose les services en ligne ou un rendez-vous à ceux qui peuvent attendre.",
+      "Avec l'accord de mon responsable, je trie la file : demandes simples d'un côté, dossiers longs de l'autre. Je **ne supprime pas les vérifications**.",
+      "Je signale à ma hiérarchie les tensions : personnel insuffisant, outil lent, affluence inhabituelle."
     ],
     attentes: [
       "Information des usagers et tri des demandes.",
@@ -554,9 +552,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Situation sensible : le jury attend une réaction ferme, protectrice et non conflictuelle.",
     reponse: [
-      "Je m'interpose calmement mais fermement : « Ces propos ne sont pas acceptables ici. Je suis là pour traiter votre demande, pas pour cela. » Je protège d'abord la personne visée et je vérifie qu'elle va bien.",
-      "Si l'usager continue, je mets fin à l'entretien et je demande l'appui d'un responsable ou, si nécessaire, des forces de l'ordre. Je note les faits.",
-      "J'en informe ma hiérarchie."
+      "Je m'interpose fermement : « Ces propos ne sont **pas acceptables ici**. » Je protège d'abord la personne visée et je vérifie qu'elle va bien.",
+      "Si l'usager continue, je mets fin à l'entretien, je demande l'appui d'un responsable ou des forces de l'ordre et je note les faits. J'informe ma hiérarchie."
     ],
     attentes: [
       "Protection de la personne visée et limite claire.",
@@ -584,8 +581,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury évalue votre courage professionnel et votre connaissance des circuits de signalement.",
     reponse: [
-      "Je ne reste pas spectateur. Je soutiens la personne visée, sans l'obliger à raconter, et je lui rappelle les recours : représentants du personnel, médecin de prévention, service RH ou référent harcèlement.",
-      "Si les faits sont répétés et que je les constate, je les note précisément — dates, propos, témoins — et je les signale à ma hiérarchie ou au circuit dédié, sans les diffuser dans l'équipe.",
+      "Je soutiens la personne visée, sans l'obliger à raconter. Je lui rappelle les recours : représentants du personnel, médecin de prévention, service RH ou référent harcèlement.",
+      "Si les faits sont répétés et que je les constate, je note les dates, les propos et les témoins. Je les signale à ma hiérarchie ou au circuit dédié, **sans les diffuser dans l'équipe**.",
       "Le harcèlement peut être moral ou sexuel et engage la responsabilité de l'employeur."
     ],
     attentes: [
@@ -614,9 +611,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Mise en situation de déontologie : il faut distinguer l'information due à l'usager du conseil personnalisé qui engage l'administration.",
     reponse: [
-      "Je distingue **information** et **conseil personnalisé**. Je peux expliquer la règle, aider à lire un avis, indiquer la démarche et les outils officiels ; je ne choisis pas un régime fiscal à sa place et ne conseille pas de montage.",
-      "Si la situation est complexe — patrimoine, succession, contentieux —, j'oriente vers le service compétent ou un professionnel, sans donner d'avis qui engagerait l'administration.",
-      "Je note la demande et la réponse, et je reste dans mon périmètre. **Un conseil personnalisé peut engager la responsabilité de l'administration** : l'agent informe et oriente."
+      "Je peux expliquer la règle, aider à lire un avis et indiquer la démarche. Je ne choisis pas un régime fiscal à sa place et je ne conseille pas de montage.",
+      "Si la situation est complexe — patrimoine, succession, contentieux —, j'oriente vers le service compétent ou un professionnel, sans engager l'administration.",
+      "Je note la demande et ma réponse. **Un conseil personnalisé peut engager la responsabilité de l'administration** : j'informe et j'oriente."
     ],
     attentes: [
       "La distinction entre information et conseil personnalisé.",
@@ -644,9 +641,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury teste votre rigueur de contrôle et votre capacité à faire respecter un cahier des charges sans conflit.",
     reponse: [
-      "Je **décris précisément la non-conformité** : prise mal fixée, câblage non conforme, étiquette manquante ou test qui échoue. Je la consigne dans mon compte rendu avec le numéro de la prise et le site concerné.",
-      "Je préviens **l'entreprise et mon responsable** : l'entreprise reprend son intervention dans le cadre prévu et je note le délai. Si les travaux gênent les agents, je prévois une autre prise en attendant.",
-      "Je ne valide pas la recette tant que le défaut n'est pas corrigé et je **contrôle à nouveau après le passage**. En cas de désaccord, je transmets à mon responsable, qui décide."
+      "Je décris la non-conformité : prise mal fixée, câblage non conforme, étiquette manquante ou test qui échoue. Je note le numéro de prise et le site dans mon compte rendu.",
+      "Je préviens l'entreprise et mon responsable. Elle reprend l'intervention et je note le délai. Si les travaux gênent les agents, je prévois une autre prise.",
+      "Je **ne valide pas la recette** avant la correction et je contrôle à nouveau. En cas de désaccord, je transmets à mon responsable."
     ],
     attentes: [
       "Décrire le défaut, le tracer et prévenir avant de valider.",
@@ -674,9 +671,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Mise en situation proche de votre expérience : le jury regarde si vous gardez votre calme et si vous agissez avec méthode.",
     reponse: [
-      "Je le laisse exposer le problème sans le couper, puis je **reformule** : tout le site ou un seul poste, depuis quand, y a-t-il eu une coupure ou un chantier ?",
-      "Je le rassure sur la prise en charge et je lui donne un premier délai : ce que je vérifie et quand je le rappelle. **Le calme et une information claire** valent mieux que des promesses.",
-      "Je fais le premier diagnostic à distance, puis j'appelle l'équipe ou l'entreprise compétente et je **trace l'incident**. Je le tiens informé jusqu'à la résolution."
+      "Je le laisse exposer le problème, puis je reformule : tout le site ou un seul poste, depuis quand, y a-t-il eu une coupure ou un chantier ?",
+      "Je le rassure sur la prise en charge et je lui donne un premier délai : ce que je vérifie et quand je le rappelle.",
+      "Je fais le premier diagnostic à distance, puis j'appelle l'équipe ou l'entreprise compétente. Je **trace l'incident** et je le tiens informé jusqu'à la résolution."
     ],
     attentes: [
       "Écouter et reformuler avant d'agir.",
@@ -704,9 +701,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Mise en situation sur votre poste : le jury vérifie que vous distinguez l'instruction d'une demande et la décision.",
     reponse: [
-      "Je ne promets rien et je ne refuse pas moi-même : **je ne suis pas habilité à décider**. J'accueille la demande, je vérifie qu'elle est écrite avec les pièces prévues, puis je l'enregistre et l'oriente vers le service compétent.",
-      "S'il manque des pièces, je dis au bailleur ce qu'il doit compléter, sans lui laisser espérer une réponse favorable. S'il demande un délai ou conteste, je l'oriente vers le bon interlocuteur.",
-      "Je **trace l'orientation** dans le dossier et je transmets à mon responsable si le courrier est ambigu."
+      "Je ne promets rien et je ne refuse pas moi-même : **je ne suis pas habilité à décider**. J'accueille la demande, je vérifie qu'elle est écrite avec les pièces prévues, puis je l'oriente vers le service compétent.",
+      "S'il manque des pièces, je dis au bailleur ce qu'il doit compléter, sans lui laisser espérer une réponse favorable.",
+      "Je trace l'orientation dans le dossier et je transmets à mon responsable si le courrier est ambigu."
     ],
     attentes: [
       "Distinguer accueil, instruction et décision.",
@@ -734,8 +731,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question directement liée à vos tâches : le jury attend une méthode de qualification et de consultation.",
     reponse: [
-      "Je lis le courrier en entier pour identifier **l'objet et la situation** : impôt sur le revenu, taxe foncière, valeur locative, cadastre ou réclamation. Je note les pièces jointes et l'adresse du bien, qui aide à savoir de quel service il relève.",
-      "Si l'orientation est évidente, je l'enregistre et je le transmets au pôle compétent. Si elle est incertaine, **je demande l'avis d'un collègue ou de mon responsable** avant de transmettre.",
+      "Je lis le courrier en entier pour identifier l'objet et la situation : impôt sur le revenu, taxe foncière, valeur locative, cadastre ou réclamation. Je note les pièces jointes et l'adresse du bien.",
+      "Si l'orientation est évidente, je l'enregistre et je le transmets au pôle compétent. Sinon, je demande l'avis d'un collègue ou de mon responsable.",
       "Je **trace l'affectation** et, si le courrier est incomplet, je le signale au pôle destinataire pour qu'une demande de pièces soit faite à l'usager."
     ],
     attentes: [

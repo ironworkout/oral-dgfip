@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-159 questions dans la banque complète, avec un questionnaire essentiel séparé de 23 questions, une réponse courte en tirets d'idées simples, trois niveaux de maîtrise, une importance par question (rédhibitoire, importante, moins importante), classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, discours de 2 minutes avec chrono et sauvegarde de la progression.
+160 questions dans la banque complète, avec un questionnaire essentiel séparé de 24 questions, une réponse courte en tirets d'idées simples, trois niveaux de maîtrise, une importance par question (rédhibitoire, importante, moins importante), classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, discours de 2 minutes avec chrono et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -26,12 +26,12 @@ assets/app.js              état, répétition espacée, séances, sauvegarde, D
 data/1-parcours.js         12 questions
 data/2-motivations.js      16 questions
 data/3-dgfip.js            25 questions (dont 6 sur la Douane)
-data/4-savoir-etre.js      18 questions
+data/4-savoir-etre.js      19 questions
 data/5-situations.js       25 mises en situation
 data/6-pieges.js           15 questions pièges
 data/7-actualite.js       17 questions de culture et d'actualité
 data/9-technique.js        31 questions de technique interne (catégorie 8)
-data/10-essentiel.js       sélection des 23 questions du questionnaire essentiel
+data/10-essentiel.js       sélection des 24 questions du questionnaire essentiel
 data/11-discours.js        trame et texte du discours de 2 minutes, version SG DGFiP
 data/8-documents.js        catalogue des 19 documents photographiés
 documents/                 pages classées : guide/, fiches/, memoires/, officiels/
