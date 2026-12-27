@@ -13,10 +13,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Question d'ouverture quasi certaine. Le jury attend une raison personnelle reliée à ce que fait réellement la direction, pas un slogan sur les impôts.",
     reponse: [
-      "La DGFiP m'attire d'abord parce que son action est **concrète et quotidienne**. Elle établit l'assiette, contrôle et recouvre les impôts, mais elle tient aussi la comptabilité de l'État et des collectivités, gère le cadastre et les retraites de l'État. Derrière chaque dossier, il y a un usager, une collectivité ou un service public qui fonctionne.",
-      "Ensuite, le métier d'agent administratif correspond à ce que je sais faire et à ce que j'aime : **accueillir**, écouter, expliquer une règle, traiter un dossier avec rigueur et confidentialité. La DGFiP est présente sur tout le territoire, avec des services de proximité et des missions variées ; c'est une direction où l'on peut commencer en accueil et découvrir ensuite la fiscalité des particuliers, des entreprises ou la gestion comptable locale. J'ai déjà travaillé à la DGFiP : j'y ai vu la rigueur des procédures, le rythme des campagnes et l'importance de l'accueil, et je veux y construire la suite de mon parcours.",
-      "Enfin, je cherche une administration qui forme et qui permet d'évoluer. La scolarité à l'ENFiP, les formations internes et les concours internes vers contrôleur donnent un cadre de progression. **Je ne viens pas chercher seulement un emploi** : je viens chercher un métier de service public avec des règles et une utilité claire.",
-      "Par rapport à une autre administration, la DGFiP a un **périmètre plus large** : fiscalité, gestion publique, cadastre, retraites et réseau de proximité. Ce n'est pas un choix par défaut : c'est cette diversité de métiers et cette présence territoriale qui m'attirent."
+      "La DGFiP m'attire par des missions **concrètes et variées** : l'impôt, la comptabilité de l'État et des collectivités, le cadastre et les retraites. Chaque dossier concerne un usager ou un service public.",
+      "Le métier d'agent administratif correspond à ce que j'aime : **accueillir**, expliquer une règle et traiter un dossier avec rigueur. J'y ai déjà travaillé et je veux y exercer un métier utile.",
+      "La DGFiP forme et permet d'évoluer : scolarité à l'ENFiP, formations internes et **concours interne** de contrôleur. Je viens chercher un métier de service public, pas seulement un emploi."
     ],
     attentes: [
       "Une connaissance minimale mais exacte des missions de la DGFiP.",
@@ -44,9 +43,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury vérifie une motivation concrète et la connaissance des services de proximité, pas seulement le nom de la direction.",
     reponse: [
-      "Mon choix se porterait sur le **SIP**, parce que c'est le service où la relation à l'usager est la plus directe : accueil, aide à la déclaration, explication d'un avis, traitement des réclamations simples. J'y retrouve ce qui me motive dans ce concours : comprendre une situation, expliquer une règle et rendre une démarche plus claire.",
-      "Je connais aussi les autres services : le **SIE** accompagne les entreprises (TVA, IS, CFE), le **SGC** tient la comptabilité des collectivités et exécute leurs dépenses, le **SDIF** évalue les locaux et tient le cadastre. Chacun a un public et un rythme différents, mais tous demandent la même rigueur et la même discrétion.",
-      "Je ne choisis pas le SIP pour éviter les autres services : je suis prêt à être affecté là où le service a besoin de moi. **Le SIP correspond à mon expérience de l'accueil**, mais je veux apprendre la fiscalité des entreprises ou la gestion comptable si mon affectation m'y conduit."
+      "Mon choix se porterait sur le **SIP**, pour la relation directe avec l'usager : accueil, aide à la déclaration, explication d'un avis et réclamations simples.",
+      "Je connais les autres services : le **SIE** pour les entreprises, le **SGC** pour la comptabilité des collectivités, le **SDIF** pour le foncier et le cadastre. Tous demandent la même rigueur et la même discrétion.",
+      "Je suis prêt à être affecté là où le service a besoin de moi. Le SIP correspond à mon expérience de l'accueil, mais j'apprendrai volontiers les autres missions."
     ],
     attentes: [
       "Un service nommé et un exemple concret de tâches.",
@@ -74,9 +73,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury cherche une motivation stable. Critiquer le privé ou idéaliser le public sont deux mauvais signaux.",
     reponse: [
-      "J'ai travaillé dans le privé, ou j'en connais les exigences, et je n'oppose pas les deux mondes. Ce qui me conduit vers la fonction publique, c'est **le sens de ce que je ferai** : appliquer une règle commune, servir tous les usagers de la même manière, contribuer à une mission d'intérêt général.",
-      "La fonction publique m'attire aussi par son cadre : des règles écrites, une déontologie, une formation, une progression organisée. Je sais que cela implique des contreparties : neutralité, réserve, mobilité possible, rémunération encadrée par une grille. Je les accepte, parce qu'elles garantissent l'égalité de traitement des usagers.",
-      "Je ne viens pas chercher la tranquillité : un service des impôts connaît des pics d'activité, des usagers difficiles et des délais. **Je viens chercher un travail utile, encadré et durable**, dans lequel la qualité de mon travail se mesure à la fiabilité du service rendu."
+      "Je ne veux pas opposer le public et le privé. Ce qui m'attire dans la fonction publique, c'est **le sens du service** : appliquer une règle commune et traiter tous les usagers de la même manière.",
+      "J'accepte le cadre et ses contreparties : neutralité, réserve, mobilité possible et rémunération encadrée par une grille. Je ne viens pas chercher la tranquillité.",
+      "Un service des impôts connaît des pics d'activité et des usagers difficiles. **Je viens chercher un travail utile, encadré et durable**, où ma fiabilité est évaluée."
     ],
     attentes: [
       "Une comparaison équilibrée, sans mépris pour le privé.",
@@ -104,9 +103,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury teste la cohérence entre votre niveau, votre projet et le poste. La réponse doit être humble et positive, jamais défensive.",
     reponse: [
-      "Je postule là où mon profil et mon projet se rejoignent. Le concours d'agent administratif est ouvert avec le brevet ; il correspond à mon niveau de diplôme et au métier que je veux exercer maintenant : accueil, traitement de dossiers, appui au service.",
-      "Je ne considère pas la catégorie C comme un choix par défaut. C'est un **niveau d'entrée** avec des responsabilités réelles : confidentialité, exactitude des données, qualité de la relation à l'usager. Beaucoup d'agents commencent en C et préparent ensuite le concours interne de contrôleur ; c'est une voie que j'envisage sérieusement, mais après avoir appris le métier.",
-      "Si mon diplôme me permettrait de viser plus haut, je préfère réussir un concours que je maîtrise et faire mes preuves sur le terrain, plutôt que d'arriver dans un poste que je ne connais pas. **La cohérence du parcours compte plus que le titre.**"
+      "Le concours d'agent administratif est ouvert avec le brevet. Il correspond au métier que je veux exercer maintenant : accueil, traitement de dossiers et appui au service.",
+      "La catégorie C n'est pas un choix par défaut. C'est **un niveau d'entrée** avec des responsabilités réelles : confidentialité, exactitude des données et relation à l'usager.",
+      "Je préfère réussir un concours que je maîtrise et faire mes preuves sur le terrain. Plus tard, je préparerai le **concours interne de contrôleur**, après avoir appris le métier."
     ],
     attentes: [
       "Une connaissance des conditions d'accès et des perspectives internes.",
@@ -134,9 +133,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "C'est la question qui distingue une candidature renseignée d'une candidature vague. Il faut décrire des tâches, pas des intentions.",
     reponse: [
-      "Un agent administratif travaille dans un **service de proximité** : service des impôts des particuliers, service des impôts des entreprises, service de gestion comptable ou trésorerie. Il assure l'accueil physique et téléphonique, oriente les usagers, explique une démarche et aide à utiliser les services en ligne.",
-      "Il traite aussi des dossiers : saisie et mise à jour de données, enregistrement de courriers, préparation de pièces, instruction de réclamations simples, suivi des paiements ou des échéanciers. Il peut tenir une caisse ou une régie, archiver, et appuyer les agents plus expérimentés sur des dossiers complexes. Le travail se fait sous la responsabilité d'un chef de service et dans le respect du secret professionnel.",
-      "Enfin, il travaille en équipe et en relation avec d'autres services : la direction départementale, le pôle de recouvrement, les collectivités. **Ce n'est pas un métier de simple exécution** : il faut comprendre la règle, la vérifier et savoir dire non avec courtoisie. C'est cette combinaison de rigueur et de relationnel qui m'intéresse."
+      "Un agent administratif travaille dans un **service de proximité** : SIP, SIE, SGC ou trésorerie. Il accueille les usagers, répond au téléphone et explique les démarches.",
+      "Il traite aussi des dossiers : saisie de données, enregistrement du courrier, préparation de pièces, réclamations simples et suivi des paiements. Il peut tenir une caisse, sous la responsabilité d'un chef de service.",
+      "Le travail se fait en équipe et dans le respect du **secret professionnel**. Ce n'est pas un simple travail d'exécution : il faut comprendre la règle et savoir dire non avec courtoisie."
     ],
     attentes: [
       "Des tâches précises, situées dans un service identifiable.",
@@ -164,9 +163,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury évalue votre conception du service public : elle doit être concrète, pas une citation de manuel.",
     reponse: [
-      "Le service public, c'est d'abord **une garantie d'égalité** : la même règle pour tous, sans passe-droit, avec une attention particulière aux personnes qui ont le plus de difficulté à accomplir leurs démarches. C'est aussi une continuité : le service doit fonctionner même quand l'agent qui connaît le dossier est absent.",
-      "Concrètement, dans un service des impôts, cela veut dire accueillir un usager stressé sans le juger, lui expliquer une échéance ou une pénalité de façon compréhensible, et l'orienter vers le bon interlocuteur. Cela veut dire aussi tenir ses engagements et tracer ses réponses pour que le dossier soit compréhensible par un collègue.",
-      "Enfin, le service public a des **obligations** : neutralité, laïcité, discrétion, probité. Ce sont des contraintes, mais ce sont elles qui rendent le service crédible. Un usager doit pouvoir entrer dans un service public sans craindre d'être traité différemment selon son origine, sa religion ou sa situation."
+      "Le service public, c'est **l'égalité de traitement** : la même règle pour tous, sans passe-droit, avec une attention particulière aux personnes en difficulté. C'est aussi la continuité du service.",
+      "Dans un service des impôts, cela signifie accueillir un usager sans le juger, expliquer une échéance ou une pénalité, et l'orienter vers le bon interlocuteur. Je dois aussi tenir mes engagements et tracer mes réponses.",
+      "Le service public repose sur des obligations : **neutralité, laïcité, discrétion et probité**. Ce sont elles qui rendent le service crédible et donnent confiance aux usagers."
     ],
     attentes: [
       "Égalité, continuité, adaptabilité, avec des exemples de guichet.",
@@ -194,9 +193,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury vérifie que vous connaissez la règle d'affectation et que vous ne découvrez pas la contrainte au dernier moment.",
     reponse: [
-      "Oui, je le suis, et je le dis sans réserve. À l'issue du concours, l'affectation dépend des **vœux exprimés et du rang de classement** ; elle peut être éloignée de mon domicile. Je le sais et je l'accepte, parce que c'est la contrepartie d'un concours national.",
-      "Concrètement, je suis mobile et je peux organiser un déménagement. Si une contrainte familiale existait, je le signalerais au moment du choix des vœux, sans en faire une condition cachée. Je préfère être transparent plutôt que de découvrir la situation après l'admission.",
-      "Je sais aussi que la mobilité n'est pas seulement géographique : elle peut concerner le service, le métier ou l'encadrement. **Un agent de la DGFiP doit pouvoir changer de service**, et cette diversité est pour moi un attrait, pas une menace."
+      "Oui, je suis prêt à être affecté loin de chez moi. L'affectation dépend des **vœux exprimés et du rang de classement** ; elle peut être éloignée de mon domicile, et je l'accepte.",
+      "Je suis mobile et je peux organiser un déménagement. Si j'avais une contrainte familiale, je la signalerais au moment du choix des vœux, sans la cacher.",
+      "La mobilité peut aussi concerner le service ou le métier. **Changer de service ne me fait pas peur** : cette diversité est pour moi un attrait."
     ],
     attentes: [
       "La connaissance de la règle vœux / rang de classement.",
@@ -224,9 +223,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question déstabilisante : le jury regarde si vous connaissez la grille et si vous placez l'argent au bon niveau dans votre motivation.",
     reponse: [
-      "Je connais le principe : la rémunération d'un agent titulaire est fixée par une **grille indiciaire**, selon le grade et l'échelon, à laquelle s'ajoutent des primes et indemnités. Elle progresse avec l'avancement et les éventuelles fonctions exercées. Je ne prétends pas connaître le montant exact au centime, mais je sais qu'elle est encadrée et qu'elle évolue.",
-      "Ce niveau de rémunération me convient, parce qu'il correspond au poste et au niveau de responsabilité que je postule. Je ne viens pas chercher un salaire élevé ; je viens chercher un emploi stable, avec une progression lisible et une utilité concrète. Si je voulais maximiser mes revenus à court terme, je choisirais un autre secteur.",
-      "Je rappelle aussi que la rémunération n'est qu'un élément : la formation, la protection statutaire, les congés et les perspectives de carrière font partie de l'équilibre. **Je préfère un métier qui a du sens et un cadre clair** à un salaire plus élevé dans un environnement que je ne choisirais pas."
+      "Je connais le principe : la rémunération d'un agent titulaire suit une **grille indiciaire**, selon le grade et l'échelon, avec des primes et indemnités. Elle progresse avec l'avancement.",
+      "Ce niveau me convient, car il correspond au poste et aux responsabilités. Je ne viens pas chercher un salaire élevé, mais un emploi stable avec une progression lisible.",
+      "La rémunération n'est qu'un élément. **Un métier qui a du sens et un cadre clair** comptent aussi dans mon choix."
     ],
     attentes: [
       "La connaissance du principe de la grille indiciaire.",
@@ -254,9 +253,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre résilience et la solidité de votre projet. Une réponse « je retente » sans plan est faible.",
     reponse: [
-      "Je serais déçu, mais je ne remettrais pas en cause mon projet. Un concours est un classement : un échec ne signifie pas que le métier ne me convient pas, mais que ma préparation ou ma performance du jour n'était pas suffisante.",
-      "J'analyserais froidement ce qui a manqué : la connaissance de la DGFiP, la structure de mes réponses, la gestion du temps ou le stress à l'oral. Je demanderais un retour si possible, je reprendrais mes fiches et je retenterais la session suivante, en travaillant les points faibles identifiés.",
-      "En attendant, je continuerais à travailler et à me former, parce que **la préparation d'un concours ne s'arrête pas à une session**. Je pourrais aussi regarder les voies d'accès par la voie interne si je suis déjà agent public, ou d'autres concours de catégorie C, mais sans perdre de vue la DGFiP."
+      "Je serais déçu, mais je ne remettrais pas en cause mon projet. Un concours est un classement : un échec signifie que ma préparation ou ma performance du jour n'était pas suffisante.",
+      "J'analyserais ce qui a manqué : connaissance de la DGFiP, structure des réponses, gestion du temps ou stress. Je reprendrais mes fiches et je retenterais la session suivante en travaillant les points faibles.",
+      "En attendant, je continuerais à travailler et à me former. **Je ne renoncerais pas à la DGFiP** : je regarderais aussi d'autres concours de catégorie C."
     ],
     attentes: [
       "Un plan de reprise concret, pas seulement de la volonté.",
@@ -284,9 +283,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury vérifie que vous avez un horizon, sans faire du poste un simple tremplin.",
     reponse: [
-      "Dans cinq ans, je me vois **agent titulaire confirmé**, autonome dans mon service et reconnu pour la fiabilité de mon travail. J'aurai appris un domaine en profondeur — la fiscalité des particuliers, des entreprises ou la gestion comptable locale — et je serai capable de traiter les dossiers courants sans solliciter systématiquement un collègue.",
-      "J'aimerais aussi avoir transmis : accompagner un nouvel arrivant, expliquer une procédure, contribuer à la continuité du service. C'est une façon de progresser qui profite à l'équipe.",
-      "Ensuite, j'envisage de préparer le **concours interne de contrôleur** ou un examen professionnel, si mon chef de service estime que j'ai le niveau et après avoir fait mes preuves. Je ne veux pas griller les étapes : mon premier engagement est de bien tenir mon poste, pas de préparer le suivant."
+      "Dans cinq ans, je me vois **agent titulaire confirmé**, autonome dans mon service et reconnu pour la fiabilité de mon travail. J'aurai appris en profondeur la fiscalité des particuliers ou des entreprises.",
+      "J'aimerais aussi transmettre : accompagner un nouvel arrivant, expliquer une procédure et contribuer à la continuité du service.",
+      "Plus tard, je préparerai le **concours interne de contrôleur**, après avoir fait mes preuves. Mon premier engagement est de bien tenir mon poste, pas de préparer le suivant."
     ],
     attentes: [
       "Un horizon réaliste, centré d'abord sur la maîtrise du poste.",
@@ -314,9 +313,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury veut savoir si vous avez une vision réaliste du métier, sans le romanticiser ni le fuir.",
     reponse: [
-      "Je sais qu'une partie du travail est répétitive : saisir des données, enregistrer des courriers, répondre au téléphone, vérifier des pièces. Mais **la répétition n'est pas l'absence de sens** : c'est ce qui garantit qu'un dossier est traité de la même manière pour tous, sans erreur. La rigueur dans les tâches répétitives est une compétence en soi.",
-      "Le public difficile, je l'ai rencontré dans mes expériences ou je m'y prépare. Un usager en colère n'est pas un ennemi : il est souvent inquiet, mal informé ou épuisé par une démarche. Mon rôle est d'écouter, de reformuler, d'expliquer la règle et de proposer une solution dans mon périmètre, puis d'alerter si la situation dépasse mes moyens.",
-      "Ce qui me convient, c'est justement ce mélange : **des tâches cadrées et des relations humaines imprévisibles**. Si je cherchais uniquement de la variété intellectuelle, je choisirais un autre poste ; si je fuyais le contact, je choisirais un poste sans public. Ici, les deux sont présents, et c'est ce qui m'intéresse."
+      "Je sais qu'une partie du travail est répétitive : saisir des données, enregistrer des courriers, vérifier des pièces. Mais **la répétition garantit le même traitement pour tous**, sans erreur ; la rigueur dans ces tâches est une compétence.",
+      "Face à un usager en colère, je reste calme : j'écoute, je reformule, j'explique la règle et je propose une solution dans mon périmètre. Je préviens ma hiérarchie si la situation dépasse mes moyens.",
+      "J'aime ce mélange de **tâches cadrées et de relations humaines imprévisibles**."
     ],
     attentes: [
       "Une connaissance réaliste des tâches et des publics.",
@@ -345,9 +344,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury cherche un attrait authentique pour l'accueil, avec une conscience de ses difficultés.",
     reponse: [
-      "Ce qui m'attire, c'est le **moment où une personne comprend**. Une démarche fiscale peut être anxiogène : une échéance, une pénalité, un courrier incompréhensible. Quand on reformule la règle simplement et qu'on indique l'étape suivante, la personne repart avec une inquiétude en moins. C'est très concret.",
-      "J'aime aussi la variété des situations : un étudiant qui déclare ses revenus, une personne âgée qui ne sait pas utiliser internet, un commerçant qui a reçu une relance. Chaque usager arrive avec une histoire différente, mais la règle est la même pour tous : il faut savoir l'expliquer sans la contourner.",
-      "Je sais que l'accueil comporte des moments difficiles : files d'attente, incompréhension, parfois agressivité. **Ce n'est pas ce qui me fait reculer** ; c'est ce qui demande le plus de préparation et de sang-froid, et c'est aussi ce qui donne du sens au poste."
+      "Ce qui m'attire, c'est le **moment où une personne comprend**. Une démarche fiscale inquiète : quand on explique la règle simplement et la prochaine étape, la personne repart plus sereine.",
+      "J'aime aussi la variété des situations : un étudiant, une personne âgée, un commerçant. Chaque histoire est différente, mais la règle est la même pour tous.",
+      "Je sais que l'accueil peut être difficile : files d'attente, incompréhension, agressivité. **Ce n'est pas ce qui me fait reculer** ; c'est ce qui demande le plus de préparation et de sang-froid."
     ],
     attentes: [
       "Un attrait pour l'explication et l'égalité de traitement.",
@@ -374,9 +373,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     question: "Vous connaissez déjà la DGFiP de l'intérieur : qu'est-ce que cela change ?",
     duree: 75,
     reponse: [
-      "Je connais déjà la DGFiP de l'intérieur : j'y ai travaillé et j'ai vu fonctionner ses services, ses procédures et son rythme de campagne. Je sais ce qu'est un dossier à instruire, une échéance à tenir et un usager à recevoir.",
-      "Cette expérience me donne une **crédibilité** et une **rapidité d'adaptation** : je connais le vocabulaire, les applications et les circuits. Elle ne me dispense pas de la formation, car les règles évoluent et le concours apporte un cadre juridique plus large.",
-      "**Exemple concret :** la préparation d'une campagne déclarative m'a appris à prioriser les dossiers, à vérifier une pièce avant de la transmettre et à expliquer une règle simplement. Ce sont exactement les réflexes attendus d'un agent administratif."
+      "Je connais déjà la DGFiP de l'intérieur : ses services, ses procédures et le rythme des campagnes. Je sais ce qu'est un dossier à instruire, une échéance à tenir et un usager à recevoir.",
+      "Cette expérience me donne de la **crédibilité** et de la rapidité d'adaptation : je connais le vocabulaire, les applications et les circuits. Elle ne me dispense pas de la formation.",
+      "Par exemple, la préparation d'une campagne déclarative m'a appris à prioriser les dossiers, à vérifier une pièce avant de la transmettre et à expliquer une règle simplement."
     ],
     motsCles: ["interne", "DGFiP", "expérience", "procédures", "campagne"]
   },
@@ -391,9 +390,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question presque certaine pour un contractuel : le jury vérifie la connaissance du statut et la motivation à devenir titulaire.",
     reponse: [
-      "Le statut me donnerait d'abord **un cadre stable et des garanties** : nomination dans un grade, avancement, formation statutaire à l'ENFiP, et une carrière dans la durée. Aujourd'hui, mon contrat me permet de découvrir le service ; le concours me permettrait de m'y engager sur le long terme.",
-      "Il impose aussi des obligations que j'accepte pleinement : **neutralité, réserve, secret professionnel, probité, mobilité possible**. Être fonctionnaire, c'est servir l'institution et les usagers au-delà de son intérêt personnel.",
-      "Ce que je cherche n'est pas la tranquillité : c'est **pouvoir construire un parcours et être évalué sur mon travail**. Je veux garder le métier que j'ai découvert au SDIF et y progresser par la formation et, plus tard, le concours interne."
+      "Le statut m'apporterait **un cadre stable et des garanties** : nomination dans un grade, avancement, formation statutaire à l'ENFiP et carrière dans la durée. Mon contrat me fait découvrir le service ; le concours m'y engagerait durablement.",
+      "Il impose aussi des obligations que j'accepte : **neutralité, réserve, secret professionnel, probité, mobilité possible**. Être fonctionnaire, c'est servir l'institution et les usagers.",
+      "Je ne cherche pas la tranquillité : je veux **construire un parcours et être évalué sur mon travail**. Je veux garder le métier découvert au SDIF et y progresser par la formation."
     ],
     attentes: [
       "La connaissance des garanties et des obligations du statut.",
@@ -421,9 +420,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury attend des preuves concrètes de votre utilité immédiate, pas des qualités générales.",
     reponse: [
-      "Je connais déjà le **fonctionnement d'un accueil de service public** : qualifier une demande reçue par courrier, courriel ou e-contact, vérifier les pièces, orienter vers le bon pôle et tracer la réponse. Je sais qu'une information mal orientée fait perdre du temps à l'usager et au service.",
-      "Je peux aussi apporter **une aisance avec les outils informatiques** et une capacité à accompagner les collègues qui sont moins à l'aise : à la DISI, j'ai aidé des agents dont le site était en panne ou dont le matériel ne fonctionnait plus.",
-      "Enfin, j'apporte une **pratique du secret professionnel et de la discrétion** au quotidien. Je sais que dans un service de proximité, le sérieux de l'accueil et la fiabilité des informations sont la première image de la DGFiP."
+      "Je connais le **fonctionnement d'un accueil de service public** : qualifier une demande reçue par courrier, courriel ou e-contact, vérifier les pièces, orienter vers le bon pôle et tracer la réponse.",
+      "J'apporte aussi une **aisance avec les outils informatiques** : à la DISI, j'ai aidé des agents dont le site était en panne ou dont le matériel ne fonctionnait plus.",
+      "J'ai enfin une pratique du **secret professionnel et de la discrétion**. Dans un service de proximité, le sérieux de l'accueil et la fiabilité des informations sont la première image de la DGFiP."
     ],
     attentes: [
       "Deux ou trois compétences précises, rattachées à des tâches réelles.",
@@ -451,9 +450,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury teste votre résilience et votre connaissance de la situation réelle d'un contractuel : un contrat n'est pas transformé en poste de titulaire sans concours.",
     reponse: [
-      "Je serais déçu, mais je regarderais la situation avec lucidité : mon contrat a une échéance et il ne peut pas être transformé en poste de titulaire sans concours. Je ne peux pas maintenir mon emploi actuel comme si le concours était une formalité.",
-      "Je demanderais à ma hiérarchie ce qui a manqué et je préparerais la session suivante en travaillant les points faibles : connaissance de la DGFiP, structure des réponses, gestion du temps. Je continuerais aussi à chercher un emploi dans la fonction publique ou le secteur public dans l'intervalle.",
-      "Ce qui ne changerait pas, c'est **mon projet** : le métier d'agent administratif me convient et je veux réussir le concours. Un échec à un oral est un classement, pas un jugement sur ce que je vaux."
+      "Je serais déçu, mais avec lucidité : mon contrat a une échéance et il ne peut pas être transformé en poste de titulaire sans concours.",
+      "Je demanderais à ma hiérarchie ce qui a manqué et je préparerais la session suivante en travaillant mes points faibles. Je chercherais aussi un autre emploi dans l'intervalle.",
+      "Ce qui ne changerait pas, c'est **mon projet** : le métier d'agent administratif me convient et je veux réussir le concours. Un échec à un oral est un classement, pas un jugement sur ma valeur."
     ],
     attentes: [
       "La connaissance de la précarité d'un contrat non transformé sans concours.",

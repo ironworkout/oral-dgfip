@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-159 questions dans la banque complète, avec un questionnaire essentiel séparé de 23 questions, une réponse modèle, trois niveaux de maîtrise, une importance par question (rédhibitoire, importante, moins importante), classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, chrono de pitch, discours de 2 minutes version agent et sauvegarde de la progression.
+159 questions dans la banque complète, avec un questionnaire essentiel séparé de 23 questions, une réponse courte en tirets d'idées simples, trois niveaux de maîtrise, une importance par question (rédhibitoire, importante, moins importante), classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes, discours de 2 minutes avec chrono et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -20,7 +20,7 @@ Le site fonctionne aussi bien depuis GitHub Pages (fichiers statiques, chemins r
 ## Structure
 
 ```
-index.html                 écrans Accueil · Séance · Bilan · Banque · Pitch · Discours · Docs
+index.html                 écrans Accueil · Séance · Bilan · Banque · Discours · Docs
 assets/style.css           thème « parcours » : émeraude/menthe, fond animé, chemin coloré
 assets/app.js              état, répétition espacée, séances, sauvegarde, Drive, bibliothèque
 data/1-parcours.js         12 questions
@@ -51,7 +51,7 @@ assets/icone-*.png         icônes
   question: "…",
   duree: 75,                 // secondes conseillées
   enjeu: "…",                // pourquoi le jury pose la question
-  reponse: ["…", "…"],       // paragraphes ; **gras**
+  reponse: ["…", "…"],       // 2 ou 3 tirets d'idées simples ; **gras**
   attentes: ["…"],
   eviter: ["…"],
   relances: ["…"],

@@ -1,12 +1,12 @@
 /* ============================================================
-   Discours de présentation — pitch de l'oral d'agent
-   Texte mot pour mot du pitch de l'oral d'agent administratif.
+   Discours de présentation — présentation de l'oral d'agent
+   Texte mot pour mot de la présentation de l'oral d'agent administratif.
    ============================================================ */
 
 window.DISCOURS_2MIN = {
   duree: 120,
   titre: "PRÉSENTATION",
-  legende: "Pitch de l'oral d'agent · parcours, expériences et motivation",
+  legende: "Présentation de l'oral d'agent · parcours, expériences et motivation",
 
   ouverture:
     "Bonjour, je souhaite aujourd'hui poursuivre mon parcours à la DGFiP après avoir eu l'occasion de découvrir 2 environnements differents  : l'informatique pendant etudes  et les services fonciiers en tant que contractuel depuis nov dernier.\n" +

@@ -2075,106 +2075,6 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
   .feuille__aide { text-align: left; }
 }
 
-/* ---------- pitch ---------- */
-
-.pitch__chrono {
-  margin-top: 18px;
-  padding: 18px;
-  background: #fff;
-  border: 2px solid var(--trait);
-  border-bottom-width: 4px;
-  border-radius: 20px;
-}
-
-.pitch__tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.pitch__temps {
-  font-size: 46px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -1px;
-  font-variant-numeric: tabular-nums;
-  color: var(--vert);
-}
-
-.pitch__phase-label {
-  font-size: 9.5px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--encre-3);
-}
-
-.pitch__phases { display: grid; grid-template-columns: 15fr 45fr 40fr 20fr; gap: 4px; margin: 16px 0 8px; }
-.pitch__phase { height: 9px; border-radius: 999px; background: var(--trait); transition: background .2s; }
-.pitch__phase.fait { background: var(--vert); }
-.pitch__phase.active { background: var(--jaune); }
-
-.pitch__noms {
-  display: grid;
-  grid-template-columns: 15fr 45fr 40fr 20fr;
-  gap: 4px;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: .4px;
-  text-transform: uppercase;
-  color: var(--encre-3);
-}
-
-.pitch__actions { display: flex; gap: 7px; margin-top: 14px; flex-wrap: wrap; }
-.pitch__grille { display: grid; gap: 12px; }
-
-.pitch__champ label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .9px;
-  text-transform: uppercase;
-  color: var(--encre-3);
-}
-
-.pitch__champ textarea {
-  width: 100%;
-  min-height: 92px;
-  resize: vertical;
-  border: 2px solid var(--trait);
-  border-radius: 13px;
-  background: #fff;
-  padding: 10px 12px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.pitch__champ textarea:focus { outline: 3px solid var(--bleu); outline-offset: 1px; }
-
-.pitch__compte {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 3px;
-  font-size: 10px;
-  font-weight: 800;
-  color: var(--encre-3);
-}
-
-.exemples { display: grid; gap: 6px; margin-top: 10px; }
-
-.exemples details {
-  background: #fff;
-  border: 2px solid var(--trait);
-  border-bottom-width: 4px;
-  border-radius: 14px;
-  padding: 11px 13px;
-}
-
-.exemples summary { cursor: pointer; font-size: 13px; font-weight: 900; list-style: none; }
-.exemples summary::-webkit-details-marker { display: none; }
-.exemples summary::after { content: "+"; float: right; color: var(--encre-3); font-weight: 900; }
-.exemples details[open] summary::after { content: "−"; }
-.exemples details p { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--encre-2); line-height: 1.55; }
-.exemples details p strong { color: var(--encre); }
-
 /* ---------- sauvegarde / drive ---------- */
 
 .sauvegarde__actions { display: flex; gap: 7px; flex-wrap: wrap; }
@@ -2302,8 +2202,6 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
   .bilan__val { font-size: 24px; }
   .modale { padding: 15px; }
   .modale__question { font-size: 19px; }
-  .pitch__temps { font-size: 40px; }
-  .exemples details { padding: 10px 11px; }
 }
 
 /* ---------- bibliothèque de documents ---------- */

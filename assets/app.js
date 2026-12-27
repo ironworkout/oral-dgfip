@@ -94,7 +94,6 @@
   var modaleId = null;
 
   var chrono = { id: null, restant: 0, interval: null };
-  var pitchChrono = { interval: null, ecoule: 0 };
   var discoursChrono = { interval: null, ecoule: 0 };
   var editionDiscours = false;
 
@@ -186,8 +185,7 @@
       objectifCelebre: {},
       discours: { textes: {}, notes: "", apprentissages: null, points: null, maj: null },
       concours: CONCOURS_DEFAUT,
-      derniereSauvegarde: null,
-      pitch: { accroche: "", parcours: "", motivations: "", projet: "", maj: null }
+      derniereSauvegarde: null
     };
   }
 
@@ -221,7 +219,7 @@
     if (!Array.isArray(o.discours.points)) o.discours.points = null;
     if (!o.jours || !Array.isArray(o.jours)) o.jours = [];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(o.concours || "")) o.concours = CONCOURS_DEFAUT;
-    if (!o.pitch || typeof o.pitch !== "object") o.pitch = base.pitch;
+    if ("pitch" in o) delete o.pitch;
     if (!o.version) o.version = 1;
     return o;
   }
@@ -1038,7 +1036,7 @@
     var objectifNote = noteObjectif(objectif, charge, jours, b.total);
     var dateTxt = jours === null ? "" : (jours > 0 ? "J−" + jours + " avant l'oral" : (jours === 0 ? "C'est le jour J" : "Oral passé"));
     var pctObjectif = Math.min(100, Math.round((faitAujourdhui / objectif) * 100));
-    var nbRedhib = BANQUE.filter(function (q) { return importanceQuestion(q) === "redhibitoire"; }).length;
+    var nbRedhib = questionsActives().filter(function (q) { return importanceQuestion(q) === "redhibitoire"; }).length;
 
     var reprise = "";
     if (s && !s.finie && s.index < s.ids.length) {
@@ -1380,6 +1378,15 @@
       var f = etat.questions[q.id];
       return f && f.corbeille;
     }).length;
+    var nbActifs = base.length - nbCorbeille;
+    var nbActifsComplet = BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return !(f && f.corbeille);
+    }).length;
+    var nbActifsEssentiel = listeEssentielle().filter(function (q) {
+      var f = etat.questions[q.id];
+      return !(f && f.corbeille);
+    }).length;
 
     var optionsCat = '<option value="0">Toutes les catégories</option>' +
       Object.keys(CATEGORIES).map(function (c) {
@@ -1406,9 +1413,9 @@
 
     var choixQuestionnaires = '<div class="questionnaires" role="tablist" aria-label="Choix du questionnaire">' +
       '<button type="button" class="questionnaire' + (!estEssentiel ? " actif" : "") + '" data-questionnaire="complet" role="tab" aria-selected="' + (!estEssentiel) + '">' +
-        '<strong>Questionnaire complet</strong><small>' + BANQUE.length + " questions · tout le programme</small></button>" +
+        '<strong>Questionnaire complet</strong><small>' + nbActifsComplet + " questions · tout le programme</small></button>" +
       '<button type="button" class="questionnaire' + (estEssentiel ? " actif" : "") + '" data-questionnaire="essentiel" role="tab" aria-selected="' + estEssentiel + '">' +
-        "<strong>Questionnaire essentiel</strong><small>" + listeEssentielle().length + " questions · le socle</small></button>" +
+        "<strong>Questionnaire essentiel</strong><small>" + nbActifsEssentiel + " questions · le socle</small></button>" +
     "</div>";
     var sousTitreBanque = estEssentiel
       ? QUESTIONNAIRE_ESSENTIEL.sousTitre + " Les questions mises à la poubelle sortent de ce questionnaire et restent récupérables."
@@ -1428,7 +1435,7 @@
 
     zone.innerHTML = '<div class="page">' +
       '<span class="etiquette">' + (estEssentiel ? "Questionnaire essentiel" : "Questionnaire complet") + '</span>' +
-      '<h1 class="titre-page">' + (estEssentiel ? "Les essentiels." : "Les " + BANQUE.length + " questions.") + '</h1>' +
+      '<h1 class="titre-page">' + (estEssentiel ? "Les essentiels." : "Les " + nbActifs + " questions.") + '</h1>' +
       '<p class="sous-titre">' + sousTitreBanque + '</p>' +
       choixQuestionnaires +
       actionSeance +
@@ -1668,160 +1675,15 @@
     docOuvert = null;
   }
 
-  /* ---------------- rendu : pitch ---------------- */
-
-  var PITCH_PHASES = [
-    { nom: "Accroche", duree: 15 },
-    { nom: "Parcours", duree: 45 },
-    { nom: "Motivations", duree: 40 },
-    { nom: "Projet", duree: 20 }
-  ];
-
-  var PITCH_EXEMPLES = [
-    {
-      titre: "Exemple · étudiant ou jeune diplômé",
-      texte: "« Je m'appelle …, j'ai 22 ans et je viens d'obtenir un BTS. Mon parcours tient en deux temps : une formation où j'ai appris la rigueur et la rédaction, puis un stage de trois mois à l'accueil d'une mairie, où j'ai découvert ce que veut dire servir un usager. J'y ai compris qu'un agent ne se contente pas d'appliquer une règle : il l'explique. C'est ce que je cherche à la DGFiP, dans un service de proximité. À court terme, je veux réussir la scolarité et devenir autonome ; à plus long terme, évoluer par la formation et, pourquoi pas, le concours interne. »"
-    },
-    {
-      titre: "Exemple · salarié du privé",
-      texte: "« Après huit ans dans la logistique, j'ai encadré une petite équipe et géré des dossiers clients, avec des délais et des erreurs à corriger. Ce que j'ai appris : la fiabilité se construit par des procédures et par le signalement des problèmes à temps. J'ai choisi la DGFiP pour revenir à un contact direct avec les usagers et donner un sens plus clair à mon travail. Je sais ce que je viens chercher : un cadre, une formation, une équipe. Et ce que j'apporte : de l'expérience du terrain, de la rigueur et l'habitude de rendre compte. »"
-    },
-    {
-      titre: "Exemple · reconversion",
-      texte: "« J'ai travaillé plusieurs années dans un autre secteur, puis j'ai pris le temps de réfléchir à ce que je voulais faire durablement. J'ai découvert les métiers de la DGFiP en accompagnant une démarche personnelle, et j'ai compris que le service public me correspondait : des règles écrites, une utilité immédiate, un contact humain. J'ai préparé ce concours sérieusement : information, échanges avec des agents, entraînement à l'oral. Je ne viens pas par défaut ; je viens parce que ce métier correspond à ce que je sais faire et à ce que je veux apprendre. »"
-    }
-  ];
-
   function compterMots(t) {
     var s = String(t || "").trim();
     return s ? s.split(/\s+/).length : 0;
-  }
-
-  function rendrePitch() {
-    var zone = $("#ecran-pitch");
-    if (!zone) return;
-    var p = etat.pitch || {};
-    var champs = [
-      { cle: "accroche", label: "1 · Accroche (15 s)", aide: "Nom, situation, phrase de synthèse." },
-      { cle: "parcours", label: "2 · Parcours (45 s)", aide: "Deux ou trois étapes, une compétence par étape." },
-      { cle: "motivations", label: "3 · Motivations (40 s)", aide: "Ce que tu as compris du métier, pourquoi la DGFiP." },
-      { cle: "projet", label: "4 · Projet (20 s)", aide: "Scolarité, prise de poste, évolution." }
-    ];
-
-    var totalMots = 0;
-    var grille = champs.map(function (c) {
-      var val = p[c.cle] || "";
-      var mots = compterMots(val);
-      totalMots += mots;
-      var secondes = Math.round((mots / 140) * 60);
-      return '<div class="pitch__champ">' +
-        '<label for="pitch-' + c.cle + '">' + c.label + "</label>" +
-        '<textarea id="pitch-' + c.cle + '" data-pitch="' + c.cle + '" placeholder="' + echapper(c.aide) + '">' + echapper(val) + "</textarea>" +
-        '<p class="pitch__compte"><span>' + pluriel(mots, "mot") + "</span><span>≈ " + formatSecondes(secondes) + "</span></p>" +
-      "</div>";
-    }).join("");
-
-    var totalSecondes = Math.round((totalMots / 140) * 60);
-
-    zone.innerHTML = '<div class="page">' +
-      '<span class="etiquette">Présentation de parcours</span>' +
-      '<h1 class="titre-page">Deux minutes<br>pour être choisi.</h1>' +
-      '<p class="sous-titre">Le jury écoute d\'abord une présentation de ton parcours, deux minutes au maximum. Écris ta trame ici, entraîne-toi avec le chrono, puis répète-la à voix haute.</p>' +
-
-      '<div class="pitch__chrono">' +
-        '<div class="pitch__tete">' +
-          '<span class="pitch__phase-label" id="pitch-phase">Prêt</span>' +
-          '<span class="pitch__temps" id="pitch-temps">2:00</span>' +
-        "</div>" +
-        '<div class="pitch__phases" aria-hidden="true">' +
-          '<span class="pitch__phase" data-phase="0"></span>' +
-          '<span class="pitch__phase" data-phase="1"></span>' +
-          '<span class="pitch__phase" data-phase="2"></span>' +
-          '<span class="pitch__phase" data-phase="3"></span>' +
-        "</div>" +
-        '<div class="pitch__noms" aria-hidden="true">' + PITCH_PHASES.map(function (x) { return "<span>" + x.nom + "</span>"; }).join("") + "</div>" +
-        '<div class="pitch__actions">' +
-          '<button type="button" class="btn btn--fantome" data-action="pitch-start">Lancer le chrono</button>' +
-          '<button type="button" class="btn btn--fantome" data-action="pitch-reset">Réinitialiser</button>' +
-        "</div>" +
-      "</div>" +
-
-      '<div class="carte" style="margin-top:16px">' +
-        '<div class="pitch__grille">' + grille + "</div>" +
-        '<p class="pitch__compte" style="margin-top:14px"><span>' + pluriel(totalMots, "mot") + " au total</span><span>≈ " + formatSecondes(totalSecondes) + " à 140 mots/min</span></p>" +
-        '<p class="bloc__aide" style="margin-top:8px">Texte enregistré dans ce navigateur et dans ta sauvegarde. Il n\'est jamais publié.</p>' +
-      "</div>" +
-
-      '<section class="bloc">' +
-        '<h2 class="bloc__titre">Trois exemples de trame</h2>' +
-        '<div class="exemples">' +
-          PITCH_EXEMPLES.map(function (ex) {
-            return "<details><summary>" + ex.titre + "</summary><p>" + echapper(ex.texte) + "</p></details>";
-          }).join("") +
-        "</div>" +
-      "</section>" +
-    "</div>";
-
-    $$("#ecran-pitch textarea[data-pitch]").forEach(function (ta) {
-      ta.addEventListener("input", function () {
-        etat.pitch[ta.getAttribute("data-pitch")] = ta.value;
-        etat.pitch.maj = new Date().toISOString();
-        var bloc = ta.parentNode.querySelector(".pitch__compte");
-        var mots = compterMots(ta.value);
-        if (bloc) bloc.innerHTML = "<span>" + pluriel(mots, "mot") + "</span><span>≈ " + formatSecondes(Math.round((mots / 140) * 60)) + "</span>";
-        programmerSauvegarde();
-      });
-    });
-
-    afficherPitchChrono();
   }
 
   var minuterieSauvegarde = null;
   function programmerSauvegarde() {
     clearTimeout(minuterieSauvegarde);
     minuterieSauvegarde = setTimeout(function () { sauver(); }, 500);
-  }
-
-  function afficherPitchChrono() {
-    var temps = document.getElementById("pitch-temps");
-    var label = document.getElementById("pitch-phase");
-    if (!temps || !label) return;
-    var restant = Math.max(0, 120 - pitchChrono.ecoule);
-    temps.textContent = Math.floor(restant / 60) + ":" + String(restant % 60).padStart(2, "0");
-
-    var cumul = 0;
-    var active = -1;
-    PITCH_PHASES.forEach(function (ph, i) {
-      cumul += ph.duree;
-      if (pitchChrono.ecoule < cumul && active === -1) active = i;
-    });
-
-    label.textContent = restant <= 0 ? "Temps écoulé" : (active === -1 ? "Prêt" : PITCH_PHASES[active].nom);
-    $$("#ecran-pitch .pitch__phase").forEach(function (el, i) {
-      var debut = PITCH_PHASES.slice(0, i).reduce(function (a, x) { return a + x.duree; }, 0);
-      var fin = debut + PITCH_PHASES[i].duree;
-      el.classList.toggle("fait", pitchChrono.ecoule >= fin);
-      el.classList.toggle("active", pitchChrono.ecoule >= debut && pitchChrono.ecoule < fin);
-    });
-  }
-
-  function basculerPitchChrono() {
-    if (pitchChrono.interval) {
-      clearInterval(pitchChrono.interval);
-      pitchChrono.interval = null;
-      return;
-    }
-    if (pitchChrono.ecoule >= 120) pitchChrono.ecoule = 0;
-    pitchChrono.interval = setInterval(function () {
-      pitchChrono.ecoule++;
-      if (pitchChrono.ecoule >= 120) {
-        pitchChrono.ecoule = 120;
-        clearInterval(pitchChrono.interval);
-        pitchChrono.interval = null;
-      }
-      afficherPitchChrono();
-    }, 1000);
-    afficherPitchChrono();
   }
 
   /* ---------------- rendu : discours 2 minutes ---------------- */
@@ -2654,7 +2516,6 @@
     else if (ecran === "seance") rendreSeance();
     else if (ecran === "bilan") rendreBilan();
     else if (ecran === "banque") rendreBanque();
-    else if (ecran === "pitch") rendrePitch();
     else if (ecran === "discours") rendreDiscours();
     else if (ecran === "docs") rendreDocs();
     majEntete();
@@ -2876,8 +2737,6 @@
     } else if (action === "reset-filtres") {
       recherche = ""; filtrePartie = 0; filtreStatut = "tous"; filtreImportance = "toutes"; filtreNiveau = "tous";
       rendreBanque();
-    } else if (action === "pitch-start") {
-      basculerPitchChrono();
     } else if (action === "discours-editer") {
       editionDiscours = !editionDiscours;
       sauver();
@@ -2886,10 +2745,6 @@
       basculerDiscoursChrono();
     } else if (action === "discours-reset") {
       reinitialiserDiscoursChrono();
-    } else if (action === "pitch-reset") {
-      if (pitchChrono.interval) { clearInterval(pitchChrono.interval); pitchChrono.interval = null; }
-      pitchChrono.ecoule = 0;
-      afficherPitchChrono();
     }
   });
 

@@ -14,9 +14,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Question de base : le jury attend deux domaines distincts, la fiscalité et la gestion publique, avec des exemples.",
     reponse: [
-      "La DGFiP exerce d'abord une mission **fiscale** : elle participe à la définition de la politique fiscale, établit l'assiette des impôts, droits et taxes, en assure le recouvrement et le contrôle, et traite les réclamations et le contentieux. Elle instruit aussi les demandes de rescrits et d'agréments et représente la France dans les négociations fiscales internationales.",
-      "Elle exerce ensuite une mission de **gestion publique** : elle tient la comptabilité de l'État, contrôle la production et la qualité des comptes, paie les dépenses de l'État, tient les comptes des collectivités locales et des établissements publics, et gère le Domaine de l'État.",
-      "Elle assure également des missions **foncières et cadastrales** : tenue du plan cadastral, publicité foncière, sécurisation des transactions immobilières. Enfin, elle gère les **retraites de l'État** et intervient à l'international. Cette variété explique pourquoi un agent C peut travailler dans un SIP, un SIE, un SGC, une trésorerie ou un service à compétence nationale. Par exemple, un agent affecté au cadastre peut corriger la fiche d'une maison, ce qui a un effet direct sur sa taxe foncière."
+      "La DGFiP assure une mission **fiscale** : elle établit l'assiette des impôts, droits et taxes, en assure le recouvrement et le contrôle, et traite les réclamations et le contentieux.",
+      "Elle assure aussi la **gestion publique** : comptabilité de l'État et des collectivités, paiement des dépenses de l'État, gestion du Domaine.",
+      "Elle exerce enfin des missions **foncières et cadastrales** (plan cadastral, publicité foncière) et gère les **retraites de l'État**. Un agent C peut donc travailler en SIP, en SIE, en SGC, en trésorerie ou en SDIF."
     ],
     attentes: [
       "Les deux blocs : fiscalité et gestion publique.",
@@ -44,9 +44,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Question de synthèse : le jury attend des enjeux reliés aux missions, pas un catalogue de sigles.",
     reponse: [
-      "La DGFiP doit d'abord concilier **qualité du service rendu à l'usager** et **efficacité de la gestion publique**. Le réseau de proximité a été réorganisé, l'accueil se fait davantage sur rendez-vous et les démarches sont dématérialisées ; il faut accompagner ceux qui restent éloignés du numérique sans renoncer à l'égalité d'accès.",
-      "Elle doit aussi renforcer la **lutte contre la fraude** et la **sécurité des données** : croisement de fichiers, coopération internationale, cyberattaques, protection du secret fiscal. La facturation électronique et l'intelligence artificielle transforment les outils et les compétences attendues, sans remplacer le contrôle humain.",
-      "Enfin, la DGFiP doit rester une administration **attractive et capable de transmettre ses savoir-faire**, alors que les agents expérimentés partent à la retraite et que les métiers évoluent. Pour un agent C, cela veut dire se former, s'adapter aux procédures, signaler une anomalie et travailler en équipe."
+      "La DGFiP doit concilier **qualité du service rendu à l'usager** et **efficacité de la gestion publique**. Les démarches sont dématérialisées et l'accueil se fait davantage sur rendez-vous : il faut aussi accompagner les publics éloignés du numérique.",
+      "Elle renforce la **lutte contre la fraude** et la **sécurité des données**, face aux croisements de fichiers et aux cyberattaques. La facturation électronique et l'intelligence artificielle transforment les outils, sans remplacer le contrôle humain.",
+      "Enfin, elle doit rester **attractive** et transmettre ses savoir-faire. Pour un agent C, cela veut dire se former, s'adapter aux procédures et travailler en équipe."
     ],
     attentes: [
       "Deux ou trois enjeux reliés aux missions.",
@@ -75,10 +75,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Le jury ne demande pas l'organigramme complet, mais une logique à trois niveaux : central, national, territorial.",
     reponse: [
-      "La DGFiP s'organise à **trois niveaux**. Au niveau central, des services animent les politiques publiques : le service de la gestion fiscale, le service de la sécurité juridique et du contrôle fiscal, le service des collectivités locales, le service des retraites de l'État, le service des ressources humaines, le service de la fonction financière et comptable de l'État et le service des systèmes d'information.",
-      "Au niveau national, des directions et services à compétence nationale traitent des publics ou des missions spécifiques : la Direction des grandes entreprises, la Direction nationale des enquêtes fiscales, la Direction des impôts des non-résidents, le service de documentation nationale du cadastre, la Délégation à la transformation numérique. S'y ajoutent les directions des services informatiques et les directions spécialisées de contrôle fiscal.",
-      "Au niveau **territorial**, une centaine de directions régionales ou départementales pilotent les services de proximité : services des impôts des particuliers, services des impôts des entreprises, services de gestion comptable, trésoreries, services de publicité foncière et accueils de proximité. C'est dans ce réseau que travaille la majorité des agents. Par exemple, un agent C débute souvent en SIP, en SGC ou en SDIF, sous l'autorité d'un chef de service.",
-      "La DGFiP est née par le **décret du 3 avril 2008**, de la fusion de la **Direction générale des impôts** (DGI), chargée de l'assiette et du contrôle, et de la **Direction générale de la comptabilité publique** (DGCP), chargée des comptes et des dépenses. Cette double culture fiscale et comptable explique son organisation et la diversité de ses métiers."
+      "La DGFiP s'organise à **trois niveaux** : des services centraux qui définissent les politiques publiques, des directions et services à compétence nationale (Direction des grandes entreprises, SRE, service du cadastre…) et un réseau territorial.",
+      "Au niveau **territorial**, une centaine de directions régionales ou départementales pilotent les services de proximité : SIP, SIE, SGC, SDIF, trésoreries, services de publicité foncière et accueils de proximité. La majorité des agents y travaillent.",
+      "La DGFiP est née du **décret du 3 avril 2008**, de la fusion de la **DGI** (assiette et contrôle) et de la **DGCP** (comptes et dépenses). Cette double culture fiscale et comptable explique la diversité de ses métiers."
     ],
     attentes: [
       "Une logique central / national / territorial.",
@@ -106,10 +105,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "C'est le service où débutent de nombreux agents : le jury attend des exemples concrets de tâches.",
     reponse: [
-      "Le **SIP** est le service de proximité qui gère la fiscalité des particuliers : impôt sur le revenu, taxe foncière, taxe d'habitation sur les résidences secondaires, contributions sociales, et certains impôts locaux. Il reçoit les déclarations, met à jour les dossiers des contribuables et calcule les impositions.",
-      "Il assure aussi l'**accueil** physique et téléphonique, l'aide à la déclaration en ligne, la prise de rendez-vous, le traitement des courriers et des réclamations simples. Il peut accorder des délais de paiement et suivre les échéanciers, dans le cadre des règles fixées.",
-      "Le SIP suit le **rythme de l'année fiscale**. En début d'année, le service traite les dossiers courants, les réclamations et les situations signalées. D'avril à juin se déroule la **campagne d'impôt sur le revenu** : les usagers déclarent leurs revenus par plusieurs canaux — accueil physique, téléphone, messagerie, rendez-vous, permanences en mairie ou en France Services. En juillet-août, les avis d'imposition sont envoyés : l'impôt est calculé en tenant compte du prélèvement à la source. De septembre à décembre, c'est la campagne des avis et le paiement du solde d'impôt sur le revenu et de la taxe foncière.",
-      "Un agent administratif y occupe des fonctions d'appui : accueil, saisie, enregistrement, préparation de dossiers, orientation. **Le SIP est la vitrine de la DGFiP** : c'est là que l'usager rencontre l'administration fiscale, souvent dans un moment de doute."
+      "Le **SIP** gère la fiscalité des particuliers : impôt sur le revenu, taxe foncière, taxe d'habitation sur les résidences secondaires et contributions sociales. Il reçoit les déclarations, met à jour les dossiers et calcule les impositions.",
+      "Il assure l'**accueil** physique et téléphonique, l'aide à la déclaration en ligne et le traitement des courriers et des réclamations simples. Il peut accorder des délais de paiement.",
+      "L'année suit la **campagne d'impôt sur le revenu** d'avril à juin, puis l'envoi des avis en juillet-août. Un agent administratif y fait de l'accueil, de la saisie, de l'enregistrement et de l'orientation."
     ],
     attentes: [
       "Le périmètre : impôts des particuliers, accueil, réclamations.",
@@ -137,9 +135,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury vérifie que vous distinguez fiscalité des particuliers et fiscalité des entreprises.",
     reponse: [
-      "Le **SIE** est le service de proximité compétent pour les **entreprises** : artisans, commerçants, professions libérales, sociétés. Il gère la cotisation foncière des entreprises, la TVA, l'impôt sur les sociétés et les déclarations professionnelles, ainsi que les taxes locales liées à l'activité.",
-      "Il accompagne les entreprises dans leurs démarches : création, changement de situation, déclarations, demandes de délais ou de remises, réclamations. Il peut aussi les conseiller et les orienter vers les dispositifs adaptés, notamment en cas de difficulté.",
-      "Pour un agent administratif, le travail est proche de celui du SIP : accueil, saisie, enregistrement, traitement du courrier, préparation de dossiers. La différence tient au **public** et au **vocabulaire** : il faut comprendre les notions de chiffre d'affaires, de régime d'imposition et de déclaration professionnelle."
+      "Le **SIE** est le service de proximité des **entreprises** : artisans, commerçants, professions libérales et sociétés. Il gère la cotisation foncière des entreprises, la TVA, l'impôt sur les sociétés et les déclarations professionnelles.",
+      "Il accompagne les entreprises pour leur création, leurs changements de situation, leurs déclarations et leurs réclamations, et les oriente en cas de difficulté.",
+      "Pour un agent administratif, le travail est proche de celui du SIP : accueil, saisie, enregistrement et traitement du courrier. La différence tient au **public** et au **vocabulaire** professionnel."
     ],
     attentes: [
       "Le périmètre entreprises : CFE, TVA, IS, déclarations.",
@@ -167,9 +165,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question qui permet de vérifier que vous connaissez la mission de gestion publique, pas seulement la fiscalité.",
     reponse: [
-      "Le **SGC** est le service qui exerce la fonction de **comptable public** pour les collectivités locales et les établissements publics de son ressort. Il tient leur comptabilité, exécute les paiements et les encaissements, et contrôle la régularité des opérations.",
-      "Il travaille avec les **ordonnateurs** — maires, présidents d'établissement — selon le principe de séparation de l'ordonnateur et du comptable : l'ordonnateur décide de la dépense, le comptable vérifie sa régularité et la paie. Ce contrôle protège l'argent public.",
-      "Le SGC assure aussi le conseil et l'information des collectivités, notamment sur leur situation financière et leurs obligations. Un agent administratif y traite des dossiers de dépenses et de recettes, prépare des pièces, répond aux collectivités et participe au suivi comptable. Par exemple, le SGC paie les fournisseurs d'une commune après vérification de la facture et du service fait."
+      "Le **SGC** exerce la fonction de **comptable public** pour les collectivités locales et les établissements publics : il tient leur comptabilité, exécute les paiements et les encaissements, et contrôle la régularité des opérations.",
+      "Il travaille avec les **ordonnateurs** (maires, présidents) selon la séparation ordonnateur / comptable : l'ordonnateur décide de la dépense, le comptable vérifie et paie. Ce contrôle protège l'argent public.",
+      "Le SGC conseille aussi les collectivités. Un agent administratif y prépare les pièces, traite les dépenses et les recettes et répond aux collectivités."
     ],
     attentes: [
       "La fonction de comptable public et le contrôle de la dépense.",
@@ -197,9 +195,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie votre connaissance du réseau de proximité et des opérations de caisse.",
     reponse: [
-      "La trésorerie est un service de proximité qui **encaisse les recettes et paie les dépenses** pour le compte de l'État et des collectivités. Elle assure aussi des opérations de caisse, la tenue de comptes et l'information des usagers et des partenaires.",
-      "Selon son implantation, elle peut être une trésorerie générale, une trésorerie de collectivité ou un service de gestion comptable. Elle travaille avec les services fiscaux et les collectivités, et assure une mission de conseil financier local.",
-      "Pour un agent administratif, cela signifie des tâches de caisse, de saisie, de contrôle de pièces et d'accueil. **La manipulation d'argent public impose une rigueur particulière** : comptage, traçabilité, respect des procédures et alerte immédiate en cas d'anomalie. Par exemple, un usager qui règle sa taxe foncière au guichet manipule de l'argent public : le comptage et le reçu sont contrôlés deux fois."
+      "La trésorerie est un service de proximité qui **encaisse les recettes et paie les dépenses** pour l'État et les collectivités. Elle assure aussi des opérations de caisse et l'information des usagers.",
+      "Pour un agent administratif, cela signifie des tâches de caisse, de saisie, de contrôle de pièces et d'accueil. **La manipulation d'argent public impose de la rigueur** : comptage, traçabilité et alerte immédiate en cas d'anomalie."
     ],
     attentes: [
       "Encaissement, paiement, tenue de comptes.",
@@ -227,9 +224,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Sujet d'actualité structurant : le jury attend au moins l'objectif de la réforme et son achèvement.",
     reponse: [
-      "Le **nouveau réseau de proximité (NRP)** est la réforme du maillage territorial de la DGFiP. Elle vise à adapter l'implantation des services aux besoins des usagers et des collectivités, tout en maintenant un service public de proximité et en développant le conseil.",
-      "Elle s'appuie sur plusieurs leviers : des **accueils de proximité** et des permanences, souvent en partenariat avec les **France Services**, un accueil sur rendez-vous, le développement des services en ligne et de l'accueil téléphonique, et des **conseillers aux décideurs locaux** pour accompagner les collectivités.",
-      "Le déploiement du NRP a été **achevé au 1er septembre 2025**, hors Paris où des opérations se poursuivaient. Pour un agent, cela signifie des modalités de travail plus mobiles, une polyvalence accrue et une attention particulière à la qualité de l'accueil, y compris pour les publics éloignés du numérique."
+      "Le **nouveau réseau de proximité (NRP)** est la réforme du maillage territorial de la DGFiP. Elle adapte l'implantation des services aux besoins des usagers et des collectivités, sans renoncer à la proximité.",
+      "Elle s'appuie sur des **accueils de proximité** et des permanences, souvent avec **France Services**, l'accueil sur rendez-vous, les services en ligne et des **conseillers aux décideurs locaux**.",
+      "Le déploiement est **achevé au 1er septembre 2025**, hors Paris. Pour un agent, cela veut dire plus de mobilité, de polyvalence et une attention forte à l'accueil des publics éloignés du numérique."
     ],
     attentes: [
       "L'objectif : adapter le réseau sans renoncer à la proximité.",
@@ -257,9 +254,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 90,
     enjeu: "Le jury vérifie que vous comprenez la logique de contrôle et les garanties du contribuable, sans confusion avec le recouvrement.",
     reponse: [
-      "Le contrôle fiscal part d'une **programmation fondée sur l'analyse de risques** : croisement de données, signalements, écarts déclaratifs. Il peut prendre la forme d'un **contrôle sur pièces**, sur dossier, ou d'une **vérification de comptabilité** sur place, pour les entreprises. Les agents disposent d'un droit de communication auprès de tiers. Par exemple, un écart entre les revenus déclarés et les données transmises par les banques peut déclencher un contrôle sur pièces.",
-      "Le contrôle se déroule dans un cadre contradictoire : le contribuable est informé, peut se faire assister, répond aux demandes et dispose de garanties et de voies de recours. Les redressements donnent lieu à des sanctions et à des intérêts, selon la nature des manquements.",
-      "Un agent administratif n'est pas contrôleur : il **appuie** le service (préparation de dossiers, courriers, saisie, accueil, classement) et doit respecter le secret professionnel. Il peut aussi contribuer à la prévention, en expliquant les obligations et en orientant les usagers."
+      "Le contrôle fiscal part d'une **programmation fondée sur l'analyse de risques** : croisement de données, signalements, écarts déclaratifs. Il prend la forme d'un **contrôle sur pièces** ou d'une **vérification de comptabilité** pour les entreprises.",
+      "Il se déroule dans un cadre **contradictoire** : le contribuable est informé, peut se faire assister, répond aux demandes et dispose de garanties et de voies de recours. Les redressements peuvent entraîner des sanctions et des intérêts.",
+      "Un agent administratif n'est pas contrôleur : il **appuie** le service (préparation de dossiers, courriers, accueil) et respecte le secret professionnel."
     ],
     attentes: [
       "Programmation, contrôle sur pièces, vérification de comptabilité.",
@@ -287,9 +284,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le jury attend une progression logique : amiable, puis forcé, avec des garanties pour l'usager.",
     reponse: [
-      "Le recouvrement commence par une phase **amiable** : relances, mise en demeure, proposition d'échéancier et information du contribuable. L'objectif est d'obtenir le paiement ou un accord réaliste, avant toute mesure coercitive.",
-      "En cas d'échec, la DGFiP peut engager le recouvrement **forcé** : saisie sur salaire ou compte bancaire, avis à tiers détenteur, saisie de biens, inscription d'hypothèque. Pour les entreprises en difficulté, le **pôle de recouvrement spécialisé** intervient. Des majorations et intérêts s'appliquent. Par exemple, un avis à tiers détenteur peut être adressé à la banque pour bloquer les fonds disponibles.",
-      "Le contribuable peut demander un délai, contester ou solliciter une remise gracieuse dans certains cas. Un agent administratif participe au suivi des dossiers, à l'accueil et à l'information, mais **les décisions de poursuite relèvent de la hiérarchie** et d'un cadre juridique strict."
+      "Le recouvrement commence par une phase **amiable** : relances, mise en demeure, proposition d'échéancier et information du contribuable. L'objectif est d'obtenir le paiement ou un accord réaliste.",
+      "En cas d'échec, la DGFiP peut engager le recouvrement **forcé** : saisie sur salaire ou compte, avis à tiers détenteur, saisie de biens, hypothèque. Les entreprises en difficulté relèvent du **pôle de recouvrement spécialisé**.",
+      "Des majorations et intérêts s'appliquent. Le contribuable peut demander un délai ou contester. Un agent administratif suit les dossiers et informe, mais **les poursuites relèvent de la hiérarchie**."
     ],
     attentes: [
       "La distinction amiable / forcé.",
@@ -317,9 +314,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "La gestion publique locale est une mission méconnue : la citer montre une connaissance solide de la direction.",
     reponse: [
-      "La DGFiP est le **comptable des collectivités locales**. Elle tient leurs comptes, exécute les recettes et les dépenses décidées par les ordonnateurs, et contrôle la régularité des opérations. Ce contrôle est une garantie pour l'argent public.",
-      "Elle assure aussi une mission de **conseil** : information financière, aide à la compréhension des règles comptables, accompagnement des projets. Les **conseillers aux décideurs locaux**, créés dans le cadre du nouveau réseau de proximité, sont l'un des visages de cette mission.",
-      "Enfin, elle gère la **fiscalité locale** — taxe foncière, cotisation foncière des entreprises, taxes annexes — et le cadastre, qui sert de base à ces impositions. Un agent administratif en SGC ou en trésorerie travaille quotidiennement avec les services municipaux et les élus. Par exemple, le SGC paie les factures d'une commune et lui adresse chaque année son compte de gestion."
+      "La DGFiP est le **comptable des collectivités locales** : elle tient leurs comptes, exécute les recettes et les dépenses décidées par les ordonnateurs et contrôle la régularité des opérations.",
+      "Elle assure aussi une mission de **conseil** aux collectivités, notamment avec les **conseillers aux décideurs locaux** créés par le nouveau réseau de proximité.",
+      "Elle gère enfin la **fiscalité locale** et le cadastre. Un agent en SGC ou en trésorerie travaille au quotidien avec les services municipaux et les élus."
     ],
     attentes: [
       "Comptable public, contrôle de la dépense, conseil.",
@@ -347,10 +344,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Sujet technique mais très DGFiP : il permet de montrer que vous savez ce qui fonde l'impôt local.",
     reponse: [
-      "Le **cadastre** est la documentation foncière de la France : il identifie les parcelles, leurs propriétaires et leurs caractéristiques. Il sert de base à la **fiscalité locale** — taxe foncière, cotisation foncière des entreprises — et à l'aménagement du territoire.",
-      "La **publicité foncière** consiste à publier et conserver les actes relatifs aux immeubles : ventes, hypothèques, servitudes. Elle sécurise les transactions et permet à chacun de connaître la situation juridique d'un bien. Les services de publicité foncière de la DGFiP en sont responsables.",
-      "La DGFiP met à jour le plan cadastral avec les communes et gère les valeurs locatives, qui servent au calcul des impôts locaux. Un agent administratif peut y traiter des demandes, des formalités ou des recherches, avec une exigence de **précision** : une erreur de parcelle ou de propriétaire a des conséquences fiscales et juridiques. Par exemple, une piscine non déclarée repérée par Foncier innovant est vérifiée, reportée au plan et intégrée à la base de la taxe foncière.",
-      "Le **service de la publicité foncière** contrôle les actes déposés par les notaires, les publie et met à jour la documentation foncière ; cette publication rend les actes **opposables aux tiers**, sécurise l'achat et permet la mise à jour fiscale."
+      "Le **cadastre** identifie les parcelles, leurs propriétaires et leurs caractéristiques. Il sert de base à la **fiscalité locale** (taxe foncière, CFE) et à l'aménagement du territoire.",
+      "La **publicité foncière** publie et conserve les actes sur les immeubles : ventes, hypothèques, servitudes. Les services de publicité foncière contrôlent les actes déposés par les notaires et les rendent **opposables aux tiers**, ce qui sécurise les transactions.",
+      "La DGFiP met à jour le plan cadastral avec les communes et gère les valeurs locatives. Un agent y traite des demandes et des recherches avec une exigence de **précision** : une erreur de parcelle a des conséquences fiscales et juridiques."
     ],
     attentes: [
       "Le lien cadastre / fiscalité locale.",
@@ -378,9 +374,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question qui teste la compréhension de la fonction comptable de l'État, souvent ignorée des candidats.",
     reponse: [
-      "Oui, dans le cadre de sa mission de **gestion publique**. La DGFiP tient la comptabilité de l'État et exécute les dépenses et les recettes budgétaires. Elle contrôle la régularité des opérations et produit les comptes de l'État.",
-      "Le circuit repose sur la **séparation entre l'ordonnateur et le comptable** : le ministère ordonnateur décide et engage la dépense ; le comptable public vérifie les pièces, la régularité et la disponibilité des crédits, puis paie. Ce contrôle évite les dépenses irrégulières ou sans crédits.",
-      "Le service de la fonction financière et comptable de l'État (2FCE) pilote cette mission au niveau central. Les comptes de l'État sont ensuite certifiés par la **Cour des comptes**. Pour un agent, cela signifie travailler avec des procédures strictes et une traçabilité complète."
+      "Oui : la DGFiP tient la **comptabilité de l'État** et exécute ses dépenses et ses recettes budgétaires. Elle contrôle la régularité des opérations et produit les comptes de l'État.",
+      "Le circuit repose sur la **séparation entre l'ordonnateur et le comptable** : le ministère décide et engage la dépense ; le comptable vérifie les pièces, la régularité et la disponibilité des crédits, puis paie.",
+      "Le service de la fonction financière et comptable de l'État (2FCE) pilote cette mission. Les comptes de l'État sont certifiés par la **Cour des comptes**."
     ],
     attentes: [
       "La DGFiP comptable de l'État.",
@@ -408,9 +404,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Détail typique de la DGFiP : le citer prouve une connaissance qui dépasse les seuls impôts.",
     reponse: [
-      "La DGFiP gère les **pensions des fonctionnaires de l'État** par l'intermédiaire du **service des retraites de l'État (SRE)**, service à compétence nationale. Il instruit les dossiers, calcule les droits, liquide les pensions et les paie.",
-      "Cette mission découle de la culture comptable de la direction : payer une pension est une opération de dépense publique qui suppose de vérifier les droits, la carrière et les règles applicables. Le SRE travaille avec les employeurs publics et les régimes de retraite.",
-      "Pour un agent administratif, cela peut représenter des tâches de saisie, de contrôle de pièces, d'accueil téléphonique et de suivi de dossiers. **C'est un métier de précision**, où une erreur sur une date ou un indice a des conséquences directes sur la pension d'une personne. Par exemple, le SRE reconstitue la carrière d'un professeur avant de liquider sa pension."
+      "La DGFiP gère les **pensions des fonctionnaires de l'État** par le **service des retraites de l'État (SRE)**, un service à compétence nationale. Il instruit les dossiers, calcule les droits, liquide et paie les pensions.",
+      "Cette mission découle de la culture comptable de la direction : une pension est une dépense publique qui suppose de vérifier les droits et la carrière.",
+      "Pour un agent administratif, cela représente de la saisie, du contrôle de pièces, de l'accueil téléphonique et du suivi de dossiers. **C'est un métier de précision** : une erreur sur une date ou un indice a des conséquences directes pour la personne."
     ],
     attentes: [
       "Le SRE et la liquidation des pensions.",
@@ -438,9 +434,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question de culture DGFiP : peu de candidats la préparent, elle distingue.",
     reponse: [
-      "La DGFiP gère le **domaine de l'État** : elle recense et administre les biens immobiliers publics, suit les baux, les acquisitions et les ventes, et veille à la protection du domaine public.",
-      "Elle intervient aussi dans l'**évaluation** des biens et dans les opérations immobilières de l'État, avec la Direction nationale d'interventions domaniales. Elle peut délivrer des autorisations d'occupation et poursuivre les occupations sans titre.",
-      "Cette mission est moins connue que la fiscalité, mais elle illustre la diversité de la direction. Un agent administratif peut y traiter des courriers, des dossiers de location, des états des lieux ou des demandes d'information, avec le souci de **protéger le patrimoine public**."
+      "La DGFiP gère le **domaine de l'État** : elle recense et administre les biens immobiliers publics, suit les baux, les acquisitions et les ventes, et protège le domaine public.",
+      "Elle intervient aussi dans l'**évaluation** des biens et les opérations immobilières de l'État, avec la Direction nationale d'interventions domaniales. Elle délivre des autorisations d'occupation et poursuit les occupations sans titre.",
+      "Un agent administratif peut y traiter des courriers, des dossiers de location ou des demandes d'information, avec le souci de **protéger le patrimoine public**."
     ],
     attentes: [
       "Gestion du patrimoine de l'État, baux, ventes.",
@@ -468,9 +464,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le concours C est commun : le jury peut être douanier et attend au moins une connaissance générale de la Douane.",
     reponse: [
-      "La **Direction générale des douanes et droits indirects (DGDDI)** est l'administration de la frontière et de la fiscalité indirecte. Elle perçoit les **droits de douane** et les **accises** sur les alcools, les tabacs et les énergies. Depuis 2022, la TVA à l'importation est autoliquidée sur la déclaration de TVA auprès de la DGFiP pour les redevables identifiés à la TVA ; la Douane ne la recouvre plus que pour les particuliers et les organismes non identifiés.",
-      "Elle contrôle les marchandises et les voyageurs, lutte contre les trafics — stupéfiants, contrefaçons, armes, espèces — et protège la santé, l'environnement et la sécurité. Elle assure aussi la **sûreté de la chaîne logistique** et produit les statistiques du commerce extérieur. Par exemple, un conteneur de jouets contrôlé au port du Havre peut faire l'objet d'un contrôle documentaire et physique.",
-      "Elle dispose d'un réseau de bureaux de douane, de brigades et de services d'enquête, et d'une branche surveillance. Comme la DGFiP, elle recrute des agents de catégorie C par un concours commun, avec une branche administrative et une branche surveillance."
+      "La **DGDDI** est l'administration de la frontière et de la fiscalité indirecte. Elle perçoit les **droits de douane** et les **accises**. Depuis 2022, la TVA à l'importation est autoliquidée auprès de la DGFiP pour les redevables identifiés ; la Douane la recouvre pour les particuliers et non-identifiés.",
+      "Elle contrôle les marchandises et les voyageurs, lutte contre les trafics (stupéfiants, contrefaçons, armes, espèces) et protège la santé et l'environnement. Elle assure la **sûreté de la chaîne logistique**.",
+      "Elle dispose de bureaux de douane, de brigades et de services d'enquête. Comme la DGFiP, elle recrute des agents de catégorie C par un concours commun, avec deux branches : administrative et surveillance."
     ],
     attentes: [
       "Fiscalité indirecte et contrôle des flux.",
@@ -499,8 +495,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     enjeu: "Si le jury est douanier, cette question peut arriver : il faut connaître les deux branches et les tâches de terrain.",
     reponse: [
       "L'agent de constatation des douanes appartient à la **branche administrative** ou à la **branche surveillance**. Il contrôle les marchandises, les moyens de transport et les voyageurs, vérifie les déclarations et constate les infractions.",
-      "Il peut travailler en bureau de douane — accueil des opérateurs, saisie des déclarations, contrôle documentaire — ou en brigade, sur le terrain, pour la surveillance des frontières et des flux. Il utilise des outils informatiques et des procédures précises.",
-      "Comme l'agent administratif de la DGFiP, il doit être **rigoureux, discret et calme**, et savoir rendre compte. Les deux concours partagent d'ailleurs des épreuves communes, ce qui montre la proximité des compétences attendues. Par exemple, en brigade, l'agent contrôle un camion ; en bureau, il saisit une déclaration d'importation."
+      "Il travaille en bureau de douane (accueil, saisie des déclarations, contrôle documentaire) ou en brigade, sur le terrain, pour surveiller les frontières et les flux.",
+      "Comme l'agent administratif de la DGFiP, il doit être **rigoureux, discret et calme** et savoir rendre compte. Les deux concours partagent d'ailleurs des épreuves communes."
     ],
     attentes: [
       "Les deux branches et la double dimension bureau / terrain.",
@@ -528,9 +524,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question de vérification factuelle : elle permet de distinguer fiscalité intérieure et fiscalité de frontière.",
     reponse: [
-      "La Douane perçoit les **droits de douane** à l'entrée dans l'Union européenne, selon le tarif douanier commun. Depuis 2022, la **TVA à l'importation** est autoliquidée sur la déclaration de TVA auprès de la DGFiP pour les entreprises identifiées à la TVA ; la Douane la recouvre seulement pour les particuliers et les organismes non identifiés.",
-      "Elle perçoit aussi les **accises**, c'est-à-dire les taxes sur les alcools, les tabacs et les produits énergétiques, et diverses taxes affectées liées à ces produits. Ces recettes sont encaissées pour le compte de l'État et, pour partie, de l'Union européenne.",
-      "Cette mission complète celle de la DGFiP : la DGFiP gère la fiscalité **intérieure** — revenus, sociétés, impôts locaux — tandis que la Douane intervient sur les **flux internationaux** et les droits indirects. Les deux directions travaillent ensemble sur certains dossiers, notamment les accises."
+      "La Douane perçoit les **droits de douane** à l'entrée dans l'Union européenne, selon le tarif douanier commun. Depuis 2022, la **TVA à l'importation** est autoliquidée sur la déclaration de TVA auprès de la DGFiP pour les entreprises identifiées ; la Douane la recouvre seulement pour les particuliers et les organismes non identifiés.",
+      "Elle perçoit aussi les **accises** sur les alcools, les tabacs et les produits énergétiques, ainsi que diverses taxes affectées. Ces recettes vont à l'État et, pour partie, à l'Union européenne.",
+      "La DGFiP gère la fiscalité **intérieure** ; la Douane intervient sur les **flux internationaux** et les droits indirects."
     ],
     attentes: [
       "Droits de douane, accises, et TVA à l'importation seulement pour les particuliers et organismes non identifiés à la TVA.",
@@ -558,9 +554,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le candidat doit savoir à quel concours il s'inscrit : c'est un point de crédibilité immédiat.",
     reponse: [
-      "Le concours commun C des ministères économiques et financiers est organisé par la DGFiP pour son compte et pour celui de la **DGDDI**. Les épreuves sont communes, mais le candidat choisit la direction qu'il souhaite rejoindre et classe ses vœux. Par exemple, un candidat peut classer la DGFiP en premier vœu et la Douane en second.",
-      "Cette mutualisation **simplifie l'organisation** et évite de multiplier les concours pour des métiers qui partagent des compétences : sens du service, rigueur, confidentialité, capacité à appliquer des règles et à rendre compte.",
-      "Pour le candidat, l'enjeu est de **connaître les deux directions**, car le jury peut être composé de membres de la DGFiP ou de la DGDDI, et une question sur l'autre direction est toujours possible. La branche administrative mène à agent administratif principal des Finances publiques ou à agent de constatation des douanes ; la branche surveillance est propre à la Douane."
+      "Le concours commun C des ministères économiques et financiers est organisé par la DGFiP pour son compte et pour celui de la **DGDDI**. Les épreuves sont communes, mais le candidat choisit sa direction et classe ses vœux.",
+      "Cette mutualisation **simplifie l'organisation** pour des métiers qui partagent des compétences : sens du service, rigueur, confidentialité, application des règles et rendu compte.",
+      "Pour le candidat, il faut **connaître les deux directions**, car le jury peut venir de la DGFiP ou de la Douane. La branche administrative mène à agent administratif principal des Finances publiques ou à agent de constatation des douanes ; la branche surveillance est propre à la Douane."
     ],
     attentes: [
       "Le concours commun et le choix de direction.",
@@ -588,9 +584,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Question de synthèse : elle montre si vous avez compris la logique des deux directions du concours commun.",
     reponse: [
-      "La **DGFiP** intervient à l'intérieur du territoire : impôts des particuliers et des entreprises, contrôle fiscal, recouvrement, comptabilité de l'État et des collectivités, cadastre, retraites de l'État. Son cœur est la **fiscalité intérieure et la gestion publique**.",
-      "La **DGDDI** intervient sur les **frontières et les flux** : droits de douane, accises, contrôle des marchandises et des voyageurs, lutte contre les trafics, statistiques du commerce extérieur. Son cœur est la **fiscalité indirecte et la protection du territoire**. Par exemple, une entreprise qui importe des marchandises autoliquide la TVA à l'importation sur sa déclaration de TVA au SIE ; la Douane contrôle la marchandise et perçoit les droits de douane.",
-      "Les deux directions partagent un même concours de catégorie C et des compétences proches : rigueur, intégrité, sens du service, capacité à travailler en équipe et à rendre compte. **Ce n'est donc pas un choix par défaut** : c'est un choix de métier, entre le guichet fiscal et la frontière."
+      "La **DGFiP** intervient à l'intérieur du territoire : impôts des particuliers et des entreprises, contrôle fiscal, recouvrement, comptabilité de l'État et des collectivités, cadastre, retraites. Son cœur est la **fiscalité intérieure et la gestion publique**.",
+      "La **DGDDI** intervient sur les **frontières et les flux** : droits de douane, accises, contrôle des marchandises et des voyageurs, lutte contre les trafics. Son cœur est la **fiscalité indirecte et la protection du territoire**.",
+      "Les deux directions partagent un même concours de catégorie C et des compétences proches : rigueur, intégrité, sens du service et travail en équipe."
     ],
     attentes: [
       "Deux périmètres clairement distincts.",
@@ -618,9 +614,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Le concours est commun : si le jury est douanier, il attend une connaissance des enjeux de la DGDDI et pas seulement de la DGFiP.",
     reponse: [
-      "La Douane doit concilier **protection du territoire et fluidité du commerce**. Elle contrôle les marchandises, les voyageurs et les flux, tout en veillant à ne pas ralentir les échanges légitimes ; cette tension est au cœur de son métier.",
-      "Ses enjeux sont aussi la **lutte contre les trafics** — stupéfiants, contrefaçons, armes, espèces —, la **sûreté de la chaîne logistique**, la transition écologique et la fiscalité indirecte. La numérisation et la coopération européenne renforcent les échanges de données, mais exigent de la rigueur et de la confidentialité.",
-      "Pour un agent de catégorie C, cela signifie apprendre les procédures, contrôler avec discernement, rendre compte et résister à la pression. **La Douane n'est pas seulement un contrôle à la frontière** : c'est aussi un service fiscal et un acteur de la protection des personnes et de l'environnement."
+      "La Douane doit concilier **protection du territoire et fluidité du commerce** : elle contrôle les marchandises, les voyageurs et les flux sans ralentir les échanges légitimes.",
+      "Ses enjeux sont la **lutte contre les trafics** (stupéfiants, contrefaçons, armes, espèces), la **sûreté de la chaîne logistique**, la transition écologique et la fiscalité indirecte. La numérisation et la coopération européenne renforcent les échanges de données et exigent de la rigueur.",
+      "Pour un agent de catégorie C, cela veut dire apprendre les procédures, contrôler avec discernement, rendre compte et résister à la pression."
     ],
     attentes: [
       "La double mission : protection et fluidité du commerce.",
@@ -648,9 +644,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury vérifie que vous connaissez la structure où vous avez fait votre alternance et que vous ne citez pas un sigle vide.",
     reponse: [
-      "La DISI est une **direction interrégionale des services informatiques**, l'une des sept DISI rattachées au service des systèmes d'information de la DGFiP. Elle exerce des fonctions support et des missions de pilotage pour les sites de son périmètre.",
-      "À la DISI Nord, je travaillais au sein du **SIL**, le service chargé des infrastructures locales : réseau local, prises et câblage, postes de travail, supervision des liens entre les sites. Les équipes assurent aussi l'assistance de proximité aux agents des directions.",
-      "J'ai participé au déploiement du **réseau RIE V2 et de la ToIP** sur des sites du Nord et du Pas-de-Calais : vérification des prises réalisées par les entreprises, remplacement d'équipements obsolètes et accompagnement des collègues dont le site était en panne."
+      "La DISI est une **direction interrégionale des services informatiques**, l'une des sept rattachées au service des systèmes d'information de la DGFiP. Elle exerce des fonctions support et des missions de pilotage pour les sites de son périmètre.",
+      "À la DISI Nord, je travaillais au sein du **SIL**, le service chargé des infrastructures locales : réseau local, prises et câblage, postes de travail et assistance de proximité aux agents.",
+      "J'ai participé au déploiement du **réseau RIE V2 et de la ToIP** sur des sites du Nord et du Pas-de-Calais : vérification des prises réalisées par les entreprises, remplacement d'équipements obsolètes et accompagnement des collègues en panne."
     ],
     attentes: [
       "La taille interrégionale et le rattachement au SSI.",
@@ -678,8 +674,8 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Le jury peut demander de préciser un sigle peu connu : il attend une réponse simple et honnête.",
     reponse: [
-      "Le SIL est le **service support aux infrastructures locales** d'une DISI. Il assure l'assistance de terrain sur les sites de son ressort : réseaux locaux, prises et câblage, équipements réseau, postes de travail et serveurs locaux.",
-      "Ses agents réalisent les audits réseau, les recettes de câblage, les chantiers préalables au passage à la téléphonie sur IP et la résolution des incidents. Ils rédigent des comptes rendus d'intervention pour les directions locales.",
+      "Le SIL est le **service support aux infrastructures locales** d'une DISI. Il assure l'assistance de terrain sur les sites de son ressort : réseaux locaux, prises et câblage, équipements réseau et postes de travail.",
+      "Ses agents réalisent les audits réseau, les recettes de câblage, les chantiers préalables à la téléphonie sur IP et la résolution des incidents.",
       "Personnellement, j'y ai fait des **vérifications de prises réseau installées par des entreprises**, le suivi de remplacements d'équipements obsolètes et l'accompagnement d'agents dont le site était en panne."
     ],
     attentes: [
@@ -708,9 +704,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 75,
     enjeu: "Vous travaillez au SDIF : le jury attend une description simple de son organisation et de ses missions.",
     reponse: [
-      "Le SDIF est un **service départemental des impôts fonciers**, rattaché à la direction départementale des Finances publiques. Il exerce trois grandes missions : la mission foncière, la mission fiscale et la mission topographique, autrement dit le cadastre.",
-      "Le service traite les **déclarations foncières et les taxes d'urbanisme**, détermine la valeur locative des locaux d'habitation, professionnels et non bâtis, et met à jour le plan cadastral. Il peut s'organiser par pôles d'activité : accueil et secrétariat général, fiscalité, évaluation, topographie.",
-      "Au secrétariat général, je vois arriver les **sollicitations des usagers** par courrier, courriel ou e-contact : je les qualifie et je les oriente vers le pôle compétent. Cette position centrale m'a permis de comprendre l'ensemble des missions du service."
+      "Le SDIF est un **service départemental des impôts fonciers**, rattaché à la direction départementale des Finances publiques. Il exerce trois missions : la mission foncière, la mission fiscale et la mission topographique, autrement dit le cadastre.",
+      "Il traite les **déclarations foncières et les taxes d'urbanisme**, détermine la valeur locative des locaux et met à jour le plan cadastral. Il s'organise par pôles : secrétariat général, fiscalité, évaluation, topographie.",
+      "Au secrétariat général, je reçois les **sollicitations des usagers** par courrier, courriel ou e-contact : je les qualifie et je les oriente vers le pôle compétent."
     ],
     attentes: [
       "Les trois missions du SDIF.",
@@ -738,9 +734,9 @@ window.BANQUE = (window.BANQUE || []).concat([
     duree: 60,
     enjeu: "Question directe sur votre poste actuel : le jury vérifie que vous savez nommer vos tâches et leur utilité.",
     reponse: [
-      "Le secrétariat général est le **point d'entrée et le pivot administratif** du service. Il reçoit et enregistre les courriers, les courriels et les e-contacts, vérifie qu'une demande est complète, l'oriente vers le pôle compétent et en suit le traitement.",
-      "Il gère aussi les **demandes particulières** : dégrèvements ou remises gracieuses adressés par des bailleurs sociaux, demandes de renseignements, réclamations simples. Pour les dossiers qui demandent une décision, il les transmet aux agents habilités.",
-      "Enfin, il assure l'organisation courante du service : accueil, audiences, suites données aux dossiers et circulation de l'information entre les pôles. C'est un poste où **la rigueur de l'orientation et la discrétion** sont essentielles."
+      "Le secrétariat général est le **point d'entrée et le pivot administratif** du SDIF. Il reçoit et enregistre les courriers, les courriels et les e-contacts, vérifie qu'une demande est complète, l'oriente vers le pôle compétent et en suit le traitement.",
+      "Il gère aussi les **demandes particulières** : dégrèvements ou remises gracieuses des bailleurs sociaux, demandes de renseignements, réclamations simples. Les dossiers qui demandent une décision sont transmis aux agents habilités.",
+      "Il assure enfin l'organisation courante du service : accueil, audiences et circulation de l'information. C'est un poste où **la rigueur de l'orientation et la discrétion** sont essentielles."
     ],
     attentes: [
       "Des tâches précises : courrier, e-contact, orientation, suivi.",
