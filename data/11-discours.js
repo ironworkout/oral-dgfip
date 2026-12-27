@@ -1,7 +1,6 @@
 /* ============================================================
    Discours de présentation — pitch de l'oral d'agent
-   Parcours, expériences, formation et motivation, pour
-   l'entretien d'agent administratif.
+   Texte mot pour mot du pitch de l'oral d'agent administratif.
    ============================================================ */
 
 window.DISCOURS_2MIN = {
@@ -10,36 +9,56 @@ window.DISCOURS_2MIN = {
   legende: "Pitch de l'oral d'agent · parcours, expériences et motivation",
 
   ouverture:
-    "Je souhaite aujourd'hui poursuivre mon parcours à la DGFiP, dont j'ai eu l'occasion de découvrir plusieurs facettes au fil de mes expériences.",
+    "Bonjour, je souhaite aujourd'hui poursuivre mon parcours à la DGFiP après avoir eu l'occasion de découvrir 2 environnements differents  : l'informatique pendant etudes  et les services fonciiers en tant que contractuel depuis nov dernier.\n" +
+    "Je suis titulaire BTS et licence AIS que j'ai réalisés en alternance à DISI Nord au sein service SIL.",
 
-  premiereExperience:
-    "J'ai commencé par une première expérience à la DGFiP en 2025, comme vacataire au SDIF de Valenciennes. Je travaillais notamment sur le classement des archives et les locaux d'habitation.",
+  premiereExperience: "",
 
   alternance:
-    "J'ai ensuite réalisé mon alternance à la DISI Nord, au sein du SIL. J'ai notamment participé au projet RIE V2 et au déploiement de la ToIP, avec des opérations de recette, du support et de l'accompagnement des collègues.",
+    "Je travaillais notamment sur passage RIE V2 et déploiement TOIP des sites Nord et Pas de Calais. J'assurais :\n" +
+    "- vérif prises réseau réalisées par Entreprises\n" +
+    "- remplacement équipements obsolètes\n" +
+    "- ou encore accompagnement collègues dont site était en panne",
 
-  apprentissages: [],
+  apprentissages: [
+    "Méthodique",
+    "Adapter aux situations rencontrées"
+  ],
 
   formation:
-    "Concernant ma formation, j'ai suivi un BTS SIO, puis un titre professionnel AIS. J'y ai acquis des connaissances techniques, mais aussi une capacité à apprendre et à m'adapter à de nouveaux sujets.",
+    "Concernant mes formations ; elles m'ont :\n" +
+    "- Apporté bases tech\n" +
+    "- Capacité à former par moi-même",
 
   aujourdhui:
-    "Aujourd'hui, je travaille au secrétariat général du SDIF. Je prends connaissance des sollicitations reçues par e-contact, courriel ou courrier, afin de les orienter vers les services compétents en fonction de leur objet.",
+    "AJD : contractuel SG SDIF Nord\n" +
+    "J oriente sollicitations reçues EC / courrier / courriel → services compétents.\n" +
+    "Je gère aussi demandes dégrèvement Bailleurs Sociaux.",
 
   projet:
-    "Cela me permet de mieux connaître l'organisation du SDIF et la diversité de ses missions.",
+    "Cela permet → compétences au contact collègues & mieux comprendre orga du sdif.",
 
   conclusion:
-    "Je souhaite aujourd'hui m'appuyer sur ces expériences pour poursuivre mon parcours en tant qu'agent administratif au sein de la DGFiP.",
+    "De 7 exp des Services, souhaite désormais intégrer pleinement la DGFiP & y apporter mes compétences acquises.",
 
   texte:
-    "Bonjour. Je souhaite aujourd'hui poursuivre mon parcours à la DGFiP, dont j'ai eu l'occasion de découvrir plusieurs facettes au fil de mes expériences.\n\n" +
-    "J'ai commencé par une première expérience à la DGFiP en 2025, comme vacataire au SDIF de Valenciennes. Je travaillais notamment sur le classement des archives et les locaux d'habitation.\n\n" +
-    "J'ai ensuite réalisé mon alternance à la DISI Nord, au sein du SIL. J'ai notamment participé au projet RIE V2 et au déploiement de la ToIP, avec des opérations de recette, du support et de l'accompagnement des collègues.\n\n" +
-    "Concernant ma formation, j'ai suivi un BTS SIO, puis un titre professionnel AIS. J'y ai acquis des connaissances techniques, mais aussi une capacité à apprendre et à m'adapter à de nouveaux sujets.\n\n" +
-    "Aujourd'hui, je travaille au secrétariat général du SDIF. Je prends connaissance des sollicitations reçues par e-contact, courriel ou courrier, afin de les orienter vers les services compétents en fonction de leur objet.\n\n" +
-    "Cela me permet de mieux connaître l'organisation du SDIF et la diversité de ses missions.\n\n" +
-    "Je souhaite aujourd'hui m'appuyer sur ces expériences pour poursuivre mon parcours en tant qu'agent administratif au sein de la DGFiP.",
+    "Bonjour, je souhaite aujourd'hui poursuivre mon parcours à la DGFiP après avoir eu l'occasion de découvrir 2 environnements differents  : l'informatique pendant etudes  et les services fonciiers en tant que contractuel depuis nov dernier.\n" +
+    "Je suis titulaire BTS et licence AIS que j'ai réalisés en alternance à DISI Nord au sein service SIL.\n\n" +
+    "Je travaillais notamment sur passage RIE V2 et déploiement TOIP des sites Nord et Pas de Calais. J'assurais :\n" +
+    "- vérif prises réseau réalisées par Entreprises\n" +
+    "- remplacement équipements obsolètes\n" +
+    "- ou encore accompagnement collègues dont site était en panne\n\n" +
+    "Missions m'ont appris à :\n" +
+    "- Méthodique\n" +
+    "- Adapter aux situations rencontrées\n\n" +
+    "Concernant mes formations ; elles m'ont :\n" +
+    "- Apporté bases tech\n" +
+    "- Capacité à former par moi-même\n\n" +
+    "AJD : contractuel SG SDIF Nord\n" +
+    "J oriente sollicitations reçues EC / courrier / courriel → services compétents.\n" +
+    "Je gère aussi demandes dégrèvement Bailleurs Sociaux.\n\n" +
+    "Cela permet → compétences au contact collègues & mieux comprendre orga du sdif.\n\n" +
+    "De 7 exp des Services, souhaite désormais intégrer pleinement la DGFiP & y apporter mes compétences acquises.",
 
   points: []
 };
