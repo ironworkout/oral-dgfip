@@ -1197,58 +1197,89 @@
         "</div>" +
       "</div>" +
 
-      '<div class="seance__corps' + (montre ? "" : " seance__corps--centre") + '">' +
-      '<div class="carte carte--question">' +
-        '<div class="question__meta">' +
-          puceImportance(q) +
-          '<span class="puce puce--cat">' + CATEGORIES[q.cat].court + "</span>" +
-          '<span class="puce">' + echapper(q.theme) + "</span>" +
-          (q.statut !== "probable" ? '<span class="puce puce--' + q.statut + '">' + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
-        "</div>" +
-        '<h2 class="question__texte">' + marqueurQuestion(q) + echapper(q.question) + "</h2>" +
-        (q.enjeu ? '<p class="question__enjeu">' + echapper(q.enjeu) + "</p>" : "") +
-        '<div class="question__pied">' +
-          '<button type="button" id="chrono-btn" class="chrono' + (chrono.restant <= 0 ? " fini" : "") + '" data-action="chrono" aria-label="Chronomètre conseillé : ' + (q.duree || 90) + ' secondes">' +
-            '<span aria-hidden="true">⏱</span><span class="chrono__valeur" id="chrono-valeur">' + formatSecondes(chrono.restant) + "</span>" +
-          "</button>" +
-          (montre ? "" : '<button type="button" class="btn btn--primaire" data-action="reveler">Voir la réponse</button>') +
-        "</div>" +
-      "</div>";
-
-    if (!montre) {
-      html += '<p class="bloc__aide" style="text-align:center;margin-top:12px">Réponds à voix haute, puis révèle la réponse et note ton niveau.</p>' +
-        '<div class="seance__actions-secondaires">' +
-          '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
-          '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
-          '<button type="button" class="mini-btn mini-btn--poubelle" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>' +
-        "</div>";
-    } else {
-      html += '<div class="carte carte--reponse">' + rendreReponse(q, {}) + "</div>" +
-        '<div class="pied-reponse">' +
-          '<span class="pied-reponse__info">' + (deja ? "Revu le " + dateCourte(etat.questions[q.id].prochaineRevision) : "Choisis ton niveau") + "</span>" +
-          '<div class="pied-reponse__niveaux">' +
-            ["encours", "presque", "pret"].map(function (n) {
-              var info = NIVEAU[n];
-              var choisi = deja && deja.apres === n;
-              return '<button type="button" class="niveau-mini niveau-mini--' + info.classe + (choisi ? " choisi" : "") +
-                '" data-action="evaluer" data-niveau="' + n + '" aria-pressed="' + (choisi ? "true" : "false") +
-                '" title="' + echapper(info.aide) + '">' + info.label + "</button>";
-            }).join("") +
+      '<div class="seance__corps">' +
+      '<div class="carte-flip' + (montre ? " retournee" : "") + '" id="carte-flip">' +
+        '<div class="carte-flip__inner">' +
+          '<div class="carte-flip__face carte-flip__face--recto"' + (montre ? ' aria-hidden="true" inert' : "") + '>' +
+            '<div class="carte carte--question">' +
+              '<div class="question__meta">' +
+                puceImportance(q) +
+                '<span class="puce puce--cat">' + CATEGORIES[q.cat].court + "</span>" +
+                '<span class="puce">' + echapper(q.theme) + "</span>" +
+                (q.statut !== "probable" ? '<span class="puce puce--' + q.statut + '">' + (STATUTS[q.statut] || q.statut) + "</span>" : "") +
+              "</div>" +
+              '<h2 class="question__texte">' + marqueurQuestion(q) + echapper(q.question) + "</h2>" +
+              (q.enjeu ? '<p class="question__enjeu">' + echapper(q.enjeu) + "</p>" : "") +
+              '<div class="question__pied">' +
+                '<button type="button" id="chrono-btn" class="chrono' + (chrono.restant <= 0 ? " fini" : "") + '" data-action="chrono" aria-label="Chronomètre conseillé : ' + (q.duree || 90) + ' secondes">' +
+                  '<span aria-hidden="true">⏱</span><span class="chrono__valeur" id="chrono-valeur">' + formatSecondes(chrono.restant) + "</span>" +
+                "</button>" +
+                '<button type="button" class="btn btn--primaire" data-action="reveler">' + (deja ? "Revoir la réponse" : "Voir la réponse") + "</button>" +
+              "</div>" +
+              '<p class="carte-flip__indice" aria-hidden="true">↻ Clique sur la carte pour la retourner</p>' +
+            "</div>" +
           "</div>" +
-          '<button type="button" class="btn btn--primaire" data-action="suivante"' + (deja ? "" : " disabled") + ">" +
-            (s.index + 1 >= s.ids.length ? "Terminer" : "Suivant") + " →</button>" +
+          '<div class="carte-flip__face carte-flip__face--verso"' + (montre ? "" : ' aria-hidden="true" inert') + '>' +
+            '<div class="carte carte--reponse">' +
+              '<div class="carte-flip__rappel">' +
+                '<span class="reponse__legende">Question</span>' +
+                '<p>' + marqueurQuestion(q) + echapper(q.question) + "</p>" +
+              "</div>" +
+              rendreReponse(q, {}) +
+            "</div>" +
+            '<div class="pied-reponse">' +
+              '<span class="pied-reponse__info">' + (deja ? "Revu le " + dateCourte(etat.questions[q.id].prochaineRevision) : "Choisis ton niveau") + "</span>" +
+              '<div class="pied-reponse__niveaux">' +
+                ["encours", "presque", "pret"].map(function (n) {
+                  var info = NIVEAU[n];
+                  var choisi = deja && deja.apres === n;
+                  return '<button type="button" class="niveau-mini niveau-mini--' + info.classe + (choisi ? " choisi" : "") +
+                    '" data-action="evaluer" data-niveau="' + n + '" aria-pressed="' + (choisi ? "true" : "false") +
+                    '" title="' + echapper(info.aide) + '">' + info.label + "</button>";
+                }).join("") +
+              "</div>" +
+              '<button type="button" class="btn btn--primaire" data-action="suivante"' + (deja ? "" : " disabled") + ">" +
+                (s.index + 1 >= s.ids.length ? "Terminer" : "Suivant") + " →</button>" +
+            "</div>" +
+            '<button type="button" class="mini-btn carte-flip__retour" data-action="retourner">↺ Revoir la question</button>' +
+          "</div>" +
         "</div>" +
-        '<div class="seance__actions-secondaires">' +
-          '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
-          '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
-          '<button type="button" class="mini-btn mini-btn--poubelle" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>' +
-        "</div>";
-    }
+      "</div>" +
+      '<div class="seance__actions-secondaires">' +
+        '<button type="button" class="mini-btn" data-action="reporter" data-id="' + q.id + '">Passer cette question à demain</button>' +
+        '<button type="button" class="mini-btn" data-action="classer" data-id="' + q.id + '">Classer · ne plus la demander</button>' +
+        '<button type="button" class="mini-btn mini-btn--poubelle" data-action="corbeille" data-id="' + q.id + '">' + ICONE_POUBELLE + ' Mettre à la poubelle</button>' +
+      "</div>";
 
     html += "</div></div>";
     zone.innerHTML = html;
     appliquerSurlignages(q.id, zone);
     afficherChrono();
+  }
+
+  /* Retourne la carte à apprendre : recto = question, verso = réponse.
+     Le changement de face se fait sans re-rendu pour garder l'animation 3D. */
+  function retournerCarte(versVerso) {
+    var carte = document.querySelector("#ecran-seance .carte-flip");
+    if (!carte) return;
+    var montre = versVerso !== false;
+    revele = montre;
+    carte.classList.toggle("retournee", montre);
+    var recto = carte.querySelector(".carte-flip__face--recto");
+    var verso = carte.querySelector(".carte-flip__face--verso");
+    [[recto, !montre], [verso, montre]].forEach(function (paire) {
+      var face = paire[0];
+      var visible = paire[1];
+      if (!face) return;
+      if (visible) {
+        face.removeAttribute("inert");
+        face.removeAttribute("aria-hidden");
+      } else {
+        if (face.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
+        face.setAttribute("inert", "");
+        face.setAttribute("aria-hidden", "true");
+      }
+    });
   }
 
   function afficherChrono() {
@@ -2639,6 +2670,13 @@
       return;
     }
 
+    /* Un clic sur la carte (hors bouton) la retourne pour révéler la réponse. */
+    var rectoCarte = e.target.closest(".carte-flip__face--recto");
+    if (rectoCarte && !e.target.closest("button, a")) {
+      retournerCarte(true);
+      return;
+    }
+
     var cible = e.target.closest("[data-action]");
     if (!cible) return;
     var action = cible.getAttribute("data-action");
@@ -2669,8 +2707,9 @@
       toast("Séance mise de côté : tu la reprendras où tu t'es arrêté.");
       afficher("accueil");
     } else if (action === "reveler") {
-      revele = true;
-      rendreSeance();
+      retournerCarte(true);
+    } else if (action === "retourner") {
+      retournerCarte(false);
     } else if (action === "chrono") {
       basculerChrono();
     } else if (action === "evaluer") {
@@ -2764,7 +2803,7 @@
     if (!ecranSeance || !ecranSeance.classList.contains("actif")) return;
 
     if (e.key === "r" || e.key === "R") {
-      if (!revele) { revele = true; rendreSeance(); }
+      if (!revele) retournerCarte(true);
     } else if (e.key === "1") {
       var q1 = etat.seance && etat.seance.ids[etat.seance.index];
       if (q1 && (revele || (etat.seance.evaluations && etat.seance.evaluations[q1]))) evaluer(q1, "encours");
