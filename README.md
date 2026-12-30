@@ -80,7 +80,8 @@ La banque affiche un filtre et des compteurs par importance, et classe les quest
 
 - Progression locale : `localStorage`, clé `oral-dgfip-v1`.
 - Sauvegarde fichier : export / import JSON.
-- Google Drive (optionnel) : fichier `oral-dgfip-revision.json`, scope `drive.file`, via Google Identity Services. Le bouton n'apparaît qu'une fois le service Google chargé.
+- Google Drive : le bloc de synchronisation est masqué ; la sauvegarde passe par le fichier JSON.
+- La corbeille sort des compteurs : une question mise à la poubelle n'est plus comptée dans le total, les importances, le score ni les questions restantes.
 
 ## Discours de 2 minutes
 

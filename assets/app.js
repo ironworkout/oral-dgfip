@@ -1004,21 +1004,9 @@
 
   /* ---------------- rendu : accueil ---------------- */
 
+  /* Synchronisation Google Drive masquée : la sauvegarde fichier suffit. */
   function blocDrive() {
-    var boutons = jetonDrive
-      ? '<button type="button" class="btn btn--fantome" data-action="drive-sauver">Sauvegarder dans Drive</button>' +
-        '<button type="button" class="btn btn--fantome" data-action="drive-charger">Charger depuis Drive</button>'
-      : '<button type="button" class="btn btn--fantome" data-action="drive-connecter">Connecter Google Drive</button>';
-
-    return '<div class="drive">' +
-      '<div class="drive__tete">' +
-        '<span class="drive__nom">Google Drive</span>' +
-        '<span class="drive__etat drive__etat--' + driveEtat + '">' + libelleDrive() + "</span>" +
-      "</div>" +
-      '<p class="bloc__aide" style="margin:8px 0 10px">La progression est enregistrée dans un fichier <code>' + DRIVE_FICHIER +
-        "</code> de ton Drive, puis rechargée sur tes autres appareils.</p>" +
-      '<div class="sauvegarde__actions">' + boutons + "</div>" +
-    "</div>";
+    return "";
   }
 
   function rendreAccueil() {
@@ -1121,9 +1109,9 @@
       ${etat.derniereSeance ? `<button type="button" class="duo-last" data-action="voir-bilan">↺ Dernière séance · ${MODES[etat.derniereSeance.mode] || "révision"}</button>` : ""}
 
       <details class="duo-backup">
-        <summary><span>💾</span> Sauvegarde et synchronisation</summary>
+        <summary><span>💾</span> Sauvegarde</summary>
         <div class="duo-backup__corps">
-          <p class="bloc__aide">La progression est enregistrée dans ce navigateur. « Sauvegarder » crée un fichier de secours à déposer dans Drive ou Fichiers.</p>
+          <p class="bloc__aide">La progression est enregistrée dans ce navigateur. « Sauvegarder » crée un fichier de secours JSON à conserver.</p>
           <div class="sauvegarde__actions">
             <button type="button" class="btn btn--fantome" data-action="exporter">Sauvegarder</button>
             <button type="button" class="btn btn--fantome" data-action="importer">Restaurer</button>
@@ -1453,7 +1441,11 @@
       : "Cherche un thème, un mot-clé ou une formulation. Les questions sont classées par importance : les rédhibitoires d'abord. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.";
     var actionSeance = estEssentiel ? '<div class="questionnaire__actions"><button type="button" class="btn btn--primaire" data-action="seance-essentiels">Lancer une séance sur les essentiels</button></div>' : "";
     var compteImportances = { redhibitoire: 0, importante: 0, secondaire: 0 };
-    base.forEach(function (q) { compteImportances[importanceQuestion(q)]++; });
+    base.forEach(function (q) {
+      var f = etat.questions[q.id];
+      if (f && f.corbeille) return;
+      compteImportances[importanceQuestion(q)]++;
+    });
     var legendeImportances = '<div class="legende-importances" aria-label="Importance des questions">' +
       RANGS_IMPORTANCE.map(function (i) {
         return '<span class="legende-importance" title="' + echapper(IMPORTANCES[i].aide) + '">' +
@@ -1554,7 +1546,8 @@
       return f && f.corbeille;
     }).length;
     var nbRedhibResultats = resultats.filter(function (q) { return importanceQuestion(q) === "redhibitoire"; }).length;
-    compte.textContent = pluriel(resultats.length, "question") + " sur " + base.length +
+    var nbActifsBase = base.length - corbeillees;
+    compte.textContent = pluriel(resultats.length, "question") + " sur " + nbActifsBase +
       (nbRedhibResultats ? " · " + nbRedhibResultats + " rédhibitoire" + (nbRedhibResultats > 1 ? "s" : "") : "") +
       (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "") +
       (corbeillees ? " · " + corbeillees + " dans la corbeille" : "");
@@ -2853,7 +2846,6 @@
   }
 
   afficher("accueil");
-  initDrive();
 
   /* Expose un utilitaire de diagnostic discret. */
   window.oralDgfip = {
