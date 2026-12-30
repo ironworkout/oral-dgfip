@@ -239,7 +239,10 @@
 
   function sauver() {
     var ok = sauverLocal();
-    if (ok) programmerDrive();
+    if (ok) {
+      versionLocale++;
+      programmerDrive();
+    }
     return ok;
   }
 
@@ -247,6 +250,21 @@
     var propre = normaliserEtat(nouveau);
     for (var k in etat) if (Object.prototype.hasOwnProperty.call(etat, k)) delete etat[k];
     for (var j in propre) if (Object.prototype.hasOwnProperty.call(propre, j)) etat[j] = propre[j];
+  }
+
+  /* Une question supprimée définitivement sur cet appareil ne revient pas
+     quand une progression plus ancienne arrive de Drive ou d'un fichier. */
+  function conserverSuppressions(prog) {
+    var propre = normaliserEtat(prog);
+    Object.keys(etat.questions || {}).forEach(function (id) {
+      var locale = etat.questions[id];
+      if (locale && locale.supprimee) {
+        propre.questions[id] = { supprimee: true, supprimeeLe: locale.supprimeeLe || aujourdhui() };
+        if (propre.reponses) delete propre.reponses[id];
+        if (propre.surlignages) delete propre.surlignages[id];
+      }
+    });
+    return propre;
   }
 
   function noterSauvegarde() {
@@ -340,8 +358,12 @@
     return f;
   }
 
+  function estSupprimee(f) {
+    return !!(f && f.supprimee);
+  }
+
   function estMasquee(f) {
-    return !!(f && (f.classee || f.corbeille));
+    return !!(f && (f.classee || f.corbeille || f.supprimee));
   }
 
   function estReportee(f) {
@@ -441,7 +463,8 @@
   }
 
   function banqueActive() {
-    return questionnaire === "essentiel" ? listeEssentielle() : BANQUE;
+    var base = questionnaire === "essentiel" ? listeEssentielle() : BANQUE;
+    return base.filter(function (q) { return !estSupprimee(etat.questions[q.id]); });
   }
 
   function melanger(liste) {
@@ -1401,6 +1424,14 @@
     return '<span class="badge badge--' + info.classe + '">' + info.label + "</span>";
   }
 
+  function boutonCorbeille(nbCorbeilleTotal) {
+    if (!nbCorbeilleTotal) return "";
+    if (filtreNiveau === "corbeille") {
+      return '<button type="button" class="mini-btn mini-btn--poubelle" data-action="vider-corbeille">' + ICONE_POUBELLE + ' Vider la corbeille · ' + nbCorbeilleTotal + '</button>';
+    }
+    return '<button type="button" class="mini-btn mini-btn--poubelle" data-action="voir-corbeille">' + ICONE_POUBELLE + ' Corbeille · ' + nbCorbeilleTotal + '</button>';
+  }
+
   function rendreBanque() {
     var zone = $("#ecran-banque");
     if (!zone) return;
@@ -1408,16 +1439,20 @@
     var estEssentiel = questionnaire === "essentiel";
     var nbCorbeille = base.filter(function (q) {
       var f = etat.questions[q.id];
-      return f && f.corbeille;
+      return f && f.corbeille && !f.supprimee;
     }).length;
     var nbActifs = base.length - nbCorbeille;
     var nbActifsComplet = BANQUE.filter(function (q) {
       var f = etat.questions[q.id];
-      return !(f && f.corbeille);
+      return !(f && (f.corbeille || f.supprimee));
     }).length;
     var nbActifsEssentiel = listeEssentielle().filter(function (q) {
       var f = etat.questions[q.id];
-      return !(f && f.corbeille);
+      return !(f && (f.corbeille || f.supprimee));
+    }).length;
+    var nbCorbeilleTotal = BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return f && f.corbeille && !f.supprimee;
     }).length;
 
     var optionsCat = '<option value="0">Toutes les catégories</option>' +
@@ -1441,7 +1476,7 @@
         return '<option value="' + n + '"' + (n === filtreNiveau ? " selected" : "") + ">" + NIVEAU[n].label + "</option>";
       }).join("") +
       '<option value="classee"' + (filtreNiveau === "classee" ? " selected" : "") + ">Classées</option>" +
-      '<option value="corbeille"' + (filtreNiveau === "corbeille" ? " selected" : "") + ">Corbeille" + (nbCorbeille ? " (" + nbCorbeille + ")" : "") + "</option>";
+      '<option value="corbeille"' + (filtreNiveau === "corbeille" ? " selected" : "") + ">Corbeille" + (nbCorbeilleTotal ? " (" + nbCorbeilleTotal + ")" : "") + "</option>";
 
     var choixQuestionnaires = '<div class="questionnaires" role="tablist" aria-label="Choix du questionnaire">' +
       '<button type="button" class="questionnaire' + (!estEssentiel ? " actif" : "") + '" data-questionnaire="complet" role="tab" aria-selected="' + (!estEssentiel) + '">' +
@@ -1450,13 +1485,13 @@
         "<strong>Questionnaire essentiel</strong><small>" + nbActifsEssentiel + " questions · le socle</small></button>" +
     "</div>";
     var sousTitreBanque = estEssentiel
-      ? QUESTIONNAIRE_ESSENTIEL.sousTitre + " Les questions mises à la poubelle sortent de ce questionnaire et restent récupérables."
-      : "Cherche un thème, un mot-clé ou une formulation. Les questions sont classées par importance : les rédhibitoires d'abord. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances, mais restent récupérables.";
+      ? QUESTIONNAIRE_ESSENTIEL.sousTitre + " Les questions mises à la poubelle sortent de ce questionnaire. « Vider la corbeille » les supprime définitivement."
+      : "Cherche un thème, un mot-clé ou une formulation. Les questions sont classées par importance : les rédhibitoires d'abord. Ouvre une fiche pour lire la réponse modèle, noter ton niveau et écrire ta propre réponse. Les questions classées restent visibles, barrées ; celles mises à la poubelle sortent de la banque et des séances. « Vider la corbeille » les supprime définitivement.";
     var actionSeance = estEssentiel ? '<div class="questionnaire__actions"><button type="button" class="btn btn--primaire" data-action="seance-essentiels">Lancer une séance sur les essentiels</button></div>' : "";
     var compteImportances = { redhibitoire: 0, importante: 0, secondaire: 0 };
     base.forEach(function (q) {
       var f = etat.questions[q.id];
-      if (f && f.corbeille) return;
+      if (f && (f.corbeille || f.supprimee)) return;
       compteImportances[importanceQuestion(q)]++;
     });
     var legendeImportances = '<div class="legende-importances" aria-label="Importance des questions">' +
@@ -1496,7 +1531,7 @@
           '<select class="champ" id="filtre-niveau">' + optionsNiveau + "</select>" +
         "</div>" +
         '<div class="banque__compte"><span id="compte-banque"></span>' +
-          (nbCorbeille && filtreNiveau !== "corbeille" ? '<button type="button" class="mini-btn mini-btn--poubelle" data-action="voir-corbeille">' + ICONE_POUBELLE + ' Corbeille · ' + nbCorbeille + '</button>' : "") +
+          '<span id="actions-corbeille">' + boutonCorbeille(nbCorbeilleTotal) + '</span>' +
           '<button type="button" class="mini-btn" data-action="reset-filtres">Réinitialiser</button></div>' +
         '<div class="liste-questions" id="liste-banque"></div>' +
       "</div>" +
@@ -1517,13 +1552,18 @@
     var compte = $("#compte-banque");
     if (!liste || !compte) return;
     var base = banqueActive();
+    var enCorbeilleVue = filtreNiveau === "corbeille";
+    var source = enCorbeilleVue
+      ? BANQUE.filter(function (q) { return !estSupprimee(etat.questions[q.id]); })
+      : base;
 
     var r = normaliser(recherche);
-    var resultats = base.filter(function (q) {
+    var resultats = source.filter(function (q) {
       if (filtrePartie && q.cat !== filtrePartie) return false;
       if (filtreStatut !== "tous" && q.statut !== filtreStatut) return false;
       if (filtreImportance !== "toutes" && importanceQuestion(q) !== filtreImportance) return false;
       var f = etat.questions[q.id];
+      if (estSupprimee(f)) return false;
       if (filtreNiveau === "corbeille") {
         if (!(f && f.corbeille)) return false;
       } else {
@@ -1552,32 +1592,49 @@
 
     var classees = base.filter(function (q) {
       var f = etat.questions[q.id];
-      return f && f.classee && !f.corbeille;
+      return f && f.classee && !f.corbeille && !f.supprimee;
     }).length;
-    var corbeillees = base.filter(function (q) {
+    var corbeilleesBase = base.filter(function (q) {
       var f = etat.questions[q.id];
-      return f && f.corbeille;
+      return f && f.corbeille && !f.supprimee;
     }).length;
+    var nbCorbeilleTotal = BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return f && f.corbeille && !f.supprimee;
+    }).length;
+    var zoneActionsCorbeille = document.getElementById("actions-corbeille");
+    if (zoneActionsCorbeille) zoneActionsCorbeille.innerHTML = boutonCorbeille(nbCorbeilleTotal);
     var nbRedhibResultats = resultats.filter(function (q) { return importanceQuestion(q) === "redhibitoire"; }).length;
-    var nbActifsBase = base.length - corbeillees;
-    compte.textContent = pluriel(resultats.length, "question") + " sur " + nbActifsBase +
-      (nbRedhibResultats ? " · " + nbRedhibResultats + " rédhibitoire" + (nbRedhibResultats > 1 ? "s" : "") : "") +
-      (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "") +
-      (corbeillees ? " · " + corbeillees + " dans la corbeille" : "");
+    var nbActifsBase = base.length - corbeilleesBase;
+    if (enCorbeilleVue) {
+      compte.textContent = pluriel(resultats.length, "question") + " dans la corbeille" +
+        (nbRedhibResultats ? " · " + nbRedhibResultats + " rédhibitoire" + (nbRedhibResultats > 1 ? "s" : "") : "");
+    } else {
+      compte.textContent = pluriel(resultats.length, "question") + " sur " + nbActifsBase +
+        (nbRedhibResultats ? " · " + nbRedhibResultats + " rédhibitoire" + (nbRedhibResultats > 1 ? "s" : "") : "") +
+        (classees ? " · " + classees + " classée" + (classees > 1 ? "s" : "") : "") +
+        (nbCorbeilleTotal ? " · " + nbCorbeilleTotal + " dans la corbeille" : "");
+    }
 
     if (!resultats.length) {
-      liste.innerHTML = '<p class="vide">' + (filtreNiveau === "corbeille" ? "La corbeille est vide." : "Aucune question ne correspond à cette recherche.") + '</p>';
+      var messageVide = enCorbeilleVue
+        ? (nbCorbeilleTotal ? "Aucune question ne correspond à cette recherche." : "La corbeille est vide.")
+        : "Aucune question ne correspond à cette recherche.";
+      liste.innerHTML = '<p class="vide">' + messageVide + '</p>';
       return;
     }
 
     liste.innerHTML = resultats.map(function (q) {
       var f = etat.questions[q.id];
-      var enCorbeille = !!(f && f.corbeille);
+      var enCorbeille = !!(f && f.corbeille && !f.supprimee);
       var classee = !!(f && f.classee && !enCorbeille);
       var revue = f && f.prochaineRevision && !classee && !enCorbeille ? " · revue " + dateCourte(f.prochaineRevision) : "";
       var classes = "ligne-question" + (classee ? " classee" : "") + (enCorbeille ? " corbeille" : "");
       var action = enCorbeille
-        ? '<button type="button" class="ligne-question__poubelle ligne-question__poubelle--restaurer" data-action="restaurer" data-id="' + q.id + '" title="Restaurer cette question" aria-label="Restaurer cette question">↩</button>'
+        ? '<span class="ligne-question__actions">' +
+            '<button type="button" class="ligne-question__poubelle ligne-question__poubelle--restaurer" data-action="restaurer" data-id="' + q.id + '" title="Restaurer cette question" aria-label="Restaurer cette question">↩</button>' +
+            '<button type="button" class="ligne-question__poubelle ligne-question__poubelle--supprimer" data-action="supprimer-definitivement" data-id="' + q.id + '" title="Supprimer définitivement" aria-label="Supprimer définitivement cette question">✕</button>' +
+          '</span>'
         : '<button type="button" class="ligne-question__poubelle" data-action="corbeille" data-id="' + q.id + '" title="Mettre cette question à la poubelle" aria-label="Mettre cette question à la poubelle">' + ICONE_POUBELLE + '</button>';
       return '<div class="' + classes + '" data-cat="' + q.cat + '">' +
         '<button type="button" class="ligne-question__ouvrir" data-question="' + q.id + '">' +
@@ -1979,10 +2036,11 @@
 
   function rendreNiveauxBanque(q) {
     var f = etat.questions[q.id] || {};
-    if (f.corbeille) {
+    if (f.corbeille && !f.supprimee) {
       return '<p class="niveaux__titre">Dans la corbeille</p>' +
-        '<p class="bloc__aide">Elle ne figure plus dans la banque ni dans les séances. Tu peux la restaurer à tout moment.</p>' +
-        '<button type="button" class="mini-btn classeur-btn" data-action="restaurer" data-id="' + q.id + '">↩ Restaurer cette question</button>';
+        '<p class="bloc__aide">Elle ne figure plus dans la banque ni dans les séances. Tu peux la restaurer ou la supprimer définitivement.</p>' +
+        '<button type="button" class="mini-btn classeur-btn" data-action="restaurer" data-id="' + q.id + '">↩ Restaurer cette question</button>' +
+        '<button type="button" class="mini-btn mini-btn--poubelle classeur-btn" data-action="supprimer-definitivement" data-id="' + q.id + '">Supprimer définitivement</button>';
     }
     if (f.classee) {
       return '<p class="niveaux__titre">Question classée</p>' +
@@ -2066,7 +2124,7 @@
 
   function mettreALaCorbeille(id) {
     var q = parId(id);
-    if (!q) return;
+    if (!q || estSupprimee(etat.questions[id])) return;
     var ecran = document.body.dataset.ecran;
     var f = fiche(id);
     f.corbeille = true;
@@ -2089,7 +2147,7 @@
     else if (ecran === "banque") rendreBanque();
     else if (ecran === "accueil") rendreAccueil();
     majEntete();
-    toast("Question mise à la poubelle. Restaure-la depuis la corbeille.");
+    toast("Question mise à la poubelle. Restaure-la ou supprime-la depuis la corbeille.");
   }
 
   function restaurerQuestion(id) {
@@ -2103,6 +2161,46 @@
     else if (document.body.dataset.ecran === "accueil") rendreAccueil();
     majEntete();
     toast("Question restaurée : elle revient dans la banque et les séances.");
+  }
+
+  /* Suppression définitive : la question reste marquée « supprimée » pour ne
+     jamais revenir, y compris après un rechargement ou une synchro Drive. */
+  function effacerDefinitivement(id) {
+    etat.questions[id] = { supprimee: true, supprimeeLe: aujourdhui() };
+    if (etat.reponses) delete etat.reponses[id];
+    if (etat.surlignages) delete etat.surlignages[id];
+    if (etat.seance && etat.seance.ids && etat.seance.ids.indexOf(id) !== -1) retirerDeLaSeance(id);
+  }
+
+  function supprimerDefinitivement(id) {
+    var q = parId(id);
+    var f = etat.questions[id];
+    if (!q || !f || !f.corbeille || f.supprimee) return;
+    if (!window.confirm("Supprimer définitivement cette question ? Elle ne pourra plus être restaurée.")) return;
+    effacerDefinitivement(id);
+    var enregistre = sauver();
+    fermerModale();
+    if (document.body.dataset.ecran === "banque") rendreBanque();
+    else if (document.body.dataset.ecran === "accueil") rendreAccueil();
+    majEntete();
+    if (enregistre) toast("Question supprimée définitivement.");
+  }
+
+  function viderCorbeille() {
+    var ids = BANQUE.filter(function (q) {
+      var f = etat.questions[q.id];
+      return f && f.corbeille && !f.supprimee;
+    }).map(function (q) { return q.id; });
+    if (!ids.length) { toast("La corbeille est déjà vide."); return; }
+    if (!window.confirm("Vider la corbeille : supprimer définitivement " + pluriel(ids.length, "question") +
+      " ?\n\nCette action est irréversible.")) return;
+    ids.forEach(effacerDefinitivement);
+    var enregistre = sauver();
+    fermerModale();
+    if (document.body.dataset.ecran === "banque") rendreBanque();
+    else if (document.body.dataset.ecran === "accueil") rendreAccueil();
+    majEntete();
+    if (enregistre) toast(pluriel(ids.length, "question") + " supprimée" + (ids.length > 1 ? "s" : "") + " définitivement.");
   }
 
   function reclasserQuestion(id) {
@@ -2241,7 +2339,7 @@
       }
       var nb = Object.keys(prog.questions).length;
       if (!window.confirm("Remplacer la progression actuelle par cette sauvegarde (" + pluriel(nb, "question") + ") ?")) return;
-      remplacerEtat(prog);
+      remplacerEtat(conserverSuppressions(prog));
       sauver();
       afficher("accueil");
       toast("Sauvegarde restaurée : " + pluriel(nb, "question") + ".");
@@ -2265,6 +2363,8 @@
   var synchroEnCours = false;
   var minuterieDrive = null;
   var tentativesGis = 0;
+  var versionLocale = 0;
+  var driveRelance = false;
   var cacheDrive = lireCacheDrive();
 
   try {
@@ -2323,6 +2423,15 @@
   function signatureProgression(prog) {
     if (!prog || !prog.questions) return "";
     try { return JSON.stringify(trierCles(prog)); } catch (e) { return ""; }
+  }
+
+  /* Vrai seulement si l'état local est exactement l'état de départ :
+     une question à la poubelle, une réponse ou une date d'oral suffisent
+     à protéger la progression locale du cache et de Drive. */
+  function progressionLocaleVide() {
+    try {
+      return JSON.stringify(trierCles(etat)) === JSON.stringify(trierCles(etatVide()));
+    } catch (e) { return false; }
   }
 
   function dateHeure(iso) {
@@ -2456,6 +2565,7 @@
     if (synchroEnCours) return false;
 
     synchroEnCours = true;
+    var version = versionLocale;
     driveEtat = "synchro";
     rendreAccueil();
 
@@ -2477,6 +2587,7 @@
       ecrireCacheDrive(contenu);
       dernierDrive = memo.derniereSynchro;
       driveEtat = "connecte";
+      if (versionLocale !== version) driveRelance = true;
       if (!silencieux) toast("Progression enregistrée dans Drive.");
       return true;
     } catch (e) {
@@ -2486,11 +2597,16 @@
     } finally {
       synchroEnCours = false;
       rendreAccueil();
+      if (driveRelance) {
+        driveRelance = false;
+        programmerDrive();
+      }
     }
   }
 
   function programmerDrive() {
-    if (!jetonDrive || synchroEnCours) return;
+    if (!jetonDrive) return;
+    if (synchroEnCours) { driveRelance = true; return; }
     clearTimeout(minuterieDrive);
     minuterieDrive = setTimeout(function () { sauvegarderDansDrive(true); }, 4000);
   }
@@ -2500,8 +2616,11 @@
     if (id) memo.fileId = id;
     ecrireMemoDrive(memo);
     ecrireCacheDrive(texte);
-    remplacerEtat(prog);
+    var fusion = conserverSuppressions(prog);
+    var suppressionsConservees = signatureProgression(fusion) !== signatureProgression(prog);
+    remplacerEtat(fusion);
     sauverLocal();
+    if (suppressionsConservees && jetonDrive) programmerDrive();
     afficher("accueil");
     toast("Progression chargée depuis Drive.");
   }
@@ -2524,8 +2643,7 @@
       if (!distant) { await sauvegarderDansDrive(false); return; }
 
       var progCache = progressionEnCache();
-      var local = bilanGlobal();
-      var localVide = local.travaillees === 0 && !etat.seance && !(etat.jours && etat.jours.length);
+      var localVide = progressionLocaleVide();
       var sigDistant = signatureProgression(distant);
       var sigLocal = signatureProgression(etat);
       var sigCache = progCache ? signatureProgression(progCache) : "";
@@ -2842,6 +2960,10 @@
       mettreALaCorbeille(id || modaleId);
     } else if (action === "restaurer") {
       restaurerQuestion(id || modaleId);
+    } else if (action === "supprimer-definitivement") {
+      supprimerDefinitivement(id || modaleId);
+    } else if (action === "vider-corbeille") {
+      viderCorbeille();
     } else if (action === "voir-corbeille") {
       filtreNiveau = "corbeille";
       rendreBanque();
@@ -2933,9 +3055,7 @@
   (function restaurerCacheDrive() {
     var prog = progressionEnCache();
     if (!prog) return;
-    var local = bilanGlobal();
-    var localVide = local.travaillees === 0 && !etat.seance && !(etat.jours && etat.jours.length);
-    if (!localVide) return;
+    if (!progressionLocaleVide()) return;
     remplacerEtat(prog);
     sauverLocal();
   })();

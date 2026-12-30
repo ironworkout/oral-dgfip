@@ -4,7 +4,7 @@
 
 Site statique de préparation à l'**entretien d'admission** du concours externe d'agent administratif principal des Finances publiques (catégorie C, branche administrative, concours commun DGFiP / DGDDI).
 
-160 questions dans la banque complète, avec un questionnaire essentiel séparé de 24 questions, une réponse courte en tirets d'idées simples, trois niveaux de maîtrise, une importance par question (rédhibitoire, importante, moins importante), classement d'une question, corbeille récupérable, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes avec cartes à retourner (recto question, verso réponse), discours de 2 minutes avec chrono et sauvegarde de la progression.
+160 questions dans la banque complète, avec un questionnaire essentiel séparé de 24 questions, une réponse courte en tirets d'idées simples, trois niveaux de maîtrise, une importance par question (rédhibitoire, importante, moins importante), classement d'une question, corbeille récupérable et vidable définitivement, surlignage couleur de la réponse, copie de la réponse pour une IA, répétition espacée, séances intelligentes avec cartes à retourner (recto question, verso réponse), discours de 2 minutes avec chrono et sauvegarde de la progression.
 
 ## Lancer le site
 
@@ -82,6 +82,8 @@ La banque affiche un filtre et des compteurs par importance, et classe les quest
 - Sauvegarde fichier : export / import JSON.
 - Google Drive : la progression est enregistrée dans `oral-dgfip-revision.json` et gardée en cache dans le navigateur (`localStorage`, clé `oral-dgfip-drive-cache-v1`). Le cache reste disponible après un rafraîchissement, même sans connexion ; si Drive n'a pas changé, rien n'est redemandé.
 - La corbeille sort des compteurs : une question mise à la poubelle n'est plus comptée dans le total, les importances, le score ni les questions restantes.
+- Suppression définitive : « Vider la corbeille » ou la croix d'une question de la corbeille l'efface pour de bon. Elle ne revient ni après un rechargement, ni après une synchronisation Drive, ni en rechargeant une sauvegarde plus ancienne.
+- Le cache Drive n'écrase jamais une progression locale, même si aucune question n'a encore été travaillée (question à la poubelle, réponse, date d'oral, etc.).
 
 ## Discours de 2 minutes
 

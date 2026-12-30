@@ -1701,6 +1701,8 @@ body[data-ecran="seance"] .toast { bottom: 24px; }
 .ligne-question__poubelle:hover { background: #ffe4ea; color: #b4233a; border-color: #ffc9ca; }
 .ligne-question__poubelle--restaurer { font-size: 16px; }
 .ligne-question__poubelle--restaurer:hover { background: var(--vert-tres-clair); color: var(--vert-fonce); border-color: var(--vert-clair); }
+.ligne-question__actions { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.ligne-question__poubelle--supprimer:hover { background: #b4233a; color: #fff; border-color: #b4233a; }
 .ligne-question.corbeille { opacity: .72; background: var(--fond-2); }
 .badge--corbeille { background: #ffe4ea; color: #b4233a; }
 
