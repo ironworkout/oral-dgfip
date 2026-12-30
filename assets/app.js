@@ -13,6 +13,7 @@
   var BANQUE_ESSENTIELLE = null;
   var CLE = "oral-dgfip-v1";
   var CLE_DRIVE = "oral-dgfip-drive-v1";
+  var CLE_DRIVE_CACHE = "oral-dgfip-drive-cache-v1";
   var GOOGLE_CLIENT_ID = "731283926358-viam3ulpgna14flfdeb9m92l8s620hoi.apps.googleusercontent.com";
   var DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
   var DRIVE_FICHIER = "oral-dgfip-revision.json";
@@ -1004,9 +1005,21 @@
 
   /* ---------------- rendu : accueil ---------------- */
 
-  /* Synchronisation Google Drive masquée : la sauvegarde fichier suffit. */
   function blocDrive() {
-    return "";
+    var boutons = jetonDrive
+      ? '<button type="button" class="btn btn--fantome" data-action="drive-sauver">Sauvegarder dans Drive</button>' +
+        '<button type="button" class="btn btn--fantome" data-action="drive-charger">Charger depuis Drive</button>'
+      : '<button type="button" class="btn btn--fantome" data-action="drive-connecter">Connecter Google Drive</button>';
+
+    return '<div class="drive">' +
+      '<div class="drive__tete">' +
+        '<span class="drive__nom">Google Drive</span>' +
+        '<span class="drive__etat drive__etat--' + driveEtat + '">' + libelleDrive() + "</span>" +
+      "</div>" +
+      '<p class="bloc__aide" style="margin:8px 0 10px">La progression est enregistrée dans un fichier <code>' + DRIVE_FICHIER +
+        "</code> de ton Drive et gardée en cache dans ce navigateur. Le cache reste disponible après un rafraîchissement, même sans connexion.</p>" +
+      '<div class="sauvegarde__actions">' + boutons + "</div>" +
+    "</div>";
   }
 
   function rendreAccueil() {
@@ -1109,9 +1122,9 @@
       ${etat.derniereSeance ? `<button type="button" class="duo-last" data-action="voir-bilan">↺ Dernière séance · ${MODES[etat.derniereSeance.mode] || "révision"}</button>` : ""}
 
       <details class="duo-backup">
-        <summary><span>💾</span> Sauvegarde</summary>
+        <summary><span>💾</span> Sauvegarde et synchronisation</summary>
         <div class="duo-backup__corps">
-          <p class="bloc__aide">La progression est enregistrée dans ce navigateur. « Sauvegarder » crée un fichier de secours JSON à conserver.</p>
+          <p class="bloc__aide">La progression est enregistrée dans ce navigateur. « Sauvegarder » crée un fichier de secours JSON à déposer dans Drive ou Fichiers.</p>
           <div class="sauvegarde__actions">
             <button type="button" class="btn btn--fantome" data-action="exporter">Sauvegarder</button>
             <button type="button" class="btn btn--fantome" data-action="importer">Restaurer</button>
@@ -2252,6 +2265,7 @@
   var synchroEnCours = false;
   var minuterieDrive = null;
   var tentativesGis = 0;
+  var cacheDrive = lireCacheDrive();
 
   try {
     var memoInitial = JSON.parse(localStorage.getItem(CLE_DRIVE) || "{}") || {};
@@ -2266,6 +2280,51 @@
     try { localStorage.setItem(CLE_DRIVE, JSON.stringify(m)); } catch (e) {}
   }
 
+  /* Le fichier Drive est gardé en cache local : la progression et l'état
+     « synchronisé » restent disponibles après un rafraîchissement, même
+     sans réseau ni nouvelle connexion Google. */
+  function lireCacheDrive() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CLE_DRIVE_CACHE) || "null");
+      if (c && typeof c === "object" && typeof c.contenu === "string") return c;
+    } catch (e) {}
+    return null;
+  }
+
+  function ecrireCacheDrive(contenu) {
+    cacheDrive = { contenu: contenu, jour: new Date().toISOString() };
+    try { localStorage.setItem(CLE_DRIVE_CACHE, JSON.stringify(cacheDrive)); } catch (e) {}
+  }
+
+  function progressionDepuisTexte(texte) {
+    try {
+      var paquet = JSON.parse(texte);
+      var prog = paquet && paquet.progression ? paquet.progression : null;
+      return prog && prog.questions && typeof prog.questions === "object" ? prog : null;
+    } catch (e) { return null; }
+  }
+
+  function progressionEnCache() {
+    return cacheDrive && cacheDrive.contenu ? progressionDepuisTexte(cacheDrive.contenu) : null;
+  }
+
+  function trierCles(v) {
+    if (Array.isArray(v)) return v.map(trierCles);
+    if (v && typeof v === "object") {
+      var o = {};
+      Object.keys(v).sort().forEach(function (k) { o[k] = trierCles(v[k]); });
+      return o;
+    }
+    return v;
+  }
+
+  /* Signature stable d'une progression : sert à comparer le local, le cache
+     et le fichier Drive sans dépendre de l'ordre des clés. */
+  function signatureProgression(prog) {
+    if (!prog || !prog.questions) return "";
+    try { return JSON.stringify(trierCles(prog)); } catch (e) { return ""; }
+  }
+
   function dateHeure(iso) {
     var d = new Date(iso);
     return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " à " +
@@ -2277,6 +2336,7 @@
     if (driveEtat === "connecte") return dernierDrive ? "Synchronisé le " + dateHeure(dernierDrive) : "Connecté";
     if (driveEtat === "erreur") return "Connexion à refaire";
     if (driveEtat === "indisponible") return "Service Google indisponible";
+    if (cacheDrive && cacheDrive.jour) return "Cache du " + dateHeure(cacheDrive.jour);
     return "Non connecté";
   }
 
@@ -2414,6 +2474,7 @@
       memo.derniereSynchro = new Date().toISOString();
       memo.connecte = true;
       ecrireMemoDrive(memo);
+      ecrireCacheDrive(contenu);
       dernierDrive = memo.derniereSynchro;
       driveEtat = "connecte";
       if (!silencieux) toast("Progression enregistrée dans Drive.");
@@ -2434,6 +2495,17 @@
     minuterieDrive = setTimeout(function () { sauvegarderDansDrive(true); }, 4000);
   }
 
+  function appliquerProgressionDrive(texte, prog, id) {
+    var memo = memoDrive();
+    if (id) memo.fileId = id;
+    ecrireMemoDrive(memo);
+    ecrireCacheDrive(texte);
+    remplacerEtat(prog);
+    sauverLocal();
+    afficher("accueil");
+    toast("Progression chargée depuis Drive.");
+  }
+
   async function apresConnexionDrive() {
     try {
       var memo = memoDrive();
@@ -2448,30 +2520,38 @@
       ecrireMemoDrive(memo);
 
       var texte = await lireFichierDrive(id);
-      var paquet = null;
-      try { paquet = JSON.parse(texte); } catch (e) { paquet = null; }
-      var prog = paquet && paquet.progression ? paquet.progression : null;
-      if (!prog || !prog.questions) { await sauvegarderDansDrive(false); return; }
+      var distant = progressionDepuisTexte(texte);
+      if (!distant) { await sauvegarderDansDrive(false); return; }
 
+      var progCache = progressionEnCache();
       var local = bilanGlobal();
       var localVide = local.travaillees === 0 && !etat.seance && !(etat.jours && etat.jours.length);
+      var sigDistant = signatureProgression(distant);
+      var sigLocal = signatureProgression(etat);
+      var sigCache = progCache ? signatureProgression(progCache) : "";
 
-      if (localVide) {
-        remplacerEtat(prog);
-        sauverLocal();
-        afficher("accueil");
-        toast("Progression chargée depuis Drive.");
+      // Même progression des deux côtés : on garde le cache et on s'arrête.
+      if (!localVide && sigLocal === sigDistant) { ecrireCacheDrive(texte); return; }
+
+      // Drive inchangé depuis le dernier passage : rien à télécharger,
+      // on envoie seulement les modifications faites sur cet appareil.
+      if (sigCache && sigDistant === sigCache) {
+        if (!localVide && sigLocal !== sigCache) await sauvegarderDansDrive(true);
         return;
       }
 
-      var charger = window.confirm("Une sauvegarde existe dans Drive (" + Object.keys(prog.questions).length +
+      // Drive modifié ailleurs : si cet appareil n'a rien de plus récent que
+      // le cache (ou s'il est vide), on reprend la version Drive sans demander.
+      if (localVide || (sigCache && sigLocal === sigCache)) {
+        appliquerProgressionDrive(texte, distant, id);
+        return;
+      }
+
+      var charger = window.confirm("Une sauvegarde existe dans Drive (" + Object.keys(distant.questions).length +
         " questions suivies). La charger et remplacer la progression de cet appareil ?\n\n" +
         "Annuler garde cet appareil et l'envoie dans Drive.");
       if (charger) {
-        remplacerEtat(prog);
-        sauverLocal();
-        afficher("accueil");
-        toast("Progression chargée depuis Drive.");
+        appliquerProgressionDrive(texte, distant, id);
       } else {
         await sauvegarderDansDrive(false);
       }
@@ -2481,7 +2561,16 @@
   }
 
   async function chargerDepuisDrive() {
-    if (!jetonDrive) { connecterDrive(); return; }
+    if (!jetonDrive) {
+      var progCache = progressionEnCache();
+      if (progCache) {
+        if (window.confirm("Charger la dernière progression Drive enregistrée dans ce navigateur ?")) {
+          appliquerProgressionDrive(cacheDrive.contenu, progCache);
+        }
+        return;
+      }
+      connecterDrive(); return;
+    }
     try {
       var memo = memoDrive();
       var id = memo.fileId;
@@ -2492,18 +2581,12 @@
       if (!id) { toast("Aucune sauvegarde dans Drive pour l'instant."); return; }
 
       var texte = await lireFichierDrive(id);
-      var paquet = JSON.parse(texte);
-      var prog = paquet && paquet.progression ? paquet.progression : paquet;
-      if (!prog || !prog.questions) { toast("Le fichier Drive n'est pas une sauvegarde lisible."); return; }
+      var prog = progressionDepuisTexte(texte);
+      if (!prog) { toast("Le fichier Drive n'est pas une sauvegarde lisible."); return; }
 
       if (!window.confirm("Remplacer la progression de cet appareil par celle de Drive ?")) return;
 
-      memo.fileId = id;
-      ecrireMemoDrive(memo);
-      remplacerEtat(prog);
-      sauverLocal();
-      afficher("accueil");
-      toast("Progression chargée depuis Drive.");
+      appliquerProgressionDrive(texte, prog, id);
     } catch (e) {
       toast(String(e.message || e));
     }
@@ -2845,7 +2928,20 @@
     return;
   }
 
+  /* Au démarrage, si la progression locale est vide, on reprend le cache Drive
+     pour que les données restent disponibles avant toute connexion. */
+  (function restaurerCacheDrive() {
+    var prog = progressionEnCache();
+    if (!prog) return;
+    var local = bilanGlobal();
+    var localVide = local.travaillees === 0 && !etat.seance && !(etat.jours && etat.jours.length);
+    if (!localVide) return;
+    remplacerEtat(prog);
+    sauverLocal();
+  })();
+
   afficher("accueil");
+  initDrive();
 
   /* Expose un utilitaire de diagnostic discret. */
   window.oralDgfip = {
